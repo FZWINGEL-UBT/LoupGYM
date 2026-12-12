@@ -76,9 +76,11 @@ for lib in sys.argv[2:]:
     print(f"{os.path.basename(lib)} (HIP), {len(data)} bytes:")
     for family, limit in limits.items():
         found = worst.get(family, ())
-        print(f"  {family}: up to {\".\".join(map(str, found)) or \"none\"} (limit {\".\".join(map(str, limit))})")
+        found_str = ".".join(map(str, found)) or "none"
+        limit_str = ".".join(map(str, limit))
+        print(f"  {family}: up to {found_str} (limit {limit_str})")
         if found > limit:
-            sys.exit(f"{lib} needs {family}_{\".\".join(map(str, found))}")
+            sys.exit(f"{lib} needs {family}_{found_str}")
     for arch in arches:
         needle = f"amdgcn-amd-amdhsa--{arch}".encode()
         cnt = data.count(needle)
