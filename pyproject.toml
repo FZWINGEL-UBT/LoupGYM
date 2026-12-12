@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loupgym"
+dynamic = ["version"]
+description = "Pure-CUDA and AMD ROCm/HIP foundation fine-tuning, fast student training, and auto-distillation for LoupMD"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "Fabian Zwingel" }]
+keywords = [
+    "molecular dynamics",
+    "MACE",
+    "machine-learned interatomic potentials",
+    "fine-tuning",
+    "distillation",
+    "CUDA",
+    "ROCm",
+    "HIP",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Environment :: GPU :: AMD ROCm",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "loupmd>=0.0.9",
+    "numpy>=1.26",
+    "ase>=3.23",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+# PyTorch / MACE reference & export stack, matching loupmd[export] pinned versions.
+pytorch = [
+    "torch==2.15.0; python_version >= '3.11'",
+    "torch==2.14.1; python_version < '3.11'",
+    "mace-torch==0.3.17; python_version >= '3.11'",
+    "mace-torch==0.3.16; python_version < '3.11'",
+    "graph_longrange==0.4.4",
+    "cuequivariance==0.12.0",
+    "cuequivariance-torch==0.12.0",
+]
+dev = [
+    "pytest>=8",
+    "build>=1.2",
+]
+
+[project.urls]
+Documentation = "https://fzwingel-ubt.github.io/LoupMD/loupgym/"
+Repository = "https://github.com/FZWINGEL-UBT/LoupGYM"
+Changelog = "https://github.com/FZWINGEL-UBT/LoupGYM/blob/main/CHANGELOG.md"
+
+[project.scripts]
+loupgym = "loupgym.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "loupgym.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["loupgym*"]
+
+[tool.setuptools.package-data]
+# _lib/ (CUDA) and _lib/hip/ (ROCm/HIP) are populated by tools/release/wheel_in_container.sh
+# and are not tracked in git.
+loupgym = [
+    "_lib/*.so",
+    "_lib/hip/*.so",
+    "fasttrain/recipes/*.json",
+    "distill/water_train.sh",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "fast: fast GPU tests (under ten minutes)",
+    "full: long-running GPU tests and sweeps",
+    "acceptance: accuracy and parity acceptance tests",
+]

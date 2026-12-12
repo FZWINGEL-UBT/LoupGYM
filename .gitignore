@@ -1,0 +1,19 @@
+# Build products (make; one object directory per CUDA_ARCH or HIP_ARCH, see Makefile)
+build/
+*.o
+libloupmd*.so
+libloupstrain.so
+libloup_lrsk_full_train_v3.so
+loupstrain_cli
+
+# Python
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+
+# Scratch scripts and logs of a working session
+.tmp_o/
+
+# The wheel build copies the compiled training libraries here (tools/release/wheel_in_container.sh)
+loupgym/_lib/
