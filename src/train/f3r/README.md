@@ -380,6 +380,309 @@ are single runs on guarded `leto`, scratch first, excluding source training.
 | `scratch.f3r` | `4ba2cbe4e52dad2b8ab8d0c2e05ca7411e4756fb8217551745d99f16f736967a` |
 | `transfer.f3r` | `77cd18e7a3729f92cc30910a00c2b7c5b87664d5617570e0c4379ada34ba565a` |
 
+### Training throughput and limits
+
+**Numerical caveat:** the optimized engine is not trajectory-equivalent.
+On a trained R6 first SOAP refresh, the difference between updates was
+up to 97% of the reference EMA update norm (95% even between repeats).
+See [first-refresh sensitivity](#first-refresh-sensitivity-the-updates-are-not-interchangeable)
+before interpreting the timings.
+
+**Cold reference shape.** One full-width R6 update on the two smoke TRAIN
+files hashed above (no validation, no warmup). Guarded `leto`, RTX 4000 Ada,
+no compute PIDs, 0% utilization and 2 MiB in use at preflight. CUDA 13.2.86,
+`make ARCH=sm_89 NVCC=nvcc`, LoupMD `ce0b95054c`, LoupGYM `0a8034cc8b`.
+Run inside the reservation with `$TRAIN` as above, and a fresh output directory:
+
+```sh
+train_args=(--arm R6 --train-head matpes="$TRAIN/smoke-matpes.xyz"
+  --train-head omat24="$TRAIN/smoke-omat24.xyz" --data-threads 6
+  --wE 1 --wF 20 --wS 100 --soap-center --soap-refresh 32 --force-sites 12
+  --epochs 1 --timing --seed 42 --draw-seed 42 --lr .001 --lr-final .0001)
+build/f3r_train "${train_args[@]}" --epoch-samples 256 --batch 256 \
+  --microbatch 16 --save-ema reference.f3r
+```
+
+Supervision `9a4e402d744f1cee`, recipe `31a2f6ee51cf5326`, draw
+`000b74680cba433f`: 256 frames, 3,612 atoms, 166,414 directed edges.
+Loss 66.6428069, gradient norm 349.0638, no excess SOAP step. Training
+including the first basis refresh took 5.011188 s; wall including setup
+and EMA export was 5.836407 s. The historical log includes preflight.
+
+| Artifact | SHA-256 |
+|---|---|
+| `reference.log` | `cae4e8884f0a9393e129b5eb73c1d75b33323115510cf7de09aec13e80507557` |
+| `reference.f3r` | `d67e8db5d6184064f95d78b6e71d419a51b678a16ef2a2984eb57fa0e9cec158` |
+
+**Final cold replay.** One new process on the same guarded workstation,
+LoupMD `4d8c6b03da`, LoupGYM `e154fec2fc`. Rebuild both pins and run the
+identical command in a fresh directory. Same supervision, recipe, draw,
+structure, atom and edge counts. Loss 66.64280659, gradient norm 349.0638,
+no excess SOAP step. Training took **1.729310 s** and invocation **2.558455 s**.
+The historical and final times are individual observations, not a warmed
+benchmark; the trainer revisions also differ. Neither run included validation.
+
+| Final artifact | SHA-256 |
+|---|---|
+| `reference.log` | `10f0099d2552ae6e7efe0fbc5c04832f23c36232097742068d112d6c3d944497` |
+| `reference.f3r` | `864e6dded62f05597aaf4ff4b6887c1f3fca85ed60f9c8bdbde33cf6a6ab0002` |
+
+**Phase attribution, not a second cold benchmark.** LoupGYM `e154fec2fc`,
+baseline LoupMD `ce0b95054c`, same workstation and TRAIN stream. Nsight Systems
+2025.3.2, three separate 16-frame updates, draw `1a414cfd6a4b7e93`, 640
+atoms and 30,048 edges. In the exported SQLite CUPTI kernel trace, use the
+two `prepare` launches to identify evaluation and mixed reverse, with
+`loss_seeds` between them and `k_grad_norm2` starting each optimizer step.
+Sum GPU durations, not CPU API waits; the packed H2D copies are separate.
+
+```sh
+nsys profile --sample=none --cpuctxsw=none --trace=cuda --export=sqlite \
+  --output=base build/f3r_train "${train_args[@]}" --epoch-samples 48 \
+  --batch 16 --microbatch 16 --save-ema base.f3r
+```
+
+| Update | Atoms | H2D ms | E/F/strain ms | Seeds ms | Mixed ms | Optimizer ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 (refresh) | 228 | 0.0162 | 103.262 | 0.0090 | 243.757 | 15.018 |
+| 2 | 228 | 0.0127 | 85.593 | 0.0084 | 216.681 | 1.183 |
+| 3 | 184 | 0.0118 | 74.909 | 0.0086 | 182.632 | 1.188 |
+
+Kernels accounted for 924.25 of 926.59 ms training. The dominant kernels
+across the three steps were `couple` (208.43 ms), `send_pull` (146.09),
+`send_moments` (133.40), `mix` (101.81), `correlate_pull` (94.38), `refine`
+(75.40), `correlate` (66.82) and `project` (56.48). Jacobi took 13.77 ms
+on refresh only. This left about 0.25% of the training interval outside
+kernels, including copies and gaps; no evidence here for CUDA graphs or
+more elaborate transfers. This does not measure large-pool loading costs.
+
+To recover these phases in each exported SQLite file, **only for this
+one-microbatch-per-update, no-validation trace**:
+
+```sql
+WITH ks AS (
+  SELECT k.start, k.end-k.start AS dt, s.value AS kernel
+  FROM CUPTI_ACTIVITY_KIND_KERNEL k JOIN StringIds s ON s.id=k.shortName
+), p AS (
+  SELECT *, sum(kernel='prepare') OVER (ORDER BY start) AS n,
+            sum(kernel='k_grad_norm2') OVER (ORDER BY start) AS opt FROM ks
+)
+SELECT (n+1)/2 AS step,
+       CASE WHEN kernel='loss_seeds' THEN 'loss' WHEN n%2=1 THEN 'eval'
+            WHEN opt=n/2 THEN 'optimizer' ELSE 'mixed' END AS phase,
+       count(*), round(sum(dt)/1.e6,4) AS milliseconds
+FROM p WHERE n>0 GROUP BY step,phase ORDER BY min(start);
+```
+
+Repeating this trace in separate directories for interim MD `157ed54c70`
+and final `4d8c6b03da` gave the same draw and counts. Times are milliseconds
+for the entire three-update interval; kernels exclude setup and copies.
+
+| Engine | Training | Kernels | E/F/strain | Mixed | Optimizer: refresh / ordinary / ordinary |
+|---|---:|---:|---:|---:|---|
+| Baseline | 926.594 | 924.248 | 263.764 | 643.070 | 15.018 / 1.183 / 1.188 |
+| Interim | 518.178 | 492.812 | 176.450 | 297.853 | 16.103 / 1.193 / 1.188 |
+| Final | 322.789 | 319.599 | 118.868 | 183.255 | 15.042 / 1.186 / 1.223 |
+
+The interim first launch included 23.44 ms of CUDA library loading. Final
+step 2 took 39.478 ms in evaluation and 61.361 ms in mixed kernels; all three
+packed H2D transfers totaled 0.0424 ms. `cached_gradient` ran 18 times,
+six per step. The largest remaining kernels were `send_pull` (23.13%),
+`correlate_pull` (17.56%), `send_moments` (15.13%), `couple` (13.69%) and
+`correlate` (7.25%) of final training kernel time. The raw `.nsys-rep`
+SHA-256 digests in table order:
+
+```
+5a7026961e8ae58c51059a09a2f4dc67c8ac3473fffe5eb2f9eafa5fad0d81ce
+b2905096baa587633844dedd5c86198e317292788bec7f35700b7e52bab74142
+cfbf6c01609ff9e20dd31d0f803ee8c9abfc141a360cd85e15a28e6b58aab20f
+```
+
+**Packing sensitivity (baseline engine).** Starting each invocation from `--init-from
+reference.f3r`, use the same arguments with `--epoch-samples 64 --batch 64`
+and change only `--microbatch` and the output path. Draw `a83bdadad01718d2`
+always covered 836 atoms and 39,696 edges. Mean training seconds per update
+for 16 vs 32 were 1.187658 vs 1.167703 in 16/32/32/16 order and 1.188428 vs
+1.169640 in reverse order. All eight losses were between 90.429682 and
+90.429685. These are short, separate processes, not sustained throughput
+measurements. The small observed difference does not justify changing the
+default or the reference microbatch of 16. Recheck after engine changes.
+
+**Warmed, matched updates (not the 256-frame cold runs).** The separate
+native replay harness compared LoupMD A `14170c4758` against B
+`4d8c6b03da`, both with LoupGYM `e154fec2fc`, on guarded `leto`.
+Each architecture used its own trained `start32` EMA, 256 MatPES + 256
+OMat24 TRAIN pool, seed 42, draw `2d3413d7365c4e51`, batch = microbatch = 16.
+It replayed the same first 16 frames (180 atoms, 7,176 edges), **not** the
+next 16 frames of a training trajectory. Step 1 starts with fresh optimizer
+state and refreshes the bases. Step 2 starts from common serialized step-1
+history and performs an ordinary update. Each timing block accumulated at
+least 3 s of native updates after warmup. The isolated same-process builds
+ran ABBA, then the reverse builds ran BAAB. Timers include gradient clear,
+packing/upload, evaluation, seeds, mixed reverse, SOAP/EMA and synchronized
+loss readback. They exclude history resets, probe copies, setup, validation
+and checkpoint I/O.
+
+For reproduction, the paired harness archive is `loup-f3r-speed/ab/recipe.tar.gz`
+on the shared workstation volume, SHA-256
+`37fa9a7ec386733ae9844a9478fe141ba9e26e3d8d16dbae1c2b5015535710ac`.
+Use a fresh extraction with the pinned A/B source directories and the
+original `start32` inputs. `tools/run.sh` owns the guard and refuses busy GPUs.
+
+```sh
+bash tools/build.sh AB A
+bash tools/build.sh AB B
+bash tools/build.sh BA B A
+bash tools/run.sh R6 replay AB BA
+bash tools/run.sh R1 replay AB BA
+```
+
+| Architecture / update | ABBA ms A → B | BAAB ms A → B | A/B speed ratios |
+|---|---:|---:|---:|
+| R1 ordinary | 121.616 → 24.082 | 122.186 → 24.147 | 5.05 / 5.06 |
+| R1 refresh | 133.877 → 36.223 | 134.500 → 36.266 | 3.70 / 3.71 |
+| R6 ordinary | 239.821 → 80.745 | 239.432 → 81.194 | 2.97 / 2.95 |
+| R6 refresh | 253.018 → 94.611 | 253.325 → 95.172 | 2.67 / 2.66 |
+
+The paired `receipt-matched.json` SHA-256 is
+`a8984db4c1bf404367621525e495928275046f807353ed052d0c98c55d46f43c`.
+These timings do **not** establish equal optimizer trajectories or equal
+time to an accuracy target; see the sensitivity check below.
+
+**Memory scope.** The harness samples `cudaMemGetInfo` immediately before
+and after engine construction at capacity 512 atoms / 32,768 edges. This
+allocator-rounded delta is not peak training VRAM; batch buffers, optimizer,
+history snapshots and the runtime are outside it. R1 A → B consumed
+160 → 316 MiB in AB order and 162 → 314 MiB in BA order. R6 consumed
+198 → 1,392 MiB and 196 → 1,394 MiB respectively. Full-width R6 FP32
+mixed send and joint response storage alone uses
+`min(capacity_atoms, 517) × 2,073,600` bytes (1,012.5 MiB here), excluding
+route metadata. Larger packed calls use recomputation, not unbounded growth.
+These results do not predict the cost of other microbatch sizes or a full run.
+
+**Final caller checks.** With the final pins, use the new cold `reference.f3r`,
+the narrow paired EMA and `pairs.xyz` from the PhononDB check, and the same
+`start32` TRAIN files used for transfer. Run the GPU binaries under the guard.
+
+```sh
+make ARCH=sm_89 NVCC=nvcc build/test_loss build/test_sampler build/test_soap \
+  build/test_restart build/test_transfer build/test_mixed
+build/test_loss
+build/test_sampler
+build/test_soap
+build/test_restart
+build/test_transfer "$START32/R6/final.f3r" "$START32/split/train-matpes.xyz" \
+  "$START32/split/train-omat24.xyz"
+build/test_mixed reference.f3r "$TRAIN/smoke-matpes.xyz" "$TRAIN/smoke-omat24.xyz"
+build/test_mixed --pair pairs.f3r pairs.xyz
+```
+
+Both FP64 directional checks passed (relative error 1.871e-8 full E/F/strain,
+5.24e-10 narrow differential). The trained permutation probe preserved outputs
+to 6.86e-15 max absolute error with an exact parameter round trip. Strided
+SOAP tiles, fixed-gradient continuation, pair derivatives and replay
+boundaries passed. These checks cover separate contracts: the FP64 probe
+does not exercise the FP32-only response cache.
+
+### First-refresh sensitivity: the updates are not interchangeable
+
+The warmed, trained comparisons above also checked pre-update force,
+gradient and post-update EMA. On R6 the largest cross-build relative L2
+gradient difference was 4.86e-7 (same-build repeats: 3.42e-7); maximum
+force RMS difference was 4.89e-7 vs 3.07e-7 eV/Å. After the ordinary
+update, relative EMA difference was at most 1.92e-6 vs 1.36e-6. The first
+basis refresh behaved very differently:
+
+| First refresh | ΔEMA / reference EMA norm¹ | ΔEMA / reference **update** norm¹ |
+|---|---:|---:|
+| R1 | 0.00617 / 0.00601 | 1.027 / 1.006 |
+| R6 | 0.00480 / 0.00467 | 0.973 / 0.947 |
+
+¹ Maxima across the two build orders, cross-build / same-build. For
+post-update EMAs `x, y` and identical initial `p`, the ratios are
+`‖y−x‖₂/‖x‖₂` and `‖y−x‖₂/‖x−p‖₂`. In the R6 AB-order probes, refresh
+update cosines were 0.530–0.533 across builds and 0.550–0.569 on repeats;
+ordinary updates from a common history were all above 0.99999999.
+The independent FP64 norm audit (`norms-matched.json`, SHA-256
+`8caeb1980412197f81c34a3b8ad7ffe33ab6ec717b074ab60877f54f445a221d`)
+covered both orders. The first 41×64 element tile had only 19 nonzero rows
+and numerical rank 19 at relative SVD cutoff 1e-6 in all 16 refresh probes.
+
+A plausible mechanism, **not an isolated causal finding**, is the first
+centered SOAP update. The first observation has zero centered variance.
+After the Jacobi refresh, the bias-corrected projected mean `m` enters as
+`m/(|m|+1e−8)` before rotation back into parameter coordinates. Small
+perturbations to the projected coordinates or the basis can therefore
+matter even when the unprojected gradients agree closely. The optimizer,
+precision and schedule were not changed for this check. Nominal EMA decay
+0.98 is capped at `(1+t)/(10+t)`; step 1 thus weights the **new** parameters
+by 9/11, not 0.02.
+
+**Eight-step diagnostic.** Two fresh runs per binary (A1, B1, B2, A2) used
+A `ce0b95054c` (same engine sources as `14170c4758`) and B `4d8c6b03da`,
+both with GYM `e154fec2fc`. The two trainer binaries were fixed throughout:
+A `9a85dc493cb8ad95453ee70e95a126314d80a84c7ba017d868f12125e16af50b`,
+B `d099088fc3ff9c4b0ff956189cffa6d10b4c588756dd7c637be601cbeb658889`.
+This uses the original `start32` 256 + 256 TRAIN pool, **not** the full
+smoke files, to keep the separate 16 + 16 internal holdout out of the E0 fit.
+All four files originate from TRAIN; these are neither official development
+nor locked labels. No validation-based selection. For each binary and seed,
+under the guard with a distinct `$OUT`:
+
+```sh
+"$BIN" --arm R6 --train-head matpes="$START32/split/train-matpes.xyz" \
+  --train-head omat24="$START32/split/train-omat24.xyz" \
+  --valid-head matpes="$START32/split/valid-matpes.xyz" \
+  --valid-head omat24="$START32/split/valid-omat24.xyz" \
+  --batch 16 --epoch-samples 128 --epochs 1 --seed "$SEED" --draw-seed 42 \
+  --microbatch 16 --lr .003 --lr-final .0001 --ema .98 --soap-refresh 32 \
+  --soap-center --wE 1 --wF 20 --wS 100 --force-sites 12 --data-threads 8 \
+  --train-metrics 128 --save-ema "$OUT"
+```
+
+At seed 42, all four had matching initial holdout RMSE to the precision
+shown: MatPES E/F/S 1404.94 / 1606.08 / 41.48, OMat24 484.64 / 2164.18 /
+49.15 (meV/atom, meV/Å, meV/Å³). Loss is the epoch mean of the eight
+live pre-update objectives. All end metrics use the last EMA.
+
+| Run | Loss | TRAIN MatPES F | Holdout MatPES E/F/S | Holdout OMat24 E/F/S |
+|---|---:|---:|---|---|
+| A1 | 84.141 | 2449.80 | 1195.75 / 1744.75 / 50.26 | 450.35 / 2282.18 / 49.13 |
+| A2 | 82.672 | 2131.86 | 1230.62 / 1745.84 / 47.21 | 466.85 / 2376.51 / 48.31 |
+| B1 | 85.726 | 2536.66 | 1206.29 / 1723.92 / 48.49 | 459.93 / 2318.82 / 48.14 |
+| B2 | 86.031 | 2468.71 | 1162.82 / 1809.62 / 49.45 | 428.02 / 2272.77 / 48.96 |
+
+At this seed, neither epoch loss nor TRAIN MatPES force ranges overlapped.
+The loss mean shifted by +2.472 versus a maximum within-build difference
+of 1.469. All six holdout RMSE ranges overlapped; **both** methods' force
+errors rose in every run. Relative L2 distances of final EMA weights were
+0.02578 and 0.02603 within builds vs 0.02485–0.02729 across builds.
+
+**Paired seed check, not model selection.** Four additional initializations,
+one run per binary per seed, alternating order. All 12 runs (including seed
+42) used the same `--draw-seed 42` and supervision `4b32642275d04935`.
+Draw `ebdbeecf8e0120e2` contained 67 MatPES + 61 OMat24 frames, 1,700 atoms
+and 73,576 directed edges. No excess SOAP step was reported. Entries below
+are **B minus A** within each seed; positive means higher error. Force RMSE
+differences are in meV/Å. The paired summaries exclude seed 42.
+
+| Seed / order | Loss A → B | Δ loss | Δ TRAIN MatPES F | Δ held MatPES F | Δ held OMat24 F |
+|---|---:|---:|---:|---:|---:|
+| 43 AB | 128.745 → 132.594 | +3.849 | +246.91 | −7.09 | −20.99 |
+| 44 BA | 96.447 → 98.251 | +1.804 | −40.82 | +2.11 | +58.70 |
+| 45 AB | 99.432 → 96.264 | −3.168 | +23.67 | +2.27 | −52.74 |
+| 46 BA | 108.840 → 110.021 | +1.181 | −213.76 | +16.50 | +46.71 |
+| Mean | — | +0.917 | +4.00 | +3.45 | +7.92 |
+| Median | — | +1.492 | −8.57 | +2.19 | +12.86 |
+
+Loss and held MatPES force error were higher on B in three of four pairs,
+but the sign changed for every metric. TRAIN MatPES force shifts also
+changed sign with execution order; order and seed cannot be separated
+here. This is inconclusive about a systematic regression, not evidence
+of equivalence, generalization, or time to accuracy. The four seed-42
+and eight paired logs are retained in `loup-f3r-gym/sensitivity01` on the
+shared volume (SHA-256 of `LC_ALL=C; export LC_ALL; cat *.log` output:
+`e1c68d7443ce6dd2c3ee60c72f603115d1cf256d993cb8f0095b6fffa0778995`).
+
 ### Sources
 
 | Source | Use |
