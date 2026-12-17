@@ -683,6 +683,99 @@ and eight paired logs are retained in `loup-f3r-gym/sensitivity01` on the
 shared volume (SHA-256 of `LC_ALL=C; export LC_ALL; cat *.log` output:
 `e1c68d7443ce6dd2c3ee60c72f603115d1cf256d993cb8f0095b6fffa0778995`).
 
+### Isolating the first SOAP update
+
+**Keep the native default.** Increasing only the first projected denominator's
+epsilon from 1e-8 to 1e-5 made the update direction much more repeatable,
+but increased both held-out head losses in every short pair below. This
+was a scratch experiment, not a training option or a change to the timing
+or accuracy baselines. Unlike the [upstream SOAP initialization](https://github.com/nikhilvyas/SOAP/blob/main/soap.py#L134-L150),
+which uses the first gradient to initialize the preconditioner and skips
+the parameter update, native centered SOAP builds the basis **and** takes
+the first step. Neither experimental control skipped an observation or step.
+
+**Recorded-gradient replay.** On guarded `trillian` (RTX A4000), MD
+`b94e683932` + GYM `27ec9d5083`, replayed each arm's eight measured first
+gradients from the two matched build orders above against its own trained
+`start32` EMA. Repeats with the identical A1 gradient reproduced the saved
+baseline EMA bit for bit in both orders. The sole candidate, fixed before
+scoring, used 1e-5 on the first matrix application after clipping; same
+covariance, Jacobi refresh, loss, batch, EMA and learning-rate schedule.
+The damping control used 1e-8 and scaled only step 1's learning rate to
+match that gradient's candidate EMA displacement norm.
+
+| Arm / first step | Mean ‖ΔEMA‖ | Mean cos(ΔEMA,−grad) | Min cross cosine | Max cross relative gap | Mean post-step force loss |
+|---|---:|---:|---:|---:|---:|
+| R1 native | .9334 | .0425 | .4715 | 1.0273 | 28.544 |
+| R1 damped | .3218 | .0425 | .4715 | 1.0279 | 31.447 |
+| R1 1e-5 | .3218 | .1214 | .9990 | .0441 | 28.590 |
+| R6 native | .8623 | .0540 | .5276 | .9729 | 28.886 |
+| R6 damped | .3539 | .0540 | .5276 | .9720 | 31.876 |
+| R6 1e-5 | .3539 | .1297 | .9996 | .0270 | 28.963 |
+
+Cross comparisons use A1/B1 and A2/B2 within each order; gap is the
+update-relative ratio above. Force loss on the same first 16 TRAIN frames
+was 33.277 / 34.604 before the R1 / R6 EMA updates, respectively. Matching
+norm alone did not stabilize direction. Reapplying each measured first
+moment in the **same A1 basis** per order reduced native maximum cross gaps
+to .0529 / .0546 (1e-5: .000350 / .000278). This implicates basis variation,
+not just sensitivity at fixed coordinates. The frozen basis was diagnostic
+only. With alternating recorded A1/B1 gradients, first-step moment and
+workspace bytes matched exactly. After copying candidate live and EMA
+parameters into the native control at step 1, all persisted optimizer
+tensors, live parameters and EMA were bit-identical at steps 2 and 32
+(including the next refresh). This does not imply trajectory equality.
+
+**Fresh fits on a separate development split.** One pass of 1,024 TRAIN
+frames per head, excluding the smoke pool, with 96 MatPES and 192 OMat24
+upstream validation frames from the public long120 development panel.
+Historical `split=blind` metadata is retained there; no locked labels.
+Score all atoms per head, not the separate site-mask benchmark.
+`loup-f3r-curve/split/split.json` SHA-256
+`70b9a257d806b1f6f12c6903c3cd776c831e1c4e25a7261c7f9e18065b419cf5`.
+Each pair used `--seed N --draw-seed N`; draws for 42/43/44 were
+`58a47dd7bdf2d969`, `316e4fe4898a4bbb`, `3302a8c0dedc21d9`.
+Same losses and optimizer as above, `--epochs 4 --epoch-samples 2048
+--batch 16 --microbatch 16 --stop-after 128` (128 of 512 updates,
+30,124 atoms, 1,395,596 edges). At seed 42 only, a third fit matched the
+first EMA norm using **its own** initial gradient and two shadow steps on
+copies. The actual first learning-rate multipliers were .36474 (R1) and
+.34533 (R6), not ratios borrowed from the trained replay. No later damping.
+
+| Arm / seed / step 1 | ‖ΔEMA₁‖ | TRAIN mean loss | DEV Mat / OMat loss | DEV Mat / OMat F RMSE (meV/Å) |
+|---|---:|---:|---:|---:|
+| R1 42 native | .05934 | 56.579 | 2.084 / 72.920 | 231.01 / 1778.08 |
+| R1 42 1e-5 | .02163 | 56.466 | 2.229 / 72.980 | 226.42 / 1778.60 |
+| R1 42 damped | .02162 | 56.251 | 2.185 / 72.542 | 229.90 / 1773.35 |
+| R1 43 native | .06922 | 55.646 | 2.368 / 71.909 | 245.71 / 1766.74 |
+| R1 43 1e-5 | .02051 | 55.690 | 2.467 / 72.434 | 250.94 / 1773.00 |
+| R1 44 native | .06190 | 56.003 | 2.314 / 71.015 | 255.16 / 1754.78 |
+| R1 44 1e-5 | .02162 | 55.979 | 2.546 / 72.048 | 270.34 / 1767.50 |
+| R6 42 native | .06486 | 57.497 | 2.701 / 73.740 | 272.98 / 1788.29 |
+| R6 42 1e-5 | .02236 | 59.926 | 2.933 / 78.842 | 289.76 / 1849.50 |
+| R6 42 damped | .02236 | 628333 | 5.728e8 / 88.485 | 4526543 / 1960.62 |
+
+TRAIN is the mean pre-update objective. DEV is final EMA; reconstruct the
+unit-weight objective per head from printed RMSE in meV units as
+`(E² + 100 S² + 20 F² nF/(36 nE))/1e6` (`nF` counts components).
+The candidate raised frame-weighted DEV loss by .412 on average over the
+three R1 seeds and 3.479 in the R6 control. **R6 damping failed badly**
+despite finite values and no SOAP excess-step warning. These small paired
+checks do not identify a cause of that failure or establish long-run accuracy.
+
+**Receipt.** `/mnt/homes/zwingel/loup-f3r-gym/soap-isolate01/receipt.tar.gz`
+(SHA-256 `b86a517e1dd80bde3dacff17c1a7bd7ced3fb7d011f68fbe763b111520f134e1`)
+contains the raw logs, `results.sha256` (EMA files retained alongside),
+`check.py` and `recipe.tar.gz` with the native probes, source snapshots
+and exact commands. To replay on an eligible reserved `trillian`, unpack
+the receipt under `/mnt/homes/zwingel`, extract **only** the inner recipe
+into a new empty run directory there and invoke `bash run.sh` from that
+directory. It consumes the shared `loup-f3r-speed/ab` gradient archives,
+`loup-f3r-screen/start32` models and `loup-f3r-curve/split` files and guards
+each CUDA execution. Run `../check.py` with the shared `loup-f2-refs/.venv`
+Python from the run directory to reconstruct DEV losses from logs.
+The archive is a research control, not a resumable production trainer.
+
 ### Sources
 
 | Source | Use |
