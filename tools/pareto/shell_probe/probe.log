@@ -1,0 +1,8 @@
+FD active_guard=0 cols=461 force=5.76698e-08 virial=1.66185e-07 anti=1.36424e-11 net=1.47793e-12
+FD active_guard=1 cols=461 force=6.7565e-08 virial=3.1363e-07 anti=1.45519e-11 net=1.53655e-12
+TRAIN sto frames=366 columns=461 groups=4
+close_frames=0
+FD active_guard=0 cols=441 force=2.03895e-07 virial=9.0287e-08 anti=1.38243e-10 net=3.43618e-11
+FD active_guard=1 cols=441 force=2.99438e-07 virial=4.95711e-07 anti=1.52795e-10 net=3.30687e-11
+TRAIN water frames=540 columns=441 groups=2
+close_frames=240

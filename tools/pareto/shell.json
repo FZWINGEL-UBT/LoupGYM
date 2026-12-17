@@ -1,0 +1,3454 @@
+{
+ "root": "/mnt/homes/zwingel/shell_exp17",
+ "machine": "murphy / NVIDIA RTX 4000 Ada",
+ "inputs": {
+  "/mnt/homes/zwingel/loupt_screen/data/sto/train.xyz": "8b7b411d94f92b2b762dbc0a049ccbca1a4bbdbb069154055ff827c2d62f4fae",
+  "/mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz": "b01df402109c60094338e078e10af205e54997821f2f0c286d6f62499804e619",
+  "/mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz": "c0dfe67a42de4157464fd7f14c83511bfa84bf3de3db088a3330bc1738a5f451",
+  "/mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Sr-O.xyz": "62b0ff5f69dbe8bded8e1937ebebed32696b9d923740359314e09eada9e450a9",
+  "/mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Ti-O.xyz": "34557b3888aa741a81ac03eeec3b3af25ee6d402e6f464fa811ff9d616920085",
+  "shell": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+  "shell-v2": "56ab88bcbc70e4cae0fa0a1f2268ac1814b375f000cf0e3ab883443fe67d438b",
+  "shell-v3": "2cb0bdbb9e168368aa699681c2a57b7226ee5d63f71fdc0bd9aaf5d896d416aa",
+  "shell-v4": "40e74016987131be9fc22990d3283d8040954dcf44bd6bd3c52b42d0b2113e10",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4": "40e74016987131be9fc22990d3283d8040954dcf44bd6bd3c52b42d0b2113e10",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4.build/main.cu": "b8b7a4b86ff20608db66069a0de4f6cf2181135299e5171480bb656962896fb2",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4.build/dynamics.cuh": "d253c31682410787321516c581bce3e5427a1e07ee2add77fffa266c827d11ea",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4.build/kernels.cuh": "1e1f703d79136fad08a94ed1d63f4b678f46b90bf509fc81c24a080ff651a055",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4.build/packed.cuh": "55e2c6514abbf0ff2723b4a79a6ad49aae79f154635c3e1515fb0dfc978a785e",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4.build/relay.cuh": "64a49b0a7a5f5dedd9ad9624c6696fe1816e21c4c9e92981717075a98cb2fd41",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4.build/soap.cuh": "256039ae575129cdd3098f19bab29ab55a433c1b89bcfa1874ba638c1d3c70f1",
+  "/mnt/homes/zwingel/shell_exp17/shell-v4.build/train.cuh": "56f1f096a99b8bf0ac4fa039dc52189369b72605e8ad6a36848c7324b586f39e",
+  "/mnt/homes/zwingel/shell_exp17/src/train/shell/audit.cuh": "05cfc32a94f442b91c500aac817338f96ba9277adc07670d79af5d25793762d9",
+  "/mnt/homes/zwingel/shell_exp17/src/train/shell/diagnostics.cuh": "bc690cfda22cae52d38f1275fe48f9267254641233bf98e91b70031a4f3b1da2",
+  "/mnt/homes/zwingel/shell_exp17/src/train/shell/lists.cuh": "814c8b8701477837bfe16da1757f38f1a5d3828d2ca01bdd9c313512daad4c9c",
+  "/mnt/homes/zwingel/shell_exp17/src/train/shell/response.cuh": "0fcd335599e926b24c1fbb8e19ea83ee33f0dc6fd0db6b69ff1f255cba62d56d",
+  "/mnt/homes/zwingel/shell_exp17/src/train/shell/schedule.cuh": "bce3a19e10e758a22f4a2f77f7c3e076222fe3c2653feebbb265fed8a55f51cd",
+  "/mnt/homes/zwingel/shell_exp17/src/train/lrsk/lrsk_full_soap.cuh": "8f8713a11b4678012f7470f4be0024d04081c2a936e6b1d9e4919f1397726a07",
+  "/mnt/homes/zwingel/shell_exp17/src/gpu_api.hpp": "1b24aff82b58d06bed882f7496a58592539ba8542ad95980d93d8daef048ee12",
+  "/mnt/homes/zwingel/shell_exp17/src/gpu_compat.cuh": "64745a84e8131417fea1536509d3b2cdcb0427a6d029285f09d7d9dc6803a763",
+  "/mnt/homes/zwingel/border17/engine/loupt/loupt_host.hpp": "bc0c3248582600e49a3c788ba3b482b240c6acafad9c19f017172cebf9a482ab",
+  "/mnt/homes/zwingel/shell_exp17/tools/pareto/shell_oracle/shell_response.cuh": "1fa757b0f5b2462e84ced4f23a7849da34ebfe6d7a9ffaeefd2a5b04ba7c9def"
+ },
+ "basis": "P\u00b2,P\u00b7L,L\u00b2,T\u00b2,R\u00b2,D,B,J\u00b2,U\u00b2,UT,V\u00b2,V\u00b7P,V\u00b7L,C,H; modes 3..8,15 use prefix; 0=local; 16=15 + four gates; 19=15 + hub p\u00b7P,p\u00b7L,T,U; 20/21=7 with slot 5 replaced by diagonal/off-diagonal R\u00b2 respectively",
+ "protocol": "Validation EMA minimum, 30 frames. Force meV/A per component, E meV/atom, S meV/A\u00b3. Guard three spaced readings. Short screens not paired. Small-cell seed in filename; max_abs_drift includes every Verlet endpoint. Contacts not labelled.",
+ "runs": {
+  "ax42-20.check": {
+   "command": "./shell-v4 check sto/ax42-20.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "be7e5b4f249d9165f8ea95f450cf275496dcb510d0fe1055fa4abd750f499102",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 1.44842624e-10,
+   "affine": 1.31460354e-09,
+   "blocks": 21,
+   "max_relative": 8.409e-09,
+   "affine_position": 1.448e-10,
+   "O3": 7.105e-15,
+   "frames": 30,
+   "E": 0.213969,
+   "F": 74.471909,
+   "S": 0.325182,
+   "maxF": 503.84729,
+   "F_rms": 0.00073650984,
+   "max": 0.0061264035,
+   "signed": 2.0193459e-05,
+   "maxE": 1.5511051e-05,
+   "maxVirial": 0.00035813944
+  },
+  "ax42-20.dump": {
+   "command": "./shell-v3 dump sto/ax42-20.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax42-20.tsv",
+   "sha256": "dc60f101b5513f8dfb751f9cb92018cdd83953d2d23f9629744ab16e7f615444",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "feb30256ddd69735f999fd9b9a95d17c7cd1c9a830b4c4918028fe84036a4598"
+  },
+  "ax42-20.fit": {
+   "command": "./shell-v3 fit sto 20 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax42-20.shl 100",
+   "sha256": "fe3bf2be498e88f07ebd20bb192f7f97379d44056924c8af0f69f08f3ad34e0a",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "40f2abf6e1ee2608094dd111e165fd1c9ac6c44e5d20d0944083af0f8719e198",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.213969,
+    "F": 74.471908,
+    "S": 0.325182,
+    "maxF": 503.84729
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.213969,
+    "F": 74.471908,
+    "S": 0.325182,
+    "maxF": 503.84729
+   },
+   "curve": {
+    "1": 154.485626,
+    "5": 94.10626,
+    "10": 79.082084,
+    "15": 77.462034,
+    "20": 76.311361,
+    "25": 75.797791,
+    "30": 75.34725,
+    "35": 75.002892,
+    "40": 74.681888,
+    "45": 74.603031,
+    "50": 74.511871,
+    "55": 74.523692,
+    "60": 74.471908
+   }
+  },
+  "ax42-21.check": {
+   "command": "./shell-v4 check sto/ax42-21.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "71897df2d9fbdc24cfa731062f25ac43c87643e2e64a46f2bbc80bc60a9abc64",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 2.72664141e-10,
+   "affine": 9.41895451e-10,
+   "blocks": 21,
+   "max_relative": 2.02e-08,
+   "affine_position": 2.727e-10,
+   "O3": 5.773e-15,
+   "frames": 30,
+   "E": 0.216115,
+   "F": 74.481447,
+   "S": 0.326629,
+   "maxF": 532.6948,
+   "F_rms": 0.00071997581,
+   "max": 0.0058876439,
+   "signed": 4.7773741e-05,
+   "maxE": 5.2376191e-05,
+   "maxVirial": 0.00052231735
+  },
+  "ax42-21.dump": {
+   "command": "./shell-v3 dump sto/ax42-21.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax42-21.tsv",
+   "sha256": "4438d94d4d5ee6aa24d887cca0b575d043e3b0bff39916a03e549ca531c8a56b",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "db563e17e54d9496f6d1a14c5e56c742b81e5f17651849c7545ae2b5601c62bd"
+  },
+  "ax42-21.fit": {
+   "command": "./shell-v3 fit sto 21 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax42-21.shl 100",
+   "sha256": "163a210c60e8631fe7a82d884ae231c62c64ec8538720b0d34b9bc6212a1d294",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "d0f1e8a21056e7d5f787c612dcbaec157b087fab7a3d257cd484679c0b7100df",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.95,
+    "frames": 30,
+    "E": 0.216115,
+    "F": 74.481447,
+    "S": 0.326629,
+    "maxF": 532.69477
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.95,
+    "frames": 30,
+    "E": 0.216115,
+    "F": 74.481447,
+    "S": 0.326629,
+    "maxF": 532.69477
+   },
+   "curve": {
+    "1": 157.20911,
+    "5": 88.498935,
+    "10": 78.785867,
+    "15": 76.998673,
+    "20": 76.200413,
+    "25": 75.726122,
+    "30": 75.333883,
+    "35": 74.995533,
+    "40": 74.656491,
+    "45": 74.623946,
+    "50": 74.557834,
+    "55": 74.556468,
+    "60": 74.481447
+   }
+  },
+  "ax42-4.dump": {
+   "command": "./shell-v3 dump sto/ax42-4.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax42-4.tsv",
+   "sha256": "3a1294522ca59ce61e8f8086b88d20abed74e91ba0120ab6121515a56b3e1ab6",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "e4ec380de10bec45788e26e0a29a21b09aecf274c58824a639150654ffa87171"
+  },
+  "ax42-4.fit": {
+   "command": "./shell-v3 fit sto 4 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax42-4.shl 100",
+   "sha256": "92ad8665ee4fca61880fc3e291b9a87c630ba2eba2e8bf4df1d89aebc6068c2c",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "d4b22bc7bd38d71d32f4372f3f2f2770c05dfb208585b43b54e97909d63d95fc",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.3345,
+    "F": 114.856298,
+    "S": 1.103268,
+    "maxF": 760.24105
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.3345,
+    "F": 114.856298,
+    "S": 1.103268,
+    "maxF": 760.24105
+   },
+   "curve": {
+    "1": 156.851859,
+    "5": 119.581956,
+    "10": 116.803301,
+    "15": 116.202673,
+    "20": 115.842127,
+    "25": 115.409942,
+    "30": 115.168313,
+    "35": 115.218977,
+    "40": 114.976787,
+    "45": 115.018557,
+    "50": 114.896373,
+    "55": 114.900541,
+    "60": 114.856298
+   }
+  },
+  "ax42-5.check": {
+   "command": "./shell-v4 check sto/ax42-5.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "f8832ae496952749e5436c48d1580a544aaf314e4561606f96937f1297edb5e0",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 1.80883197e-10,
+   "affine": 8.50548076e-10,
+   "blocks": 21,
+   "max_relative": 2.952e-08,
+   "affine_position": 1.809e-10,
+   "O3": 1.776e-14,
+   "frames": 30,
+   "E": 0.212778,
+   "F": 74.276909,
+   "S": 0.308402,
+   "maxF": 519.41402,
+   "F_rms": 0.00070170352,
+   "max": 0.0052250188,
+   "signed": 5.2385162e-05,
+   "maxE": 4.3048133e-05,
+   "maxVirial": 0.00049893667
+  },
+  "ax42-5.dump": {
+   "command": "./shell-v3 dump sto/ax42-5.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax42-5.tsv",
+   "sha256": "38fc374084c181ad13fcff07198b0a145aebe1ee0e14f13ac23dbf2627745160",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "6181eb0eb541098691237ced71e59d3dca1d9286322c545437dcfeb434956354"
+  },
+  "ax42-5.fit": {
+   "command": "./shell-v3 fit sto 5 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax42-5.shl 100",
+   "sha256": "805949b03e3db0425e8e06df26235f0b79fccf8e613bee8b0188a3b95b84b9a9",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "82aa6d4d1e5b3a86990e65e8996b4dbd8071fd749dd417792ace8abd481194e7",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.91,
+    "frames": 30,
+    "E": 0.212778,
+    "F": 74.27691,
+    "S": 0.308402,
+    "maxF": 519.41366
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.91,
+    "frames": 30,
+    "E": 0.212778,
+    "F": 74.27691,
+    "S": 0.308402,
+    "maxF": 519.41366
+   },
+   "curve": {
+    "1": 157.168893,
+    "5": 91.535804,
+    "10": 78.304298,
+    "15": 76.9506,
+    "20": 76.342448,
+    "25": 75.888202,
+    "30": 75.483708,
+    "35": 74.962444,
+    "40": 74.631995,
+    "45": 74.476039,
+    "50": 74.350888,
+    "55": 74.33824,
+    "60": 74.27691
+   }
+  },
+  "ax42-7.dump": {
+   "command": "./shell-v3 dump sto/ax42-7.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax42-7.tsv",
+   "sha256": "f647161719a21d3db00541e93aeb7e11dc4e00c4a7988b453744d09de6ed0526",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "00a214429a3f1b131a105089542e6e8ad1c8126627e685e66cff2ecd12220f46"
+  },
+  "ax42-7.fit": {
+   "command": "./shell-v3 fit sto 7 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax42-7.shl 100",
+   "sha256": "6dc2531e9abfc0ed2a80abd207036e503e553ced49a35b264c4131f02193491e",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "3444fd4d9b951dfe7c33de8a0bea3e7282c053c5de3ed1c856f1ebaa394a05cf",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.199055,
+    "F": 74.10921,
+    "S": 0.328101,
+    "maxF": 554.29843
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.199055,
+    "F": 74.10921,
+    "S": 0.328101,
+    "maxF": 554.29843
+   },
+   "curve": {
+    "1": 154.238472,
+    "5": 85.591312,
+    "10": 78.765913,
+    "15": 77.208603,
+    "20": 76.269103,
+    "25": 75.261682,
+    "30": 74.970805,
+    "35": 74.674517,
+    "40": 74.272862,
+    "45": 74.244111,
+    "50": 74.16469,
+    "55": 74.172842,
+    "60": 74.10921
+   }
+  },
+  "ax42-7.frozen": {
+   "command": "python3 src/train/shell/frozen.py ./shell-v4 sto/ax42-7.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "563081ad3c1e00291b44c79f65d8cd85699ec87307a8a1dbe7ec7bdf56cecca2",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "fp64_meV_A": {
+    "checkpoint_sha256": "3444fd4d9b951dfe7c33de8a0bea3e7282c053c5de3ed1c856f1ebaa394a05cf",
+    "components": 28800,
+    "full": 74.10921629511861,
+    "only_diagonal": 74.66127986105636,
+    "only_cross": 74.2039522210469,
+    "no_axial": 75.0170651213837,
+    "diagonal_force": 3.7211963484307065,
+    "cross_force": 7.696351745229999,
+    "full_residual_dot_cross": -11.448470214000269,
+    "full_residual_dot_diagonal": -0.10164154158184249,
+    "diagonal_dot_cross": 19.601381794102746
+   }
+  },
+  "ax43-20.dump": {
+   "command": "./shell-v3 dump sto/ax43-20.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax43-20.tsv",
+   "sha256": "87ca9768b88d1927d25fb0d521e5394a73c86a7675488b329e33ac733902f25c",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "0e50dbc9bd93e7230aabbd2895d320b7f36bc443046396d800f6e77de87599fb"
+  },
+  "ax43-20.fit": {
+   "command": "./shell-v3 fit sto 20 32 3.5 2.6 .65 43 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax43-20.shl 100",
+   "sha256": "5f1d1958a6e9716786bdaa97670adcaf0d59dae0ab499760e8e5d03c7adc9acf",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "c89a1d0bca6b84d4c79d161bac2021e66c5db29aae76e030863aaad64917774e",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.22378,
+    "F": 75.158537,
+    "S": 0.312734,
+    "maxF": 483.93673
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.22378,
+    "F": 75.158537,
+    "S": 0.312734,
+    "maxF": 483.93673
+   },
+   "curve": {
+    "1": 178.129577,
+    "5": 87.742144,
+    "10": 81.187244,
+    "15": 78.514908,
+    "20": 77.306016,
+    "25": 76.413075,
+    "30": 76.171048,
+    "35": 75.89867,
+    "40": 75.566551,
+    "45": 75.312819,
+    "50": 75.229942,
+    "55": 75.217371,
+    "60": 75.158537
+   }
+  },
+  "ax43-21.dump": {
+   "command": "./shell-v3 dump sto/ax43-21.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax43-21.tsv",
+   "sha256": "f585ef21dfc32c813f8fe1fe0476896adb4f08782fc19a95b3da19b3962d7256",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "b37459bbc78b7dad9d49b1f78e23fd37bc052eaba022734c8b01cd27eb429e9b"
+  },
+  "ax43-21.fit": {
+   "command": "./shell-v3 fit sto 21 32 3.5 2.6 .65 43 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax43-21.shl 100",
+   "sha256": "c9bf2daf648de5ee4817859a72ca3451592ebc65898304ecee93ead2c417a855",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "0814330e45974e0073615babd6c16b38aa0c94db994bde6a0206a04eb5e4021a",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.219056,
+    "F": 74.782629,
+    "S": 0.293204,
+    "maxF": 507.95805
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.219056,
+    "F": 74.782629,
+    "S": 0.293204,
+    "maxF": 507.95805
+   },
+   "curve": {
+    "1": 176.199375,
+    "5": 86.296323,
+    "10": 80.317533,
+    "15": 78.246281,
+    "20": 76.927715,
+    "25": 75.997176,
+    "30": 75.728458,
+    "35": 75.434115,
+    "40": 75.191988,
+    "45": 74.968995,
+    "50": 74.935102,
+    "55": 74.835391,
+    "60": 74.782629
+   }
+  },
+  "ax43-4.dump": {
+   "command": "./shell-v3 dump sto/ax43-4.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax43-4.tsv",
+   "sha256": "14539b2333f808f1077375d430b342ae109f66e89421babf4f3a17ca1ea4f32f",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "2d8f4c3751d27a825e867023459e6ead1fd1f3f256951acc1250479b228bad83"
+  },
+  "ax43-4.fit": {
+   "command": "./shell-v3 fit sto 4 32 3.5 2.6 .65 43 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax43-4.shl 100",
+   "sha256": "af2d36986cf400a4dc2c96a7b052afe393977a3d4e636e72d772e5c846bde1f4",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "9fc6f0b055a625691f8f07bf4d37e4661afed6b78394787c4ae832cea927460c",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.223182,
+    "F": 74.095488,
+    "S": 0.314206,
+    "maxF": 502.79113
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.223182,
+    "F": 74.095488,
+    "S": 0.314206,
+    "maxF": 502.79113
+   },
+   "curve": {
+    "1": 175.217607,
+    "5": 84.490576,
+    "10": 79.417463,
+    "15": 76.943205,
+    "20": 75.658926,
+    "25": 74.914515,
+    "30": 74.84221,
+    "35": 74.582765,
+    "40": 74.307336,
+    "45": 74.176362,
+    "50": 74.19082,
+    "55": 74.144615,
+    "60": 74.095488
+   }
+  },
+  "ax43-5.dump": {
+   "command": "./shell-v3 dump sto/ax43-5.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax43-5.tsv",
+   "sha256": "7ecefe3ad04b590bc4babf6087d2560bffcebef455e27c747e4c66e4528f4f3e",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "f11de119dd7080df0d91f90171bb9b2e50cb8d8d25b1f7da1c537dc1497ce55d"
+  },
+  "ax43-5.fit": {
+   "command": "./shell-v3 fit sto 5 32 3.5 2.6 .65 43 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax43-5.shl 100",
+   "sha256": "3fae74a8f0275d4b14b4321d90a3c648aefa841ac7dd15b99f81d01159453a8b",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "154327357454adf0cfcdb83a30f7ab853b372bf549b366b8af00bc6af936595d",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.23829,
+    "F": 73.992511,
+    "S": 0.310164,
+    "maxF": 495.45234
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.23829,
+    "F": 73.992511,
+    "S": 0.310164,
+    "maxF": 495.45234
+   },
+   "curve": {
+    "1": 175.667174,
+    "5": 87.848182,
+    "10": 80.002365,
+    "15": 77.83612,
+    "20": 76.185442,
+    "25": 75.062959,
+    "30": 74.818191,
+    "35": 74.670944,
+    "40": 74.385126,
+    "45": 74.1365,
+    "50": 74.101281,
+    "55": 74.045903,
+    "60": 73.992511
+   }
+  },
+  "ax43-7.dump": {
+   "command": "./shell-v3 dump sto/ax43-7.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax43-7.tsv",
+   "sha256": "e4c78551cc858dd0cd0f2ecf9371de8126c157476991be10d0a06e8fbd94da18",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "26a404906d4d7c10253c74e99728733a5fd42a5ccedcafb74ea5a71ad8ecc0b2"
+  },
+  "ax43-7.fit": {
+   "command": "./shell-v3 fit sto 7 32 3.5 2.6 .65 43 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax43-7.shl 100",
+   "sha256": "ebbfe25ff5a6c4f62b51e4391d5a1c18ada2d410f15a8bf16011dd09ea10f6c4",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "68c01aaa2ee707d12109a22f0e9a7b9d44719ecaa976f756f00aa36c1b4bee01",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.94,
+    "frames": 30,
+    "E": 0.207711,
+    "F": 74.208818,
+    "S": 0.315941,
+    "maxF": 520.7054
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.94,
+    "frames": 30,
+    "E": 0.207711,
+    "F": 74.208818,
+    "S": 0.315941,
+    "maxF": 520.7054
+   },
+   "curve": {
+    "1": 178.975696,
+    "5": 85.458363,
+    "10": 80.572072,
+    "15": 77.644868,
+    "20": 76.266765,
+    "25": 75.418029,
+    "30": 75.25285,
+    "35": 74.888038,
+    "40": 74.449117,
+    "45": 74.311131,
+    "50": 74.311416,
+    "55": 74.277043,
+    "60": 74.208818
+   }
+  },
+  "ax43-7.frozen": {
+   "command": "python3 src/train/shell/frozen.py ./shell-v4 sto/ax43-7.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "61cbdc72899ac945a56385c9161d3048fcd7935254c3e828931e9a57905788b3",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "fp64_meV_A": {
+    "checkpoint_sha256": "68c01aaa2ee707d12109a22f0e9a7b9d44719ecaa976f756f00aa36c1b4bee01",
+    "components": 28800,
+    "full": 74.20882038521073,
+    "only_diagonal": 75.67518566672541,
+    "only_cross": 74.40464773056651,
+    "no_axial": 76.61350185304099,
+    "diagonal_force": 6.464083145799569,
+    "cross_force": 13.132014496440595,
+    "full_residual_dot_cross": -23.66744899708541,
+    "full_residual_dot_diagonal": 6.340894985290354,
+    "diagonal_dot_cross": 56.89617977366067
+   }
+  },
+  "ax44-20.dump": {
+   "command": "./shell-v3 dump sto/ax44-20.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax44-20.tsv",
+   "sha256": "b885d3fe13687f7392db4b84ce5ad2120aed619132a0d0810c6ee2a8da96d360",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "2b2c9b2564e7bbb25d9a93e12d2cb9becb15adac2f5d20d764c63ebae444c338"
+  },
+  "ax44-20.fit": {
+   "command": "./shell-v3 fit sto 20 32 3.5 2.6 .65 44 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax44-20.shl 100",
+   "sha256": "0f9e986ae8dfb151f618d99adfdaf2b906b392a4ee556e3cd7ed9e831629d4a1",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "5cb6c56fba10c83b999b305e50838cd53196c664d7fe23b32cb4511dc0582ad9",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.95,
+    "frames": 30,
+    "E": 0.390342,
+    "F": 110.829321,
+    "S": 0.816974,
+    "maxF": 782.29741
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.95,
+    "frames": 30,
+    "E": 0.390342,
+    "F": 110.829321,
+    "S": 0.816974,
+    "maxF": 782.29741
+   },
+   "curve": {
+    "1": 162.676032,
+    "5": 118.234417,
+    "10": 113.862023,
+    "15": 112.589081,
+    "20": 111.877762,
+    "25": 111.725756,
+    "30": 111.447099,
+    "35": 111.277388,
+    "40": 111.212525,
+    "45": 110.976548,
+    "50": 110.883503,
+    "55": 110.831253,
+    "60": 110.829321
+   }
+  },
+  "ax44-21.dump": {
+   "command": "./shell-v3 dump sto/ax44-21.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax44-21.tsv",
+   "sha256": "fff68de55089da26ea4e6dc5c9cd0b6fa42d48515521929a39c3d38604ec9360",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "b7acac40eefea66d632765b67adbc35472fdbbf467dfd5302d0adfd11eb34e6d"
+  },
+  "ax44-21.fit": {
+   "command": "./shell-v3 fit sto 21 32 3.5 2.6 .65 44 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax44-21.shl 100",
+   "sha256": "397f988d19de82b6c6e49550b35b384507294bb837bb4207798617402b7abfb7",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "6c679e3ad3fab02f4e1a0185593eeed53533ac8925ba8c047a949edb2c47977e",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.94,
+    "frames": 30,
+    "E": 0.396277,
+    "F": 110.961899,
+    "S": 0.846881,
+    "maxF": 778.12851
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.94,
+    "frames": 30,
+    "E": 0.396277,
+    "F": 110.961899,
+    "S": 0.846881,
+    "maxF": 778.12851
+   },
+   "curve": {
+    "1": 162.72742,
+    "5": 118.055048,
+    "10": 113.580997,
+    "15": 112.511028,
+    "20": 112.080872,
+    "25": 111.871625,
+    "30": 111.552753,
+    "35": 111.264021,
+    "40": 111.246246,
+    "45": 111.15223,
+    "50": 110.969097,
+    "55": 110.972388,
+    "60": 110.961899
+   }
+  },
+  "ax44-4.dump": {
+   "command": "./shell-v3 dump sto/ax44-4.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax44-4.tsv",
+   "sha256": "bea4a3563531dd52022ce7fa9992d7d418399e8a24b84a1e13de8e9bfbcfad32",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "b6c2bf49ec7f42de6252c877df0750df56c887b006c6e44b1e083d06ac846258"
+  },
+  "ax44-4.fit": {
+   "command": "./shell-v3 fit sto 4 32 3.5 2.6 .65 44 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax44-4.shl 100",
+   "sha256": "46e446809cfe8194600e18a0aa185962e0546189d4cd4c5084a670b86da5ea31",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "15374d9d184173e5f65167cd607ad967018f53c81937865c9ac46bc96c0daee6",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.346731,
+    "F": 114.266394,
+    "S": 0.75636,
+    "maxF": 803.28969
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.346731,
+    "F": 114.266394,
+    "S": 0.75636,
+    "maxF": 803.28969
+   },
+   "curve": {
+    "1": 160.924171,
+    "5": 120.405959,
+    "10": 116.14248,
+    "15": 115.460506,
+    "20": 115.129156,
+    "25": 114.917583,
+    "30": 114.689122,
+    "35": 114.56112,
+    "40": 114.575196,
+    "45": 114.510791,
+    "50": 114.339969,
+    "55": 114.290674,
+    "60": 114.266394
+   }
+  },
+  "ax44-5.dump": {
+   "command": "./shell-v3 dump sto/ax44-5.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax44-5.tsv",
+   "sha256": "06b0f682933feb570f398e7e03537542dcf692f8a02ba18e35eb39e7ade38deb",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "4f3d1b4ba88f2e20223e565d0414f448ea75b7536e7523fc26a24029cb0c518e"
+  },
+  "ax44-5.fit": {
+   "command": "./shell-v3 fit sto 5 32 3.5 2.6 .65 44 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax44-5.shl 100",
+   "sha256": "3532f93b1401f1247c72bc6730a328e72f621e5bf565538e40e5f50f869a33ec",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "b45221ae6c6d7842aa756878d038d9297568d35424079cff237e09d8580f0f79",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.382226,
+    "F": 114.006126,
+    "S": 0.763373,
+    "maxF": 828.6579
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.382226,
+    "F": 114.006126,
+    "S": 0.763373,
+    "maxF": 828.6579
+   },
+   "curve": {
+    "1": 164.849573,
+    "5": 120.992318,
+    "10": 116.055857,
+    "15": 115.111195,
+    "20": 114.613605,
+    "25": 114.620829,
+    "30": 114.409403,
+    "35": 114.271111,
+    "40": 114.239818,
+    "45": 114.176044,
+    "50": 114.065997,
+    "55": 114.010077,
+    "60": 114.006126
+   }
+  },
+  "ax44-7.dump": {
+   "command": "./shell-v3 dump sto/ax44-7.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz sto/ax44-7.tsv",
+   "sha256": "788461da9921212be470afb92f4643c7103c8d5cf061189404420d8b2ad328bf",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "tsv_sha256": "d09102b768e1ba860d4757998808b5eb1aa6720dbc4c6eec630de45272252d20"
+  },
+  "ax44-7.fit": {
+   "command": "./shell-v3 fit sto 7 32 3.5 2.6 .65 44 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/ax44-7.shl 100",
+   "sha256": "1d5277c30a1757de8c477065c6988f9637016842903f6d877b8c9080bcb8229c",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "34140fc4cbc166edf40dc88cf82e1e3033fca0a175afa4db894156a11145bb3d",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.94,
+    "frames": 30,
+    "E": 0.216649,
+    "F": 74.664525,
+    "S": 0.317863,
+    "maxF": 499.80059
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.94,
+    "frames": 30,
+    "E": 0.216649,
+    "F": 74.664525,
+    "S": 0.317863,
+    "maxF": 499.80059
+   },
+   "curve": {
+    "1": 166.038113,
+    "5": 84.235243,
+    "10": 77.990591,
+    "15": 76.631336,
+    "20": 76.042423,
+    "25": 75.781621,
+    "30": 75.341393,
+    "35": 75.004857,
+    "40": 75.02362,
+    "45": 74.920811,
+    "50": 74.849307,
+    "55": 74.711495,
+    "60": 74.664525
+   }
+  },
+  "ax44-7.frozen": {
+   "command": "python3 src/train/shell/frozen.py ./shell-v4 sto/ax44-7.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "fdaa2f5ede4537ae9ade76a99fdb37bc4250ae00a757f0a2404aca121f110765",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "fp64_meV_A": {
+    "checkpoint_sha256": "34140fc4cbc166edf40dc88cf82e1e3033fca0a175afa4db894156a11145bb3d",
+    "components": 28800,
+    "full": 74.66453204034316,
+    "only_diagonal": 75.25469878861551,
+    "only_cross": 74.7445866115519,
+    "no_axial": 75.53737101895791,
+    "diagonal_force": 3.619050833162075,
+    "cross_force": 7.737902909925947,
+    "full_residual_dot_cross": -14.30110175918964,
+    "full_residual_dot_diagonal": 0.5683230023288148,
+    "diagonal_dot_cross": 15.331923881050395
+   }
+  },
+  "best-0.fit": {
+   "command": "./shell-v4 fit sto 0 32 5.3 4.9 .85 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/best-0.shl 100",
+   "sha256": "ba448dc302941176765423f483f3cf0d48916f83b81ca2da3a5b632c63ef233d",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "f9e6885793c75cec3ea74a6be7db3ec6c839b0aaf89b83961d90c8b13899e2e5",
+   "best": {
+    "epoch": 235,
+    "steps": 86010,
+    "seconds": 16.75,
+    "frames": 30,
+    "E": 0.133209,
+    "F": 37.354619,
+    "S": 0.191956,
+    "maxF": 247.34791
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 17.11,
+    "frames": 30,
+    "E": 0.126505,
+    "F": 37.360156,
+    "S": 0.173645,
+    "maxF": 246.34966
+   },
+   "curve": {
+    "1": 198.193464,
+    "5": 58.325545,
+    "10": 44.804164,
+    "15": 42.485188,
+    "20": 41.435249,
+    "25": 40.99919,
+    "30": 40.374046,
+    "35": 40.17432,
+    "40": 39.913852,
+    "45": 39.759948,
+    "50": 39.423433,
+    "55": 39.460949,
+    "60": 39.261513,
+    "65": 39.130738,
+    "70": 38.974383,
+    "75": 38.891449,
+    "80": 38.940079,
+    "85": 38.876972,
+    "90": 38.604894,
+    "95": 38.546962,
+    "100": 38.496232,
+    "105": 38.375516,
+    "110": 38.162962,
+    "115": 38.218107,
+    "120": 38.281027,
+    "125": 38.02618,
+    "130": 37.995509,
+    "135": 38.068164,
+    "140": 37.894898,
+    "145": 37.929806,
+    "150": 37.740178,
+    "155": 37.734396,
+    "160": 37.683614,
+    "165": 37.654394,
+    "170": 37.6234,
+    "175": 37.525404,
+    "180": 37.591997,
+    "185": 37.532397,
+    "190": 37.490199,
+    "195": 37.443165,
+    "200": 37.482524,
+    "205": 37.488707,
+    "210": 37.402935,
+    "215": 37.3857,
+    "220": 37.367247,
+    "225": 37.386623,
+    "230": 37.389164,
+    "235": 37.354619,
+    "240": 37.360156
+   }
+  },
+  "best-0.screen": {
+   "command": "./shell-v4 md sto/best-0.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 10 80 1 .25",
+   "sha256": "ecd0b3c4b8ae90cb49d143581f322073dc1ac8581354a89b630f84b261497f69",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 320000,
+     "steps": 80,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 17818000,
+     "rebuilds": 8,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 293.64189,
+     "drift_meV_atom": 0.0032474237,
+     "max_abs_drift_meV_atom": 0.00678216362,
+     "net_force_eV_A": "(-4.0132785e-05,0.0001292713,-0.00010846509)",
+     "max_net_force_eV_A": 0.00027186953,
+     "wall_s": 0.81297063,
+     "ns_atom_step": 31.756665
+    }
+   ]
+  },
+  "best-15.Sr-O": {
+   "command": "./shell-v4 dump sto/best-15.shl /mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Sr-O.xyz sto/best-15.Sr-O.tsv",
+   "sha256": "1978161c7b0ae5bf87ac149399aa71c204c024c06b86d25ec1327c1ee55e0a8c",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "r_A": 0.8,
+   "signed_pair_eV_A_fp32_fp64": [
+    73.41547516229723,
+    73.41550182879355
+   ],
+   "rms_meV_A": 0.0014893983993325343,
+   "max_meV_A": 0.022360341830562902
+  },
+  "best-15.Ti-O": {
+   "command": "./shell-v4 dump sto/best-15.shl /mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Ti-O.xyz sto/best-15.Ti-O.tsv",
+   "sha256": "560113dd2e2c6ef4b2bac77dded42d5d7f4bb17b4006b2a5ab224b1569bc26b5",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "r_A": 0.8000000000000002,
+   "signed_pair_eV_A_fp32_fp64": [
+    22.02663414143741,
+    22.026630159109928
+   ],
+   "rms_meV_A": 0.0012790309648502945,
+   "max_meV_A": 0.012407523158231015
+  },
+  "best-15.check": {
+   "command": "./shell-v4 check sto/best-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "0f2c7e95a7f39cf78f663cfed24a92fdf128d7aca6c63dbd38715765829936de",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 1.19594146e-09,
+   "affine": 1.94310701e-09,
+   "blocks": 21,
+   "max_relative": 5.818e-09,
+   "affine_position": 1.196e-09,
+   "O3": 8.549e-15,
+   "frames": 30,
+   "E": 0.069385,
+   "F": 21.944516,
+   "S": 0.111318,
+   "maxF": 142.88237,
+   "F_rms": 0.00089645397,
+   "max": 0.0069998341,
+   "signed": 1.6919754e-05,
+   "maxE": 5.822415e-05,
+   "maxVirial": 0.00027268742
+  },
+  "best-15.fit": {
+   "command": "./shell-v4 fit sto 15 32 5.3 4.9 .85 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/best-15.shl 100",
+   "sha256": "ad6516824401b990f25fa3adfe7d3d8d34372e9ee421f9d93e025903b74e380f",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "224c1b0c4c035753fa9eeee11fc67adfca480228e60a7569429a72247229496a",
+   "best": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 20.53,
+    "frames": 30,
+    "E": 0.069383,
+    "F": 21.944523,
+    "S": 0.111318,
+    "maxF": 142.88267
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 20.53,
+    "frames": 30,
+    "E": 0.069383,
+    "F": 21.944523,
+    "S": 0.111318,
+    "maxF": 142.88267
+   },
+   "curve": {
+    "1": 265.089012,
+    "5": 49.240561,
+    "10": 33.391295,
+    "15": 29.735245,
+    "20": 28.2744,
+    "25": 27.052816,
+    "30": 26.452322,
+    "35": 26.077161,
+    "40": 25.433176,
+    "45": 25.43153,
+    "50": 24.872876,
+    "55": 24.625227,
+    "60": 24.299309,
+    "65": 23.903637,
+    "70": 23.801404,
+    "75": 23.588384,
+    "80": 23.588877,
+    "85": 23.326791,
+    "90": 23.223242,
+    "95": 23.165449,
+    "100": 23.087866,
+    "105": 22.980459,
+    "110": 22.934753,
+    "115": 22.786211,
+    "120": 22.689042,
+    "125": 22.621406,
+    "130": 22.613504,
+    "135": 22.594457,
+    "140": 22.440844,
+    "145": 22.44362,
+    "150": 22.360985,
+    "155": 22.314275,
+    "160": 22.202649,
+    "165": 22.247698,
+    "170": 22.175458,
+    "175": 22.123253,
+    "180": 22.131359,
+    "185": 22.108287,
+    "190": 22.097813,
+    "195": 22.02943,
+    "200": 22.028525,
+    "205": 22.01831,
+    "210": 22.004523,
+    "215": 22.002058,
+    "220": 21.978844,
+    "225": 21.953293,
+    "230": 21.954426,
+    "235": 21.959078,
+    "240": 21.944523
+   }
+  },
+  "best-15.screen": {
+   "command": "./shell-v4 md sto/best-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 10 80 1 .25",
+   "sha256": "c92b01f686dcc53a0ce15d200484df91bddb8bd8bcf124038371bd36a5f27cd3",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 320000,
+     "steps": 80,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 17806000,
+     "rebuilds": 8,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 291.94981,
+     "drift_meV_atom": 0.00420023296,
+     "max_abs_drift_meV_atom": 0.00629626296,
+     "net_force_eV_A": "(5.5730343e-06,-7.8841113e-05,-7.180078e-05)",
+     "max_net_force_eV_A": 0.00017829252,
+     "wall_s": 0.89389728,
+     "ns_atom_step": 34.917862
+    }
+   ]
+  },
+  "best-19.Sr-O": {
+   "command": "./shell-v4 dump sto/best-19.shl /mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Sr-O.xyz sto/best-19.Sr-O.tsv",
+   "sha256": "543c56f9a276339228fe76c503ebdafe0b344aee4af9a23611129c4f615b5a34",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "r_A": 0.8,
+   "signed_pair_eV_A_fp32_fp64": [
+    74.81867430422814,
+    74.81869884550326
+   ],
+   "rms_meV_A": 0.001419314754194426,
+   "max_meV_A": 0.01939595545508155
+  },
+  "best-19.Ti-O": {
+   "command": "./shell-v4 dump sto/best-19.shl /mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Ti-O.xyz sto/best-19.Ti-O.tsv",
+   "sha256": "630d3baffec4fadccb1065333e338d8ac695a60e68496f1ef2f8d227789838f5",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "r_A": 0.8000000000000002,
+   "signed_pair_eV_A_fp32_fp64": [
+    22.489790014580155,
+    22.489789918922845
+   ],
+   "rms_meV_A": 0.0009094327326519741,
+   "max_meV_A": 0.007206088239897213
+  },
+  "best-19.check": {
+   "command": "./shell-v4 check sto/best-19.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "8d2728ccf1a6738bf1878049b9de50167fd6b09ceaff6587a363174e34b6dab2",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 9.26529298e-10,
+   "affine": 2.27558061e-09,
+   "blocks": 21,
+   "max_relative": 5.693e-09,
+   "affine_position": 9.265e-10,
+   "O3": 1.599e-14,
+   "frames": 30,
+   "E": 0.080323,
+   "F": 21.438551,
+   "S": 0.126454,
+   "maxF": 164.45683,
+   "F_rms": 0.00092633409,
+   "max": 0.006826711,
+   "signed": 1.3087568e-05,
+   "maxE": 4.6377192e-05,
+   "maxVirial": 0.0003493846
+  },
+  "best-19.fit": {
+   "command": "./shell-v4 fit sto 19 32 5.3 4.9 .85 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/best-19.shl 100",
+   "sha256": "20e0aea1ca40dfe8761c6c59c6e126f33ee8dea966895213a82ffe4255450235",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "93209473f56ef6842b1438e257c5091246b61acb6ec0c82cda6cc704705cf8d8",
+   "best": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 20.68,
+    "frames": 30,
+    "E": 0.080323,
+    "F": 21.438556,
+    "S": 0.126455,
+    "maxF": 164.4585
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 20.68,
+    "frames": 30,
+    "E": 0.080323,
+    "F": 21.438556,
+    "S": 0.126455,
+    "maxF": 164.4585
+   },
+   "curve": {
+    "1": 259.914469,
+    "5": 52.532423,
+    "10": 34.97857,
+    "15": 29.807672,
+    "20": 27.901968,
+    "25": 27.041702,
+    "30": 25.800301,
+    "35": 25.324821,
+    "40": 24.898722,
+    "45": 24.890283,
+    "50": 24.375603,
+    "55": 24.071819,
+    "60": 23.970393,
+    "65": 23.557723,
+    "70": 23.399613,
+    "75": 23.214233,
+    "80": 23.012708,
+    "85": 22.922552,
+    "90": 22.935066,
+    "95": 22.837791,
+    "100": 22.629194,
+    "105": 22.469481,
+    "110": 22.461034,
+    "115": 22.331781,
+    "120": 22.244984,
+    "125": 22.182529,
+    "130": 22.05828,
+    "135": 22.040108,
+    "140": 22.003112,
+    "145": 21.929377,
+    "150": 21.845369,
+    "155": 21.815378,
+    "160": 21.729355,
+    "165": 21.721394,
+    "170": 21.703804,
+    "175": 21.620248,
+    "180": 21.633116,
+    "185": 21.615331,
+    "190": 21.572375,
+    "195": 21.532858,
+    "200": 21.523895,
+    "205": 21.520216,
+    "210": 21.50458,
+    "215": 21.489702,
+    "220": 21.476409,
+    "225": 21.45239,
+    "230": 21.4416,
+    "235": 21.444593,
+    "240": 21.438556
+   }
+  },
+  "best-19.memcheck": {
+   "command": "compute-sanitizer --error-exitcode 4 --tool memcheck ./shell-v4 md sto/best-19.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 1 3 1 .01",
+   "sha256": "919c018c365bce6bce5bf9130916a5a556ca343103eac30e894c3ae1792aca14",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "summary": "========= ERROR SUMMARY: 0 errors",
+   "md": [
+    {
+     "n": 320,
+     "steps": 3,
+     "dt_fs": 1,
+     "skin_A": 0.01,
+     "edges": 16048,
+     "rebuilds": 3,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 310.05672,
+     "drift_meV_atom": 0.0011627033,
+     "max_abs_drift_meV_atom": 0.0011627033,
+     "net_force_eV_A": "(-1.2265518e-06,-1.0170043e-06,-9.5926225e-07)",
+     "max_net_force_eV_A": 1.8598148e-06,
+     "wall_s": 0.013081002,
+     "ns_atom_step": 13626.044
+    }
+   ]
+  },
+  "best-19.nve": {
+   "command": "./shell-v4 md sto/best-19.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 1 10000 1 .25",
+   "sha256": "810e628c26f43ee900dbbe41f83857202cba3004ef6b084c53bc5bb780c6bcde",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 320,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 17850,
+     "rebuilds": 1078,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 322.26082,
+     "drift_meV_atom": -0.00332242951,
+     "max_abs_drift_meV_atom": 0.0121569533,
+     "net_force_eV_A": "(-8.1025064e-07,-1.7080456e-06,-5.0477684e-07)",
+     "max_net_force_eV_A": 4.8408295e-06,
+     "wall_s": 0.56193869,
+     "ns_atom_step": 175.60584
+    }
+   ]
+  },
+  "best-19.racecheck": {
+   "command": "compute-sanitizer --error-exitcode 4 --tool racecheck ./shell-v4 md sto/best-19.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 1 3 1 .01",
+   "sha256": "b6408aea71dd4cb15d6103419cd004f8e9997cd71b2158f8a1445d7c5832f53b",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "summary": "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",
+   "md": [
+    {
+     "n": 320,
+     "steps": 3,
+     "dt_fs": 1,
+     "skin_A": 0.01,
+     "edges": 16048,
+     "rebuilds": 3,
+     "graph": 0,
+     "T0_K": 311.99234,
+     "T_K": 310.05672,
+     "drift_meV_atom": 0.00119092516,
+     "max_abs_drift_meV_atom": 0.00119092516,
+     "net_force_eV_A": "(-1.0579824e-06,-1.359731e-06,6.519258e-07)",
+     "max_net_force_eV_A": 2.0517019e-06,
+     "wall_s": 0.45307796,
+     "ns_atom_step": 471956.2
+    }
+   ]
+  },
+  "best-19.screen": {
+   "command": "./shell-v4 md sto/best-19.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 10 80 1 .25",
+   "sha256": "d7e25ffd767078862d883ef4746c9265e4fe6114c7c253f64db39650703f09a9",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 320000,
+     "steps": 80,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 17818000,
+     "rebuilds": 8,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 292.75606,
+     "drift_meV_atom": 0.0039837492,
+     "max_abs_drift_meV_atom": 0.0064154617,
+     "net_force_eV_A": "(-0.00012136949,4.6434347e-05,1.0947697e-05)",
+     "max_net_force_eV_A": 0.00019033149,
+     "wall_s": 0.90528244,
+     "ns_atom_step": 35.362595
+    }
+   ]
+  },
+  "best-19.small42-1": {
+   "command": "./shell-v4 md sto/best-19.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 10000 1 .5",
+   "sha256": "dd01d612eeffcc8a0affae21d61b89c9e23c2b7efa42b45c58d292b81ff7c934",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 40,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.5,
+     "edges": 2674,
+     "rebuilds": 379,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 274.0914,
+     "drift_meV_atom": 0.00193946058,
+     "max_abs_drift_meV_atom": 0.0429133672,
+     "net_force_eV_A": "(3.3527613e-07,-2.6077032e-07,3.7625432e-07)",
+     "max_net_force_eV_A": 1.5608255e-06,
+     "wall_s": 0.41898522,
+     "ns_atom_step": 1047.463
+    }
+   ]
+  },
+  "best-19.small43-1": {
+   "command": "./shell-v4 md sto/best-19.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 10000 1 .5",
+   "sha256": "353d4eba618e9299a55e6367cf934c01a3304b3515188c04fa2a320d97f2b389",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 40,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.5,
+     "edges": 2696,
+     "rebuilds": 399,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 331.74019,
+     "drift_meV_atom": -0.0126351557,
+     "max_abs_drift_meV_atom": 0.0303527019,
+     "net_force_eV_A": "(-3.7252903e-09,8.6426735e-07,4.1350722e-07)",
+     "max_net_force_eV_A": 1.7697011e-06,
+     "wall_s": 0.42391535,
+     "ns_atom_step": 1059.7884
+    }
+   ]
+  },
+  "best-19.small44-1": {
+   "command": "./shell-v4 md sto/best-19.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 10000 1 .5",
+   "sha256": "c92e026091d58300bb9dbf307718ccc2d717736f108c776952c4b4302a11f1fe",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 40,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.5,
+     "edges": 2672,
+     "rebuilds": 388,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 267.98389,
+     "drift_meV_atom": 0.00572220953,
+     "max_abs_drift_meV_atom": 0.0318351293,
+     "net_force_eV_A": "(-2.1234155e-07,-1.4901161e-08,-7.4505806e-07)",
+     "max_net_force_eV_A": 1.7487451e-06,
+     "wall_s": 0.42381477,
+     "ns_atom_step": 1059.5369
+    }
+   ]
+  },
+  "both-19.fit": {
+   "command": "./shell fit sto 19 32 5.3 4.9 .85 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/both-19.shl 100",
+   "sha256": "9dc2ed2fe109c7f021d2fc8d19a7c9605a54f447418daa887836877a313a7396",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "47ca51c950f1ed5f05bebb3642eeeecc81e4a1e8f693cab896441dc46b6f6b5e",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 5.17,
+    "frames": 30,
+    "E": 0.095941,
+    "F": 24.21045,
+    "S": 0.145143,
+    "maxF": 209.14162
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 5.17,
+    "frames": 30,
+    "E": 0.095941,
+    "F": 24.21045,
+    "S": 0.145143,
+    "maxF": 209.14162
+   },
+   "curve": {
+    "1": 258.095184,
+    "5": 51.910569,
+    "10": 33.560615,
+    "15": 30.493107,
+    "20": 28.63913,
+    "25": 27.46433,
+    "30": 26.075255,
+    "35": 25.35153,
+    "40": 24.821287,
+    "45": 24.54099,
+    "50": 24.331111,
+    "55": 24.260645,
+    "60": 24.21045
+   }
+  },
+  "both-19.images": {
+   "command": "./shell-v4 md sto/both-19.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 16 1 .03",
+   "sha256": "1986c9f2d45b5c50380f1dc166052bde609d10ca056b3f58ea41940c9be904a0",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "maxima": {
+    "maxF": 1.7623734e-06,
+    "dE_atom": 4.0745363e-08,
+    "dW_atom": 1.4677644e-07
+   },
+   "frames": 9,
+   "md": [
+    {
+     "n": 40,
+     "steps": 16,
+     "dt_fs": 1,
+     "skin_A": 0.03,
+     "edges": 2042,
+     "rebuilds": 8,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 303.26412,
+     "drift_meV_atom": -0.00965178889,
+     "max_abs_drift_meV_atom": 0.0136232792,
+     "net_force_eV_A": "(2.0861626e-07,1.4156103e-07,-3.6507845e-07)",
+     "max_net_force_eV_A": 1.0762495e-06,
+     "wall_s": 0.004947966,
+     "ns_atom_step": 7731.1969
+    }
+   ]
+  },
+  "first-0.fit": {
+   "command": "./shell fit sto 0 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-0.shl 100",
+   "sha256": "acdfba0b5961524d6633bed9981363b7fabdf59af67403f9efbfb106816b0068",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "83f6fe036810a0083ea5aa56a937af1a81065c91d612333aeffe461c1bc5718f",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.5,
+    "frames": 30,
+    "E": 0.36696,
+    "F": 122.605117,
+    "S": 0.760851,
+    "maxF": 841.02141
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.5,
+    "frames": 30,
+    "E": 0.36696,
+    "F": 122.605117,
+    "S": 0.760851,
+    "maxF": 841.02141
+   },
+   "curve": {
+    "1": 155.797082,
+    "5": 125.188199,
+    "10": 123.660516,
+    "15": 123.09745,
+    "20": 122.953956,
+    "25": 122.913088,
+    "30": 122.859411,
+    "35": 122.729601,
+    "40": 122.619802,
+    "45": 122.695413,
+    "50": 122.644115,
+    "55": 122.633784,
+    "60": 122.605117
+   }
+  },
+  "first-0.screen": {
+   "command": "./shell md sto/first-0.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 10 80 1 .25",
+   "sha256": "01bd830140db82c3d0ccfedc3de739e2bc1fbd5b49ff55483a4138cecef9db27",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 320000,
+     "steps": 80,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5042000,
+     "rebuilds": 8,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 295.95577,
+     "drift_meV_atom": 0.00315490631,
+     "max_abs_drift_meV_atom": 0.00688287104,
+     "net_force_eV_A": "(-6.5901317e-05,-2.0701438e-05,-1.8653926e-05)",
+     "max_net_force_eV_A": 0.00020566257,
+     "wall_s": 0.62247153,
+     "ns_atom_step": 24.315294
+    }
+   ]
+  },
+  "first-15.check": {
+   "command": "./shell check sto/first-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "b145beb7dd94e92f33ceaeddce0c2c5f02ebc1c07ae3311e6a44ec4afb63f6fc",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "blocks": 21,
+   "max_relative": 4.73e-09,
+   "affine_position": 3.586e-10,
+   "O3": 1.066e-14,
+   "frames": 30,
+   "E": 0.174356,
+   "F": 66.862023,
+   "S": 0.214525,
+   "maxF": 418.14251,
+   "F_rms": 0.00073401205,
+   "max": 0.0050006439,
+   "signed": 7.0832735e-05,
+   "maxE": 3.7383225e-05,
+   "maxVirial": 0.00015357545
+  },
+  "first-15.fit": {
+   "command": "./shell fit sto 15 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-15.shl 100",
+   "sha256": "34d9dcf699aef38977e12fbe2844a66bbbf17e81545fc0fe51fb4dfd0dfea6a3",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "7aa4a6f57c20d18818a5603a6a7afa6920616750f816197fe5267b7120a09508",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.95,
+    "frames": 30,
+    "E": 0.174356,
+    "F": 66.862022,
+    "S": 0.214525,
+    "maxF": 418.14245
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.95,
+    "frames": 30,
+    "E": 0.174356,
+    "F": 66.862022,
+    "S": 0.214525,
+    "maxF": 418.14245
+   },
+   "curve": {
+    "1": 157.584954,
+    "5": 83.227044,
+    "10": 72.394897,
+    "15": 70.261989,
+    "20": 69.088304,
+    "25": 68.459149,
+    "30": 67.948116,
+    "35": 67.538434,
+    "40": 67.220872,
+    "45": 67.053792,
+    "50": 66.913962,
+    "55": 66.925552,
+    "60": 66.862022
+   }
+  },
+  "first-15.screen": {
+   "command": "./shell md sto/first-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 10 80 1 .25",
+   "sha256": "700aac379ff7a557f49891fc00448828a482970bdf99a26cecc459b015bb5a8b",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 320000,
+     "steps": 80,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5044000,
+     "rebuilds": 8,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 296.14141,
+     "drift_meV_atom": 0.00245617118,
+     "max_abs_drift_meV_atom": 0.00693619213,
+     "net_force_eV_A": "(2.8917799e-05,-5.7555502e-05,0.00011274847)",
+     "max_net_force_eV_A": 0.00024229922,
+     "wall_s": 0.68298567,
+     "ns_atom_step": 26.679128
+    }
+   ]
+  },
+  "first-16.check": {
+   "command": "./shell-v4 check sto/first-16.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "b3b9b4a880f43f1efa89c67e0d96388647fc07d9c2ced31134b6b2be0d6d1755",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 5.29887481e-10,
+   "affine": 1.05083586e-09,
+   "blocks": 21,
+   "max_relative": 3.243e-08,
+   "affine_position": 5.299e-10,
+   "O3": 5.884e-15,
+   "frames": 30,
+   "E": 0.176297,
+   "F": 67.756314,
+   "S": 0.256939,
+   "maxF": 438.51953,
+   "F_rms": 0.00072979952,
+   "max": 0.0045806244,
+   "signed": 9.0839123e-05,
+   "maxE": 3.6410099e-05,
+   "maxVirial": 0.00020129
+  },
+  "first-16.fit": {
+   "command": "./shell fit sto 16 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-16.shl 100",
+   "sha256": "5c0902f4bd715e732b58bb8d280342ee7d630bbae8762bfdadb9628cdbc60aea",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "d7b97e93042d4f7e40a8bb050affdbede473b8dd938e9416012ef4247d4734da",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.01,
+    "frames": 30,
+    "E": 0.176297,
+    "F": 67.756313,
+    "S": 0.256939,
+    "maxF": 438.51953
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.01,
+    "frames": 30,
+    "E": 0.176297,
+    "F": 67.756313,
+    "S": 0.256939,
+    "maxF": 438.51953
+   },
+   "curve": {
+    "1": 155.93152,
+    "5": 84.449852,
+    "10": 75.632705,
+    "15": 71.249676,
+    "20": 70.380341,
+    "25": 69.737713,
+    "30": 69.076302,
+    "35": 68.620015,
+    "40": 68.23379,
+    "45": 68.04927,
+    "50": 67.858822,
+    "55": 67.809696,
+    "60": 67.756313
+   }
+  },
+  "first-19.fit": {
+   "command": "./shell fit sto 19 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-19.shl 100",
+   "sha256": "fe2a4f54536c4c1920b1479ddf2dd9ed89fdbe61db8f822bc1228584a5a686d7",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "d828c566de67464d65982227b5d71e4d1df47eebe5567ec557f03ae82c59c4cd",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.96,
+    "frames": 30,
+    "E": 0.189114,
+    "F": 64.935914,
+    "S": 0.261271,
+    "maxF": 475.10218
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.96,
+    "frames": 30,
+    "E": 0.189114,
+    "F": 64.935914,
+    "S": 0.261271,
+    "maxF": 475.10218
+   },
+   "curve": {
+    "1": 154.823819,
+    "5": 78.29586,
+    "10": 69.664057,
+    "15": 68.019454,
+    "20": 66.98105,
+    "25": 66.399731,
+    "30": 65.857673,
+    "35": 65.438969,
+    "40": 65.253935,
+    "45": 65.099191,
+    "50": 64.97286,
+    "55": 64.96283,
+    "60": 64.935914
+   }
+  },
+  "first-3.fit": {
+   "command": "./shell fit sto 3 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-3.shl 100",
+   "sha256": "5f6adce09e52fbbed8b7a16f87c37430b1ee19b34fd604d7846fd71d3b0d6193",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "74e9b6d2e7b48f1bcacdbafed87bcd100697a84bbaf687be41f636e9ba9deea2",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.355583,
+    "F": 114.172255,
+    "S": 0.779978,
+    "maxF": 830.02426
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.355583,
+    "F": 114.172255,
+    "S": 0.779978,
+    "maxF": 830.02426
+   },
+   "curve": {
+    "1": 158.941073,
+    "5": 119.711809,
+    "10": 116.695894,
+    "15": 115.441462,
+    "20": 115.127142,
+    "25": 114.810655,
+    "30": 114.596741,
+    "35": 114.533508,
+    "40": 114.220493,
+    "45": 114.34049,
+    "50": 114.188215,
+    "55": 114.223456,
+    "60": 114.172255
+   }
+  },
+  "first-4.fit": {
+   "command": "./shell fit sto 4 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-4.shl 100",
+   "sha256": "8a3f70642a92e55888a1c3e1a7271dad7c3e7f88ff4884fb19d485c9b7311482",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "29e1b30ba3a46a857c528db94d2bd0a2c3cc4a7f31bf91a48a97d8e501a78292",
+   "best": {
+    "epoch": 50,
+    "steps": 18300,
+    "seconds": 3.26,
+    "frames": 30,
+    "E": 0.330344,
+    "F": 115.671988,
+    "S": 1.20301,
+    "maxF": 752.61155
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.91,
+    "frames": 30,
+    "E": 0.339931,
+    "F": 115.673424,
+    "S": 1.151132,
+    "maxF": 758.0026
+   },
+   "curve": {
+    "1": 156.699317,
+    "5": 120.610025,
+    "10": 117.661934,
+    "15": 116.914045,
+    "20": 116.608836,
+    "25": 116.270787,
+    "30": 116.189866,
+    "35": 115.993202,
+    "40": 115.813128,
+    "45": 115.778144,
+    "50": 115.671988,
+    "55": 115.689772,
+    "60": 115.673424
+   }
+  },
+  "first-5.fit": {
+   "command": "./shell fit sto 5 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-5.shl 100",
+   "sha256": "10c4b5d37f6f87d21c6cde6dc316fd7feefa4774bd58dcb1250dc196a326c4f0",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "6481705acdbd8b13a6d0edda6afb9e99c76e88dffe971d9e300a7c31ab2870de",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.20097,
+    "F": 74.633315,
+    "S": 0.320543,
+    "maxF": 507.94378
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.9,
+    "frames": 30,
+    "E": 0.20097,
+    "F": 74.633315,
+    "S": 0.320543,
+    "maxF": 507.94378
+   },
+   "curve": {
+    "1": 158.019414,
+    "5": 87.65189,
+    "10": 78.313486,
+    "15": 77.100174,
+    "20": 76.54071,
+    "25": 76.157108,
+    "30": 75.726122,
+    "35": 75.354899,
+    "40": 75.000801,
+    "45": 74.926712,
+    "50": 74.735297,
+    "55": 74.715795,
+    "60": 74.633315
+   }
+  },
+  "first-7.fit": {
+   "command": "./shell fit sto 7 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-7.shl 100",
+   "sha256": "a551f9c3caa8f9fae34114e4edd49313be32ac4c941b392bba4e66c0fa02c0df",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "041ac97ea5a20f4f11fb306a52dc512b1b7dd37d5fc0acffb74e31b59907dfb3",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.205919,
+    "F": 74.309662,
+    "S": 0.338476,
+    "maxF": 528.78744
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.92,
+    "frames": 30,
+    "E": 0.205919,
+    "F": 74.309662,
+    "S": 0.338476,
+    "maxF": 528.78744
+   },
+   "curve": {
+    "1": 159.197315,
+    "5": 86.366771,
+    "10": 78.529797,
+    "15": 77.165923,
+    "20": 76.185986,
+    "25": 75.431346,
+    "30": 75.082122,
+    "35": 74.828204,
+    "40": 74.467495,
+    "45": 74.467156,
+    "50": 74.385746,
+    "55": 74.368792,
+    "60": 74.309662
+   }
+  },
+  "first-8.fit": {
+   "command": "./shell fit sto 8 32 3.5 2.6 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/first-8.shl 100",
+   "sha256": "63751688197304f59872f26adcacf34835100216bcde78f844b8c990f6a4d759",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "1b1ba573a67414949cb50d64d434d2dd158294655671476ace7eca45770d773c",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.208893,
+    "F": 74.149435,
+    "S": 0.317568,
+    "maxF": 536.18965
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.93,
+    "frames": 30,
+    "E": 0.208893,
+    "F": 74.149435,
+    "S": 0.317568,
+    "maxF": 536.18965
+   },
+   "curve": {
+    "1": 154.204145,
+    "5": 83.628281,
+    "10": 78.321296,
+    "15": 76.332492,
+    "20": 75.715092,
+    "25": 75.135665,
+    "30": 74.853509,
+    "35": 74.621895,
+    "40": 74.33205,
+    "45": 74.196999,
+    "50": 74.173917,
+    "55": 74.20615,
+    "60": 74.149435
+   }
+  },
+  "longR-0.fit": {
+   "command": "./shell fit sto 0 32 4.5 2.6 .75 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/longR-0.shl 100",
+   "sha256": "cece072401da4cdc95ca9c8cacbc939b42f7f2a4b79e495862d9209609aa80bb",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "2d86e9b177118f966e69fd66642673df62d3665c9d87f7ac6072bba23f3d4ab0",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.84,
+    "frames": 30,
+    "E": 0.226641,
+    "F": 61.276818,
+    "S": 0.325083,
+    "maxF": 359.98772
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 3.84,
+    "frames": 30,
+    "E": 0.226641,
+    "F": 61.276818,
+    "S": 0.325083,
+    "maxF": 359.98772
+   },
+   "curve": {
+    "1": 147.881069,
+    "5": 71.471185,
+    "10": 65.603753,
+    "15": 63.797572,
+    "20": 63.070627,
+    "25": 62.491045,
+    "30": 62.075817,
+    "35": 61.831671,
+    "40": 61.610949,
+    "45": 61.459055,
+    "50": 61.371221,
+    "55": 61.305079,
+    "60": 61.276818
+   }
+  },
+  "longR-19.fit": {
+   "command": "./shell fit sto 19 32 4.5 2.6 .75 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/longR-19.shl 100",
+   "sha256": "fc0fb8695667ca9ed28962f69adbb430ba353e9b52acb1e7ca899472f8ca55b4",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "5cb96ad3f623ecb7b58645e30195abd0bdd619d200e9b80ce3626cb38c61534f",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.33,
+    "frames": 30,
+    "E": 0.20009,
+    "F": 57.581458,
+    "S": 0.371202,
+    "maxF": 343.5085
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.33,
+    "frames": 30,
+    "E": 0.20009,
+    "F": 57.581458,
+    "S": 0.371202,
+    "maxF": 343.5085
+   },
+   "curve": {
+    "1": 145.903403,
+    "5": 69.169267,
+    "10": 62.902778,
+    "15": 60.762554,
+    "20": 59.913578,
+    "25": 59.125978,
+    "30": 58.626785,
+    "35": 58.34111,
+    "40": 57.992432,
+    "45": 57.884358,
+    "50": 57.714105,
+    "55": 57.608186,
+    "60": 57.581458
+   }
+  },
+  "nom-0-nom-15.pair": {
+   "command": "./shell-v4 compare sto/nom-0.shl sto/nom-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 10 480 1 .25",
+   "sha256": "511dbeeb0c4b83d68c9bf08013b819283685ad6776450218b5bb0e6ee8394836",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "model": "A",
+     "mode": 0,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5048000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 297.43759,
+     "drift_meV_atom": 0.00238870742,
+     "max_abs_drift_meV_atom": 0.00750369148,
+     "net_force_eV_A": "(1.4634337e-05,3.5795616e-05,1.9904692e-06)",
+     "max_net_force_eV_A": 0.00015445373,
+     "wall_s": 3.8228967,
+     "ns_atom_step": 24.888651
+    },
+    {
+     "model": "B",
+     "mode": 15,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5032000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 298.39161,
+     "drift_meV_atom": 0.000524320988,
+     "max_abs_drift_meV_atom": 0.00901045087,
+     "net_force_eV_A": "(-5.6635821e-05,-3.9157923e-05,-7.4339099e-05)",
+     "max_net_force_eV_A": 0.00033031629,
+     "wall_s": 4.1639327,
+     "ns_atom_step": 27.108937
+    },
+    {
+     "model": "B",
+     "mode": 15,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5032000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 298.39161,
+     "drift_meV_atom": 0.000524366181,
+     "max_abs_drift_meV_atom": 0.00901075706,
+     "net_force_eV_A": "(-1.3707206e-05,1.6653212e-05,-3.9682258e-05)",
+     "max_net_force_eV_A": 0.00034282344,
+     "wall_s": 4.1740537,
+     "ns_atom_step": 27.174829
+    },
+    {
+     "model": "A",
+     "mode": 0,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5048000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 297.43759,
+     "drift_meV_atom": 0.00238865626,
+     "max_abs_drift_meV_atom": 0.00750356749,
+     "net_force_eV_A": "(1.9765459e-05,4.5310007e-05,7.172348e-06)",
+     "max_net_force_eV_A": 0.00014098712,
+     "wall_s": 3.850246,
+     "ns_atom_step": 25.066706
+    },
+    {
+     "model": "B",
+     "mode": 15,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5032000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 298.39161,
+     "drift_meV_atom": 0.00052379117,
+     "max_abs_drift_meV_atom": 0.00901065455,
+     "net_force_eV_A": "(-6.4437976e-05,-7.2402181e-05,-5.3459546e-05)",
+     "max_net_force_eV_A": 0.00033922063,
+     "wall_s": 4.1837103,
+     "ns_atom_step": 27.237697
+    },
+    {
+     "model": "A",
+     "mode": 0,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5048000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 297.43759,
+     "drift_meV_atom": 0.00238905639,
+     "max_abs_drift_meV_atom": 0.0075036978,
+     "net_force_eV_A": "(2.9167277e-05,3.669085e-05,-2.6356429e-06)",
+     "max_net_force_eV_A": 0.00014963395,
+     "wall_s": 3.8667647,
+     "ns_atom_step": 25.174249
+    },
+    {
+     "model": "A",
+     "mode": 0,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5048000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 297.43759,
+     "drift_meV_atom": 0.00238856107,
+     "max_abs_drift_meV_atom": 0.00750424937,
+     "net_force_eV_A": "(-2.6513124e-05,8.6161308e-06,-1.8673483e-05)",
+     "max_net_force_eV_A": 0.00013552987,
+     "wall_s": 3.8706257,
+     "ns_atom_step": 25.199386
+    },
+    {
+     "model": "B",
+     "mode": 15,
+     "H": 32,
+     "params": 6993,
+     "packed": 1,
+     "n": 320000,
+     "steps": 480,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5032000,
+     "rebuilds": 51,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 298.39161,
+     "drift_meV_atom": 0.000524173564,
+     "max_abs_drift_meV_atom": 0.00901062734,
+     "net_force_eV_A": "(-2.1366868e-05,-5.4185744e-05,-6.4177439e-05)",
+     "max_net_force_eV_A": 0.0003458827,
+     "wall_s": 4.2122245,
+     "ns_atom_step": 27.423336
+    }
+   ],
+   "means_ns_atom_step": {
+    "A": [
+     24.9776785,
+     25.1868175,
+     25.082248
+    ],
+    "B": [
+     27.141883,
+     27.3305165,
+     27.23619975
+    ]
+   }
+  },
+  "nom-0.fit": {
+   "command": "./shell fit sto 0 32 3.5 2.6 .65 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/nom-0.shl 100",
+   "sha256": "d40bc19b549d9e77ea0a01726871e62710f512a3fc1293eaa0113fe7007c285b",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "883c4125cd0e29fa2538b8836964aa2b585120746893d5d78536c5a3a9529dfd",
+   "best": {
+    "epoch": 135,
+    "steps": 49410,
+    "seconds": 7.83,
+    "frames": 30,
+    "E": 0.326858,
+    "F": 122.950618,
+    "S": 0.680837,
+    "maxF": 836.4042
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 13.89,
+    "frames": 30,
+    "E": 0.370848,
+    "F": 123.03072,
+    "S": 0.755781,
+    "maxF": 833.2557
+   },
+   "curve": {
+    "1": 158.040446,
+    "5": 124.998498,
+    "10": 123.660204,
+    "15": 123.272101,
+    "20": 123.224147,
+    "25": 123.407428,
+    "30": 123.110396,
+    "35": 123.301951,
+    "40": 123.005064,
+    "45": 123.144596,
+    "50": 123.06663,
+    "55": 123.12332,
+    "60": 123.048941,
+    "65": 123.048635,
+    "70": 123.055679,
+    "75": 122.983186,
+    "80": 123.005274,
+    "85": 122.980309,
+    "90": 123.062812,
+    "95": 123.094873,
+    "100": 123.035551,
+    "105": 123.101898,
+    "110": 122.999716,
+    "115": 122.975666,
+    "120": 122.998401,
+    "125": 123.116247,
+    "130": 123.238714,
+    "135": 122.950618,
+    "140": 123.012567,
+    "145": 123.092137,
+    "150": 123.189664,
+    "155": 123.044648,
+    "160": 123.029222,
+    "165": 122.982787,
+    "170": 123.031548,
+    "175": 123.085574,
+    "180": 123.115824,
+    "185": 123.052246,
+    "190": 123.026375,
+    "195": 122.986693,
+    "200": 123.087864,
+    "205": 123.04704,
+    "210": 123.052023,
+    "215": 123.018015,
+    "220": 123.021343,
+    "225": 123.04736,
+    "230": 123.030138,
+    "235": 123.035454,
+    "240": 123.03072
+   }
+  },
+  "nom-15.Sr-O": {
+   "command": "./shell-v4 dump sto/nom-15.shl /mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Sr-O.xyz sto/nom-15.Sr-O.tsv",
+   "sha256": "07329dc2b1c83821b4e32732527565dd8c2fc647c7954a676f4a9b9dea2cd969",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "r_A": 0.8,
+   "signed_pair_eV_A_fp32_fp64": [
+    74.03005779747613,
+    74.03008264242452
+   ],
+   "rms_meV_A": 0.0014470856129482706,
+   "max_meV_A": 0.019590477052133792
+  },
+  "nom-15.Ti-O": {
+   "command": "./shell-v4 dump sto/nom-15.shl /mnt/homes/zwingel/pareto_dec17/relay/lift/gatesE/Ti-O.xyz sto/nom-15.Ti-O.tsv",
+   "sha256": "67d6488451eb7caa34390dfca0dd09d64bc0d12f103623616be52621c43500f9",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "r_A": 0.8000000000000002,
+   "signed_pair_eV_A_fp32_fp64": [
+    25.864970325872967,
+    25.864992797898143
+   ],
+   "rms_meV_A": 0.0025481759167268504,
+   "max_meV_A": 0.0496206938791488
+  },
+  "nom-15.check": {
+   "command": "./shell-v4 check sto/nom-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "2b7be169273c0f83a169a7bcce75639738d69c048b89abc7c7c5ca330df140f1",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 2.95667602e-10,
+   "affine": 1.37038114e-09,
+   "blocks": 21,
+   "max_relative": 7.573e-08,
+   "affine_position": 2.957e-10,
+   "O3": 6.661e-15,
+   "frames": 30,
+   "E": 0.181297,
+   "F": 64.420278,
+   "S": 0.184529,
+   "maxF": 436.08111,
+   "F_rms": 0.00089521074,
+   "max": 0.0071495097,
+   "signed": 9.0697294e-05,
+   "maxE": 6.7380763e-05,
+   "maxVirial": 0.00045720112
+  },
+  "nom-15.fit": {
+   "command": "./shell fit sto 15 32 3.5 2.6 .65 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/nom-15.shl 100",
+   "sha256": "b518279163585eb182fe787168657537f40b37fe34320a3ca010c627dd35b3e8",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "59d840092e04428a01b624720fb4df75dfd4bf817c34e0581fc49071ffb37ebb",
+   "best": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 15.75,
+    "frames": 30,
+    "E": 0.181297,
+    "F": 64.420278,
+    "S": 0.184529,
+    "maxF": 436.08099
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 15.75,
+    "frames": 30,
+    "E": 0.181297,
+    "F": 64.420278,
+    "S": 0.184529,
+    "maxF": 436.08099
+   },
+   "curve": {
+    "1": 154.38618,
+    "5": 81.054514,
+    "10": 71.504058,
+    "15": 69.635519,
+    "20": 68.815781,
+    "25": 68.120071,
+    "30": 67.330233,
+    "35": 66.784751,
+    "40": 66.375346,
+    "45": 65.996506,
+    "50": 65.835752,
+    "55": 65.622247,
+    "60": 65.415711,
+    "65": 65.4056,
+    "70": 65.181484,
+    "75": 65.1066,
+    "80": 64.978423,
+    "85": 65.11183,
+    "90": 64.88846,
+    "95": 64.878094,
+    "100": 64.814724,
+    "105": 64.854072,
+    "110": 64.720197,
+    "115": 64.784359,
+    "120": 64.708914,
+    "125": 64.662749,
+    "130": 64.679984,
+    "135": 64.653209,
+    "140": 64.660405,
+    "145": 64.664061,
+    "150": 64.515461,
+    "155": 64.579281,
+    "160": 64.462161,
+    "165": 64.541841,
+    "170": 64.524292,
+    "175": 64.490143,
+    "180": 64.501586,
+    "185": 64.484331,
+    "190": 64.456623,
+    "195": 64.450532,
+    "200": 64.458919,
+    "205": 64.467207,
+    "210": 64.439898,
+    "215": 64.436106,
+    "220": 64.424718,
+    "225": 64.430167,
+    "230": 64.422165,
+    "235": 64.42029,
+    "240": 64.420278
+   }
+  },
+  "nom-15.images": {
+   "command": "./shell-v4 md sto/nom-15.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 16 1 .03",
+   "sha256": "4d7d8bb7719dd79e9109593b201929aa7f1909f1302855fd16341c65244b8909",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "maxima": {
+    "maxF": 1.7083777e-06,
+    "dE_atom": 2.1850428e-08,
+    "dW_atom": 2.3022294e-07
+   },
+   "frames": 9,
+   "md": [
+    {
+     "n": 40,
+     "steps": 16,
+     "dt_fs": 1,
+     "skin_A": 0.03,
+     "edges": 610,
+     "rebuilds": 8,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 306.01103,
+     "drift_meV_atom": -0.0117476764,
+     "max_abs_drift_meV_atom": 0.0128843275,
+     "net_force_eV_A": "(4.8801303e-07,-1.6763806e-07,-1.15484e-07)",
+     "max_net_force_eV_A": 8.3501366e-07,
+     "wall_s": 0.003064144,
+     "ns_atom_step": 4787.725
+    }
+   ]
+  },
+  "nom-15.memcheck": {
+   "command": "compute-sanitizer --error-exitcode 4 --tool memcheck ./shell-v4 md sto/nom-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 1 3 1 .01",
+   "sha256": "5cb591a173442fd6fe889460c84bbe0d1c3b546ca783b1c6425cd71ca73c20d4",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "summary": "========= ERROR SUMMARY: 0 errors",
+   "md": [
+    {
+     "n": 320,
+     "steps": 3,
+     "dt_fs": 1,
+     "skin_A": 0.01,
+     "edges": 4740,
+     "rebuilds": 3,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 309.66578,
+     "drift_meV_atom": 0.00157461031,
+     "max_abs_drift_meV_atom": 0.00157461031,
+     "net_force_eV_A": "(8.1397593e-07,9.0710819e-07,-4.8149377e-07)",
+     "max_net_force_eV_A": 1.3999609e-06,
+     "wall_s": 0.011028683,
+     "ns_atom_step": 11488.211
+    }
+   ]
+  },
+  "nom-15.nve": {
+   "command": "./shell-v4 md sto/nom-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 1 10000 1 .25",
+   "sha256": "2d6729de270a5c614e53e1c43f29fab7ef228b0ce20c5b0cc4f75279538eb9d6",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 320,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.25,
+     "edges": 5014,
+     "rebuilds": 1079,
+     "graph": 1,
+     "T0_K": 311.99234,
+     "T_K": 274.98423,
+     "drift_meV_atom": 0.0057798297,
+     "max_abs_drift_meV_atom": 0.0113499115,
+     "net_force_eV_A": "(-9.8720193e-08,-9.8906457e-07,8.5681677e-08)",
+     "max_net_force_eV_A": 3.3553552e-06,
+     "wall_s": 0.45518168,
+     "ns_atom_step": 142.24428
+    }
+   ]
+  },
+  "nom-15.racecheck": {
+   "command": "compute-sanitizer --error-exitcode 4 --tool racecheck ./shell-v4 md sto/nom-15.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz 1 3 1 .01",
+   "sha256": "2cabfc1ef40a1656ae042c9d0c30fdb1b198ff9cd00462cc901cd615ebcc22fe",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "summary": "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",
+   "md": [
+    {
+     "n": 320,
+     "steps": 3,
+     "dt_fs": 1,
+     "skin_A": 0.01,
+     "edges": 4740,
+     "rebuilds": 3,
+     "graph": 0,
+     "T0_K": 311.99234,
+     "T_K": 309.66578,
+     "drift_meV_atom": 0.00156433064,
+     "max_abs_drift_meV_atom": 0.00156433064,
+     "net_force_eV_A": "(1.8663704e-06,-5.2526593e-07,6.1281025e-07)",
+     "max_net_force_eV_A": 2.0334157e-06,
+     "wall_s": 0.42984324,
+     "ns_atom_step": 447753.37
+    }
+   ]
+  },
+  "nom-15.small42-1": {
+   "command": "./shell-v4 md sto/nom-15.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 10000 1 .5",
+   "sha256": "3ecd4c1ecdb614522c22965749322851aa6fa8e8cfa055017778597611895f7f",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 40,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.5,
+     "edges": 808,
+     "rebuilds": 403,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 331.53139,
+     "drift_meV_atom": -0.0141328241,
+     "max_abs_drift_meV_atom": 0.0292101603,
+     "net_force_eV_A": "(5.5879354e-09,-1.9744039e-07,2.6077032e-08)",
+     "max_net_force_eV_A": 1.2806603e-06,
+     "wall_s": 0.33247363,
+     "ns_atom_step": 831.18408
+    }
+   ]
+  },
+  "nom-15.small43-1": {
+   "command": "./shell-v4 md sto/nom-15.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 10000 1 .5",
+   "sha256": "d3e796800fd587ec8262c4085c29be32284dce82baa19d3a1a02abbed3dc2613",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 40,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.5,
+     "edges": 812,
+     "rebuilds": 411,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 363.60716,
+     "drift_meV_atom": -0.0124332708,
+     "max_abs_drift_meV_atom": 0.0344965084,
+     "net_force_eV_A": "(-3.7252903e-08,-4.4703484e-08,-2.1234155e-07)",
+     "max_net_force_eV_A": 1.1670702e-06,
+     "wall_s": 0.33400423,
+     "ns_atom_step": 835.01057
+    }
+   ]
+  },
+  "nom-15.small44-1": {
+   "command": "./shell-v4 md sto/nom-15.shl /mnt/homes/zwingel/loup-f-radial/v1/sto-40.xyz 1 10000 1 .5",
+   "sha256": "e981a27d8ab3e8bd57fc376306bcbbb23e1fe74c6f650d26d03f3daebf620095",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "md": [
+    {
+     "n": 40,
+     "steps": 10000,
+     "dt_fs": 1,
+     "skin_A": 0.5,
+     "edges": 814,
+     "rebuilds": 398,
+     "graph": 1,
+     "T0_K": 292.5,
+     "T_K": 306.62137,
+     "drift_meV_atom": -0.000205497886,
+     "max_abs_drift_meV_atom": 0.0413912463,
+     "net_force_eV_A": "(5.9604645e-08,2.3469329e-07,-1.8440187e-07)",
+     "max_net_force_eV_A": 1.237189e-06,
+     "wall_s": 0.33184428,
+     "ns_atom_step": 829.6107
+    }
+   ]
+  },
+  "nom-19.check": {
+   "command": "./shell-v4 check sto/nom-19.shl /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+   "sha256": "edf1ba1004e94a33b2739d9388ea45a111cf41a83246b91eb248016d7e22aba6",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "force": 2.79079093e-10,
+   "affine": 1.32567379e-09,
+   "blocks": 21,
+   "max_relative": 4.648e-09,
+   "affine_position": 2.791e-10,
+   "O3": 1.071e-14,
+   "frames": 30,
+   "E": 0.172355,
+   "F": 63.860413,
+   "S": 0.217077,
+   "maxF": 457.67363,
+   "F_rms": 0.000948697,
+   "max": 0.0063860865,
+   "signed": 6.8973406e-05,
+   "maxE": 8.670674e-05,
+   "maxVirial": 0.00052558861
+  },
+  "nom-19.fit": {
+   "command": "./shell fit sto 19 32 3.5 2.6 .65 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/nom-19.shl 100",
+   "sha256": "5e29fdb657212f725a57639d2e510fe2495ecd1eda0e51b1aeb966ccc39b0dcb",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "fdaae591b937b668b3f4b3bbd2bb77007d54f577a6098861e635982a07d90e88",
+   "best": {
+    "epoch": 235,
+    "steps": 86010,
+    "seconds": 15.51,
+    "frames": 30,
+    "E": 0.172355,
+    "F": 63.860414,
+    "S": 0.217077,
+    "maxF": 457.6736
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 15.84,
+    "frames": 30,
+    "E": 0.171646,
+    "F": 63.876599,
+    "S": 0.213805,
+    "maxF": 455.95738
+   },
+   "curve": {
+    "1": 155.966768,
+    "5": 80.211123,
+    "10": 70.305311,
+    "15": 68.286225,
+    "20": 67.268709,
+    "25": 66.318199,
+    "30": 65.722947,
+    "35": 65.360872,
+    "40": 65.120926,
+    "45": 64.974981,
+    "50": 64.822971,
+    "55": 64.700981,
+    "60": 64.74636,
+    "65": 64.729509,
+    "70": 64.685257,
+    "75": 64.618231,
+    "80": 64.485887,
+    "85": 64.435195,
+    "90": 64.448011,
+    "95": 64.309517,
+    "100": 64.253982,
+    "105": 64.271848,
+    "110": 64.173884,
+    "115": 64.175952,
+    "120": 64.183043,
+    "125": 64.130795,
+    "130": 64.10529,
+    "135": 64.107518,
+    "140": 64.172596,
+    "145": 64.110696,
+    "150": 64.060098,
+    "155": 64.06853,
+    "160": 63.987914,
+    "165": 64.002385,
+    "170": 64.042249,
+    "175": 64.008183,
+    "180": 63.974244,
+    "185": 63.949485,
+    "190": 63.950329,
+    "195": 63.917189,
+    "200": 63.889033,
+    "205": 63.933562,
+    "210": 63.89907,
+    "215": 63.892544,
+    "220": 63.862162,
+    "225": 63.879856,
+    "230": 63.877913,
+    "235": 63.860414,
+    "240": 63.876599
+   }
+  },
+  "nom-4.fit": {
+   "command": "./shell-v4 fit sto 4 32 3.5 2.6 .65 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/nom-4.shl 100",
+   "sha256": "67b13ca297e700d59ad9c6f5ce6cdadaf014838a8e4bd08a520eb83b6217e87d",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "2cd778cb9e11b94289c75898d3f91cacf8735bcad88005310637c8cec9e51316",
+   "best": {
+    "epoch": 215,
+    "steps": 78690,
+    "seconds": 13.92,
+    "frames": 30,
+    "E": 0.333549,
+    "F": 114.799655,
+    "S": 1.097654,
+    "maxF": 775.78749
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 15.53,
+    "frames": 30,
+    "E": 0.344818,
+    "F": 114.816673,
+    "S": 1.0863,
+    "maxF": 774.77025
+   },
+   "curve": {
+    "1": 156.906685,
+    "5": 119.750766,
+    "10": 116.920595,
+    "15": 116.283785,
+    "20": 115.88073,
+    "25": 115.619027,
+    "30": 115.621974,
+    "35": 115.601339,
+    "40": 115.409477,
+    "45": 115.394202,
+    "50": 115.265048,
+    "55": 115.302463,
+    "60": 115.261118,
+    "65": 115.265821,
+    "70": 115.101692,
+    "75": 115.065921,
+    "80": 115.012313,
+    "85": 115.078945,
+    "90": 115.046553,
+    "95": 115.207613,
+    "100": 114.964738,
+    "105": 115.086796,
+    "110": 114.974269,
+    "115": 115.093658,
+    "120": 115.078242,
+    "125": 114.966441,
+    "130": 115.046709,
+    "135": 115.015314,
+    "140": 114.802831,
+    "145": 114.902005,
+    "150": 114.856651,
+    "155": 114.832152,
+    "160": 114.854989,
+    "165": 114.883513,
+    "170": 114.890678,
+    "175": 114.859802,
+    "180": 114.920903,
+    "185": 114.822317,
+    "190": 114.841918,
+    "195": 114.826542,
+    "200": 114.822168,
+    "205": 114.882715,
+    "210": 114.87789,
+    "215": 114.799655,
+    "220": 114.821652,
+    "225": 114.831515,
+    "230": 114.801633,
+    "235": 114.818297,
+    "240": 114.816673
+   }
+  },
+  "nom-5.fit": {
+   "command": "./shell-v4 fit sto 5 32 3.5 2.6 .65 42 240 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/nom-5.shl 100",
+   "sha256": "a6ef1a061d69989d16b837872f8f4d1ff48c44847e7acfc51ae74881cf04b687",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "1cdd71f4d0f7788df431cdc5903f41006c7713810ca3315fbcfbe69417f6d712",
+   "best": {
+    "epoch": 220,
+    "steps": 80520,
+    "seconds": 14.27,
+    "frames": 30,
+    "E": 0.363424,
+    "F": 114.667458,
+    "S": 1.096818,
+    "maxF": 763.25885
+   },
+   "final": {
+    "epoch": 240,
+    "steps": 87840,
+    "seconds": 15.56,
+    "frames": 30,
+    "E": 0.344037,
+    "F": 114.675932,
+    "S": 1.09084,
+    "maxF": 761.24554
+   },
+   "curve": {
+    "1": 155.725215,
+    "5": 123.486754,
+    "10": 117.097787,
+    "15": 116.199222,
+    "20": 115.860367,
+    "25": 115.619437,
+    "30": 115.477371,
+    "35": 115.463259,
+    "40": 115.298887,
+    "45": 115.233621,
+    "50": 115.253819,
+    "55": 115.122753,
+    "60": 115.104936,
+    "65": 115.192959,
+    "70": 115.120024,
+    "75": 114.98894,
+    "80": 115.146757,
+    "85": 115.039274,
+    "90": 114.989212,
+    "95": 115.073598,
+    "100": 115.127086,
+    "105": 115.019647,
+    "110": 114.929307,
+    "115": 114.892566,
+    "120": 115.064207,
+    "125": 114.972889,
+    "130": 114.869542,
+    "135": 114.860352,
+    "140": 114.806946,
+    "145": 114.792803,
+    "150": 114.836488,
+    "155": 114.816536,
+    "160": 114.769836,
+    "165": 114.75337,
+    "170": 114.700379,
+    "175": 114.677007,
+    "180": 114.797126,
+    "185": 114.708959,
+    "190": 114.73812,
+    "195": 114.700205,
+    "200": 114.726184,
+    "205": 114.743249,
+    "210": 114.694757,
+    "215": 114.683185,
+    "220": 114.667458,
+    "225": 114.707038,
+    "230": 114.676223,
+    "235": 114.680391,
+    "240": 114.675932
+   }
+  },
+  "relayR-0.fit": {
+   "command": "./shell fit sto 0 32 5.3 2.6 .85 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/relayR-0.shl 100",
+   "sha256": "5c5809e103d39a7836b50ef6ec441417f7cac86b1bdc99de1f238408b9eb3ba3",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "1d964d931c134ba1625cd9466e9474870de05e5c2e651e4b59a2a308b377c2c1",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.28,
+    "frames": 30,
+    "E": 0.125458,
+    "F": 38.825466,
+    "S": 0.185013,
+    "maxF": 248.30426
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.28,
+    "frames": 30,
+    "E": 0.125458,
+    "F": 38.825466,
+    "S": 0.185013,
+    "maxF": 248.30426
+   },
+   "curve": {
+    "1": 196.125888,
+    "5": 57.593554,
+    "10": 44.38515,
+    "15": 42.243008,
+    "20": 41.480375,
+    "25": 40.433702,
+    "30": 39.934306,
+    "35": 39.726013,
+    "40": 39.26345,
+    "45": 39.128615,
+    "50": 38.968513,
+    "55": 38.87991,
+    "60": 38.825466
+   }
+  },
+  "relayR-15.fit": {
+   "command": "./shell fit sto 15 32 5.3 2.6 .85 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/relayR-15.shl 100",
+   "sha256": "beba765b47f92daa05a6f17f3c8c1636f1a4147180571339975dc7d68e83bc96",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "cb5bb29b24af5e013651b2234049c2a4a34a89dddb48e98c835da8f93e9d271b",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.82,
+    "frames": 30,
+    "E": 0.114583,
+    "F": 31.19201,
+    "S": 0.16529,
+    "maxF": 205.71812
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.82,
+    "frames": 30,
+    "E": 0.114583,
+    "F": 31.19201,
+    "S": 0.16529,
+    "maxF": 205.71812
+   },
+   "curve": {
+    "1": 197.489276,
+    "5": 58.147117,
+    "10": 44.739144,
+    "15": 40.215476,
+    "20": 37.374584,
+    "25": 36.19496,
+    "30": 34.879495,
+    "35": 33.485637,
+    "40": 32.475272,
+    "45": 31.834566,
+    "50": 31.423141,
+    "55": 31.257225,
+    "60": 31.19201
+   }
+  },
+  "relayR-19.fit": {
+   "command": "./shell fit sto 19 32 5.3 2.6 .85 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/relayR-19.shl 100",
+   "sha256": "fde2df3d65dff876d71ba912ed867bd46fa8ec3eebb95c473412ad0b38377c19",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "a2c187ac5b73044f881e2d47c30ce2f96052b7a559b393bc324602c48ecb694d",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.87,
+    "frames": 30,
+    "E": 0.122719,
+    "F": 31.285992,
+    "S": 0.1411,
+    "maxF": 210.73495
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.87,
+    "frames": 30,
+    "E": 0.122719,
+    "F": 31.285992,
+    "S": 0.1411,
+    "maxF": 210.73495
+   },
+   "curve": {
+    "1": 195.603405,
+    "5": 56.797787,
+    "10": 42.867726,
+    "15": 38.506251,
+    "20": 36.550062,
+    "25": 35.4462,
+    "30": 34.714341,
+    "35": 34.081072,
+    "40": 33.120798,
+    "45": 32.263003,
+    "50": 31.680419,
+    "55": 31.41597,
+    "60": 31.285992
+   }
+  },
+  "widen-19.fit": {
+   "command": "./shell fit sto 19 32 3.5 4.9 .65 42 60 .0035 /mnt/homes/zwingel/loupt_screen/data/sto sto/widen-19.shl 100",
+   "sha256": "0f36d60c863c8ff305e65e924991f4544f193bd06c3870896298be83543f4095",
+   "guard_percent": [
+    0,
+    0,
+    0
+   ],
+   "min_free_MiB": 19214,
+   "model_sha256": "141ac494485bae1728090818315ac5b3b94eb9f02edad3ddb021bf6545a33459",
+   "best": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.49,
+    "frames": 30,
+    "E": 0.209553,
+    "F": 53.822535,
+    "S": 0.524861,
+    "maxF": 374.02727
+   },
+   "final": {
+    "epoch": 60,
+    "steps": 21960,
+    "seconds": 4.49,
+    "frames": 30,
+    "E": 0.209553,
+    "F": 53.822535,
+    "S": 0.524861,
+    "maxF": 374.02727
+   },
+   "curve": {
+    "1": 136.930435,
+    "5": 64.096141,
+    "10": 57.526112,
+    "15": 56.131311,
+    "20": 55.36501,
+    "25": 54.879616,
+    "30": 54.440713,
+    "35": 54.243634,
+    "40": 54.036333,
+    "45": 53.991556,
+    "50": 53.880532,
+    "55": 53.905622,
+    "60": 53.822535
+   }
+  }
+ }
+}

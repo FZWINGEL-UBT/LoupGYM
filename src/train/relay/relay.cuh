@@ -13,6 +13,21 @@ inline void ck(cudaError_t code) {
 }
 namespace relay {
 #define RD __device__ __forceinline__
+constexpr int threads=128;
+// Coefficients shared by every edge of a frozen radius. Compute divisions
+// in double once on the host, then round as in the direct FP32 evaluator.
+struct Domain {
+    float limit,inv,inv_width;
+    float3 warp[3];
+    static Domain make(double C,double taper){
+        Domain d{float(C*C),float(1/(C*C)),taper>0?float(1/(C*C-(C-taper)*(C-taper))):0,{}};
+        for(int i=0;i<3;i++){
+            double t=i==0?2.8:i==1?1.15:1.9,r=t*t;
+            d.warp[i]={float(r),float(C*C+r),float((C*C+r)*r/(C*C))};
+        }
+        return d;
+    }
+};
 struct Config {
     int ns, hidden, mode;  // 0 local, 1 scalar, 2 polar, 3/4 scalar/all-moment sender conditioning
     double R,L,taper;
@@ -23,6 +38,9 @@ struct Config {
     int size() const { return ns*stride(); }
     double radius() const { return mode ? std::max(R,L) : R; }
 };
+struct Frozen : Config {
+    Domain local,field;
+};
 struct Graph {
     int n;
     const int *sp,*off,*dst,*rev;
@@ -30,6 +48,10 @@ struct Graph {
     double *E;
     double3 *F;
     double *W;
+};
+struct Coordinates {
+    const double3 *x,*shifts;
+    const unsigned char* image;
 };
 struct Tangent {
     const double3* dr;
@@ -114,6 +136,17 @@ template<class T> struct Spline {
         double tau=i+j==1?1.15:(i?1.9:2.8),r=tau*tau;
         T ic=T(1/(C*C)), y=s*ic,dy=ic;
         if(water){T q=T(1)/(s+T(r));y=y*T(C*C+r)*q;dy=T((C*C+r)*r/(C*C))*q*q;}
+        basis(s,i,j,water,y,dy,ic,taper>0,T(C*C),taper>0?T(1/(C*C-(C-taper)*(C-taper))):T(0));
+    }
+    RD Spline(T s,int i,int j,bool water,const Domain& domain){
+        T ic=T(domain.inv),y=s*ic,dy=ic;
+        if(water){
+            float3 w=i+j==1?domain.warp[1]:i?domain.warp[2]:domain.warp[0];
+            T q=T(1)/(s+T(w.x));y=y*T(w.y)*q;dy=T(w.z)*q*q;
+        }
+        basis(s,i,j,water,y,dy,ic,domain.inv_width!=0,T(domain.limit),T(domain.inv_width));
+    }
+    RD void basis(T s,int i,int j,bool water,T y,T dy,T ic,bool taper,T limit,T h){
         T u=T(12)*y; k=min(11,int(val(u))); u=u-T(k);
         T v=T(1)-u;
         w[0]=v*v*v*T(1./6);w[1]=(T(4)+u*u*(T(3)*u-T(6)))*T(1./6);
@@ -122,8 +155,8 @@ template<class T> struct Spline {
         ds[2]=(T(24)-T(18)*v)*v*dy;ds[3]=T(6)*u*u*dy;
         Guard g=guard(water,i,j);
         T a=T(1)-s*ic, f=a*a*a,d=T(-3)*ic*a*a;
-        if(taper>0){
-            T h=T(1/(C*C-(C-taper)*(C-taper))),t=(T(C*C)-s)*h;
+        if(taper){
+            T t=(limit-s)*h;
             if(val(t)>=1){f=T(1);d=T(0);} else {f=switch5(t);d=-h*dswitch5(t);}
         }
         if(val(s)<g.b*g.b){

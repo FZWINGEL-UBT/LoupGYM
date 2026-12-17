@@ -1,0 +1,5186 @@
+{
+  "data": {
+    "train_aug": {
+      "frames": 540,
+      "regimes": {
+        "target": 200,
+        "hot": 100,
+        "close": 240
+      },
+      "trajectories": [
+        "train-1028d6e9fb20ef24707ece8b58d95cddc308523420a0cca0dd64768242a1a1b8",
+        "train-179961f4cdcb344cd1e23f56ff1699e12896c0b9e218d594ad0d3fb5b8521874",
+        "train-3d15b05095033e969869386e9e22f31a5e08cf0819b5db940b05455071f573ac",
+        "train-4e30254b07d9a365ac8f373c34c1baab3eddd56cc5d13b741d407a7657b181ae",
+        "train-6725993e9631799657091ca8f644f43371b5f198fbc952ec67d6d9cfb30fa709",
+        "train-6cf1dc5b3c4d44ffedb08c94e8e91d9891a66abaacccae803f7fda07d44ff51d",
+        "train-90b8c0568881d2537f66ddb11198dd9e6dd9f110dbfece7a7a6dcc0b91adf270",
+        "train-abb64170a2306e46860280a1778efb108164cd10e54435c9829b9464f50c652b"
+      ],
+      "unique_close_parents": 172,
+      "geometry_sha256": "966ac71b5c876028a43f02d1aeb0ca3adc5078fb23ca1700eb89755b3db2318d"
+    },
+    "valid": {
+      "frames": 30,
+      "regimes": {
+        "target": 20,
+        "hot": 10
+      },
+      "trajectories": [
+        "valid-eab461973fb2ec0a615f02240981d3029dfec4c19da7fc8eeba7269232d68272",
+        "valid-fd5ce297340dde6214160c57e5a2c669bb97bf8e5b1656e58d8da92b57ce0086"
+      ],
+      "unique_close_parents": 0,
+      "geometry_sha256": "7fc5d5c66dc7ef672b5c551fd2975ee87435e1614cd9141719f2d37cc11f0596"
+    },
+    "teacher-test": {
+      "frames": 60,
+      "regimes": {
+        "target": 40,
+        "hot": 20
+      },
+      "trajectories": [
+        "teacher-test-33733c2270cbba1897da88eff688c167a34e5124f2351aa0adc988de7b9eb45a",
+        "teacher-test-5c27507d3cf4e8efb2b06e2b61b88af5dac2e7f77cdf4d4307ea3f42f980d851"
+      ],
+      "unique_close_parents": 0,
+      "geometry_sha256": "d85a0b031152220e3ad9b61b37f913fe0ea64c1740e7a0910249abfcfcd1991c"
+    },
+    "close_test": {
+      "frames": 48,
+      "regimes": {
+        "close": 48
+      },
+      "trajectories": [
+        "teacher-test-33733c2270cbba1897da88eff688c167a34e5124f2351aa0adc988de7b9eb45a",
+        "teacher-test-5c27507d3cf4e8efb2b06e2b61b88af5dac2e7f77cdf4d4307ea3f42f980d851"
+      ],
+      "unique_close_parents": 34,
+      "geometry_sha256": "c8d9c70bdc15ac27b60a427d7898f03a1640dd8edb7bf35cf38d195871c8cc41"
+    }
+  },
+  "prior": {
+    "basis": [
+      "OO",
+      "OH",
+      "HH"
+    ],
+    "original_A": [
+      7.0,
+      4.0,
+      5.0
+    ],
+    "fit_A": [
+      10866.713896732139,
+      13634.509530435053,
+      3673.4253551727475
+    ],
+    "c": [
+      24.0,
+      30.0,
+      30.0
+    ],
+    "cross_validation": [
+      {
+        "trajectory": "train-1028d6e9fb20ef24707ece8b58d95cddc308523420a0cca0dd64768242a1a1b8",
+        "test_n": 19,
+        "train_fit_A": [
+          10830.46013079562,
+          13483.589999498698,
+          3685.276178461445
+        ],
+        "c": [
+          24.0,
+          30.0,
+          30.0
+        ],
+        "original": 534.8504192334311,
+        "calibrated": 223.52007000186993
+      },
+      {
+        "trajectory": "train-179961f4cdcb344cd1e23f56ff1699e12896c0b9e218d594ad0d3fb5b8521874",
+        "test_n": 17,
+        "train_fit_A": [
+          7843.087518674158,
+          13620.777535493673,
+          3646.918304276529
+        ],
+        "c": [
+          20.0,
+          30.0,
+          30.0
+        ],
+        "original": 581.956668375007,
+        "calibrated": 273.4907194563978
+      },
+      {
+        "trajectory": "train-3d15b05095033e969869386e9e22f31a5e08cf0819b5db940b05455071f573ac",
+        "test_n": 11,
+        "train_fit_A": [
+          7856.087080274238,
+          13530.6626774894,
+          3679.1376014123184
+        ],
+        "c": [
+          20.0,
+          30.0,
+          30.0
+        ],
+        "original": 556.8617364505401,
+        "calibrated": 316.1446373705273
+      },
+      {
+        "trajectory": "train-4e30254b07d9a365ac8f373c34c1baab3eddd56cc5d13b741d407a7657b181ae",
+        "test_n": 23,
+        "train_fit_A": [
+          10901.899905975368,
+          13470.229362088725,
+          3693.422334257707
+        ],
+        "c": [
+          24.0,
+          30.0,
+          30.0
+        ],
+        "original": 599.9702067001659,
+        "calibrated": 252.03157917044305
+      },
+      {
+        "trajectory": "train-6725993e9631799657091ca8f644f43371b5f198fbc952ec67d6d9cfb30fa709",
+        "test_n": 49,
+        "train_fit_A": [
+          10735.163216740186,
+          14049.103383701276,
+          3672.994977155547
+        ],
+        "c": [
+          24.0,
+          30.0,
+          30.0
+        ],
+        "original": 580.4387192924336,
+        "calibrated": 275.91826851344223
+      },
+      {
+        "trajectory": "train-6cf1dc5b3c4d44ffedb08c94e8e91d9891a66abaacccae803f7fda07d44ff51d",
+        "test_n": 37,
+        "train_fit_A": [
+          10991.715060187362,
+          14014.208527848972,
+          3669.052684772247
+        ],
+        "c": [
+          24.0,
+          30.0,
+          30.0
+        ],
+        "original": 576.8219527126549,
+        "calibrated": 275.0664813888593
+      },
+      {
+        "trajectory": "train-90b8c0568881d2537f66ddb11198dd9e6dd9f110dbfece7a7a6dcc0b91adf270",
+        "test_n": 44,
+        "train_fit_A": [
+          7928.199276748951,
+          13283.47508617659,
+          3679.6315861622375
+        ],
+        "c": [
+          20.0,
+          30.0,
+          30.0
+        ],
+        "original": 529.92517125647,
+        "calibrated": 250.5152844269938
+      },
+      {
+        "trajectory": "train-abb64170a2306e46860280a1778efb108164cd10e54435c9829b9464f50c652b",
+        "test_n": 40,
+        "train_fit_A": [
+          10910.064094294848,
+          13690.879270309246,
+          3660.1980912364875
+        ],
+        "c": [
+          24.0,
+          30.0,
+          30.0
+        ],
+        "original": 548.2177113732004,
+        "calibrated": 256.305030579353
+      }
+    ],
+    "contacts": {
+      "OO_inter_switch": {
+        "n": 518,
+        "teacher_nonpositive": 3,
+        "worst_teacher": {
+          "k": 207,
+          "i": 45,
+          "j": 60,
+          "r_A": 2.101057505997521,
+          "teacher": -1.5642789188184987,
+          "prior": 0.01464015642516971
+        },
+        "worst_prior": {
+          "k": 110,
+          "i": 288,
+          "j": 525,
+          "r_A": 1.809722093243906,
+          "teacher": 19.27563515631724,
+          "prior": 0.5851724009254331
+        }
+      },
+      "HH_inter_switch": {
+        "n": 162,
+        "teacher_nonpositive": 1,
+        "worst_teacher": {
+          "k": 86,
+          "i": 235,
+          "j": 295,
+          "r_A": 1.1698705874268405,
+          "teacher": -0.5203157369719018,
+          "prior": 0.04883847086254703
+        },
+        "worst_prior": {
+          "k": 5,
+          "i": 544,
+          "j": 563,
+          "r_A": 1.0824473783095783,
+          "teacher": 6.535682410503226,
+          "prior": 0.33630787827483033
+        }
+      },
+      "OH_intra_switch": {
+        "n": 44,
+        "teacher_nonpositive": 0,
+        "worst_teacher": {
+          "k": 93,
+          "i": 126,
+          "j": 127,
+          "r_A": 0.8085311478931616,
+          "teacher": 12.365766864405597,
+          "prior": 4.9072183720271906e-05
+        },
+        "worst_prior": {
+          "k": 3,
+          "i": 84,
+          "j": 85,
+          "r_A": 0.7293064593464974,
+          "teacher": 19.70776781559104,
+          "prior": 0.22371935998686576
+        }
+      },
+      "HH_intra_switch": {
+        "n": 82,
+        "teacher_nonpositive": 0,
+        "worst_teacher": {
+          "k": 112,
+          "i": 361,
+          "j": 362,
+          "r_A": 1.057808532472661,
+          "teacher": 1.9911431050240922,
+          "prior": 0.4931065247469989
+        },
+        "worst_prior": {
+          "k": 214,
+          "i": 202,
+          "j": 203,
+          "r_A": 1.111911700707739,
+          "teacher": 4.295229061648193,
+          "prior": 0.19964142511716407
+        }
+      },
+      "HH_inter_excluded": {
+        "n": 134,
+        "teacher_nonpositive": 0,
+        "worst_teacher": {
+          "k": 106,
+          "i": 418,
+          "j": 437,
+          "r_A": 0.9631073464076717,
+          "teacher": 2.3821281225193784,
+          "prior": 1.657436995957384
+        },
+        "worst_prior": {
+          "k": 86,
+          "i": 236,
+          "j": 295,
+          "r_A": 0.6614884447862556,
+          "teacher": 10.231617056231476,
+          "prior": 32.5123208190583
+        }
+      },
+      "OH_inter_switch": {
+        "n": 9,
+        "teacher_nonpositive": 0,
+        "worst_teacher": {
+          "k": 230,
+          "i": 330,
+          "j": 334,
+          "r_A": 0.8012608015058467,
+          "teacher": 8.200651266036317,
+          "prior": 0.0018010007084241428
+        },
+        "worst_prior": {
+          "k": 226,
+          "i": 409,
+          "j": 498,
+          "r_A": 0.7451767382312977,
+          "teacher": 18.123370113303924,
+          "prior": 0.13246186571088767
+        }
+      }
+    }
+  },
+  "protocol": {
+    "dataset": "loupt_screen/data/water; no heldout scoring; identity audit uses headers, species, position, cell only",
+    "command": "shell CMD; explicit close_scale is relative to 100 for all non-close frames; EMA selected on minimum valid F",
+    "optimizer": "native blocked SOAP+cautious Adam; 540 frame updates per epoch, matched seed and initialization",
+    "namespace": "SHL1 shared; SHW1 fitted core only; SHW2 fitted core with 20=one learned window, 21=long + 3.5. SHL1 modes 20/21 are different axial controls and never receive SHW2 weights.",
+    "priors": "train-only force changes versus parent, fixed pair exclusions and cubic support; folds by training trajectory",
+    "margins": "all pairs inside pair b; closest and closest_inter separately; train_close is TRAINING, not generalization. Dimer spans [0.5b,b) at increments of 0.005b; failing runs are sampled endpoints.",
+    "deployment": "moving graph NVE valid.xyz frame 0, ASE momenta. Short bulk is triage only. Paired timings wall time including integration and rebuilds; SD across legs, not independent samples.",
+    "frozen": "validation-only deletion without retraining; not a measure of retrained marginal utility"
+  },
+  "input_sha256": {
+    "train_aug": "15aa0e53e213c36a28f8cff3b9e53a4ddc7012c2492cd6799a76ee26d72b42ff",
+    "valid": "3b88a456922b0d8941e6072738fc8bd27cfc834ba65b44272e72bc35a060f04c"
+  },
+  "builds": {
+    "bands4": {
+      "binary": "5f388120a86e99257526e88a343e90d0edb1dfcfe02a6129880a2d7f1a5b1c05",
+      "generator": "0dd9740eb9593738592e7562b3ba0509910c2dace1a4c8dd23663c6e423d0cf7",
+      "parent_response": "0fcd335599e926b24c1fbb8e19ea83ee33f0dc6fd0db6b69ff1f255cba62d56d",
+      "audit": "05cfc32a94f442b91c500aac817338f96ba9277adc07670d79af5d25793762d9"
+    },
+    "bands3": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "generator": "0dd9740eb9593738592e7562b3ba0509910c2dace1a4c8dd23663c6e423d0cf7",
+      "parent_response": "0fcd335599e926b24c1fbb8e19ea83ee33f0dc6fd0db6b69ff1f255cba62d56d",
+      "audit": "05cfc32a94f442b91c500aac817338f96ba9277adc07670d79af5d25793762d9"
+    },
+    "core3": {
+      "binary": "35b159246f8b4c288adda6f8e7ae94cc50a10bb6c20ffa05aefa115f39a253de",
+      "generator": "0dd9740eb9593738592e7562b3ba0509910c2dace1a4c8dd23663c6e423d0cf7",
+      "parent_response": "0fcd335599e926b24c1fbb8e19ea83ee33f0dc6fd0db6b69ff1f255cba62d56d",
+      "audit": "05cfc32a94f442b91c500aac817338f96ba9277adc07670d79af5d25793762d9"
+    },
+    "core": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "generator": "e7f6f1a761333dbfa9323134fc62e73c553e9b2c787e4f07a794a580b592a956",
+      "parent_response": "e792461c8b1d8934cb78d5667465afbbfb97eb81fcdaee615c8dfa1e31dfac67",
+      "audit": null
+    },
+    "bands": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "generator": "e7f6f1a761333dbfa9323134fc62e73c553e9b2c787e4f07a794a580b592a956",
+      "parent_response": "e792461c8b1d8934cb78d5667465afbbfb97eb81fcdaee615c8dfa1e31dfac67",
+      "audit": null
+    }
+  },
+  "units": {
+    "E": "meV/atom",
+    "S": "meV/A^3",
+    "F": "meV/A component",
+    "signed_eV_A": "eV/A pair projection",
+    "dimer": "eV/A pair projection",
+    "aligned_mean": "meV/A error multiplied by sign of reference component"
+  },
+  "gates": {
+    "a19": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.69, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2340, 32.27, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 25.69, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "o19",
+      "valid": {
+        "frames": 30.0,
+        "E": 0.396394,
+        "F": 49.10454,
+        "S": 0.283682,
+        "maxF": 326.00028
+      },
+      "valid_probe": {
+        "frames": 30,
+        "teacher": {
+          "rms": 49.104540487422746,
+          "maximum": 326.0002827730941,
+          "mean": 2.402416188993914e-07,
+          "aligned_mean": -2.869368300455051
+        },
+        "parity": {
+          "rms": 0.0018758820379303574,
+          "maximum": 0.010739151452110463,
+          "mean": 2.2429511655012385e-07,
+          "aligned_mean": 8.463486728391336e-05
+        },
+        "max_net_eV_A": 3.814579939004195e-06,
+        "trajectory": {
+          "hot": {
+            "rms": 53.49517010134083,
+            "maximum": 326.0002827730941,
+            "mean": 1.1352074322835861e-07,
+            "aligned_mean": -3.1588889610827
+          },
+          "target": {
+            "rms": 46.75486319770077,
+            "maximum": 293.5108198221016,
+            "mean": 3.0360205677803744e-07,
+            "aligned_mean": -2.7246079701412285
+          }
+        }
+      },
+      "invariance_probe": {
+        "fp32": {
+          "rms": 2.1669053580751122e-05,
+          "maximum": 0.0001341104507446289,
+          "mean": -9.131177094738179e-07,
+          "aligned_mean": -4.742846444801048e-07
+        },
+        "fp64": {
+          "rms": 5.0516726248172395e-11,
+          "maximum": 3.6021186033963204e-10,
+          "mean": 1.1065108591621608e-15,
+          "aligned_mean": 1.9584242778007133e-12
+        }
+      },
+      "dimer_probe": {
+        "OO_excluded": {
+          "count": 47,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.5914000000000001,
+            "model": 2.472856283187866,
+            "fp64": 2.472856351990315
+          }
+        },
+        "OO_switch": {
+          "count": 53,
+          "nonpositive": 22,
+          "failed_sample_runs_A": [
+            [
+              1.7004000000000001,
+              1.8530000000000002
+            ],
+            [
+              2.0274,
+              2.0928
+            ]
+          ],
+          "minimum": {
+            "r_A": 1.8094000000000001,
+            "model": -2.9332692623138428,
+            "fp64": -2.9332695177157877
+          }
+        },
+        "OH_excluded": {
+          "count": 61,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6480000000000001,
+            "model": 1.4467592239379883,
+            "fp64": 1.4467592592592562
+          }
+        },
+        "OH_switch": {
+          "count": 39,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6723000000000001,
+            "model": 0.4661381244659424,
+            "fp64": 0.4661388721618893
+          }
+        },
+        "HH_excluded": {
+          "count": 62,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.9982,
+            "model": 1.0953559875488281,
+            "fp64": 1.0953559587239412
+          }
+        },
+        "HH_switch": {
+          "count": 38,
+          "nonpositive": 33,
+          "failed_sample_runs_A": [
+            [
+              1.023,
+              1.2214
+            ]
+          ],
+          "minimum": {
+            "r_A": 1.1098,
+            "model": -5.912980079650879,
+            "fp64": -5.912981368225341
+          }
+        }
+      },
+      "train_close_probe": {
+        "frames": 240,
+        "teacher": {
+          "rms": 168.73794001091815,
+          "maximum": 18914.41034842285,
+          "mean": 4.1697206592268405e-09,
+          "aligned_mean": -3.6949533446218368
+        },
+        "parity": {
+          "rms": 0.0019169274847254535,
+          "maximum": 0.0334762861911031,
+          "mean": 6.527402085471993e-09,
+          "aligned_mean": 7.724745148598082e-05
+        },
+        "max_net_eV_A": 5.5186643516446795e-06,
+        "signed_eV_A": {
+          "core": {
+            "pairs": 949,
+            "frames": 240,
+            "kinds": {
+              "OO": 518,
+              "HH": 378,
+              "OH": 53
+            },
+            "inter": 823,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 5,
+            "teacher_nonpositive": 4,
+            "missed_repulsions": 2,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -4.857290178544239,
+              "reference": -0.5203157369719018,
+              "fp64": -4.857290327893376
+            },
+            "worst_miss": {
+              "frame": 237,
+              "i": 278,
+              "j": 281,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.15871004160308,
+              "model": -1.2057437357012337,
+              "reference": 5.271076207119075,
+              "fp64": -1.2057392669021925
+            },
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 26.733145720649713,
+              "reference": 10.231617056231475,
+              "fp64": 26.733131986465736
+            }
+          },
+          "OO_inter": {
+            "pairs": 518,
+            "frames": 225,
+            "kinds": {
+              "OO": 518
+            },
+            "inter": 518,
+            "min_A": 1.750403185456378,
+            "nonpositive": 3,
+            "teacher_nonpositive": 3,
+            "missed_repulsions": 1,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.6091810502968027,
+              "reference": -1.5642789188184987,
+              "fp64": -1.6091788351914595
+            },
+            "worst_miss": {
+              "frame": 117,
+              "i": 498,
+              "j": 519,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.1738041322597277,
+              "model": -0.3248902898409762,
+              "reference": 0.39449858493321543,
+              "fp64": -0.324886798922061
+            },
+            "largest_error": {
+              "frame": 110,
+              "i": 639,
+              "j": 645,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.1393588711018494,
+              "model": 7.347954123512615,
+              "reference": 4.764549504842098,
+              "fp64": 7.347957774918867
+            }
+          },
+          "HH_inter": {
+            "pairs": 296,
+            "frames": 173,
+            "kinds": {
+              "HH": 296
+            },
+            "inter": 296,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 2,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 1,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -4.857290178544239,
+              "reference": -0.5203157369719018,
+              "fp64": -4.857290327893376
+            },
+            "worst_miss": {
+              "frame": 237,
+              "i": 278,
+              "j": 281,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.15871004160308,
+              "model": -1.2057437357012337,
+              "reference": 5.271076207119075,
+              "fp64": -1.2057392669021925
+            },
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 26.733145720649713,
+              "reference": 10.231617056231475,
+              "fp64": 26.733131986465736
+            }
+          },
+          "closest_inter": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "HH": 138,
+              "OH": 102
+            },
+            "inter": 240,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 19,
+              "i": 591,
+              "j": 611,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 1.561949443195907,
+              "model": -0.20081407649043803,
+              "reference": -0.3055067502744384,
+              "fp64": -0.20081314698422068
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 26.733145720649713,
+              "reference": 10.231617056231475,
+              "fp64": 26.733131986465736
+            }
+          },
+          "closest": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "OH": 171,
+              "HH": 69
+            },
+            "inter": 95,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 117,
+              "i": 381,
+              "j": 383,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.9056603014062672,
+              "model": 1.0040241217288972,
+              "reference": 1.3403849781068724,
+              "fp64": 1.0040198201949297
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 26.733145720649713,
+              "reference": 10.231617056231475,
+              "fp64": 26.733131986465736
+            }
+          },
+          "OH_intra": {
+            "pairs": 44,
+            "frames": 43,
+            "kinds": {
+              "OH": 44
+            },
+            "inter": 0,
+            "min_A": 0.7232403767833152,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 10,
+              "i": 597,
+              "j": 598,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8006975618572201,
+              "model": 12.393549303079709,
+              "reference": 12.485290036222143,
+              "fp64": 12.393559969950822
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 27,
+              "i": 117,
+              "j": 119,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.7792504477447182,
+              "model": 16.994109781213204,
+              "reference": 14.707082052310017,
+              "fp64": 16.9941131816115
+            }
+          },
+          "HH_intra": {
+            "pairs": 82,
+            "frames": 73,
+            "kinds": {
+              "HH": 82
+            },
+            "inter": 0,
+            "min_A": 1.003130730389701,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 172,
+              "i": 514,
+              "j": 515,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0037433782308456,
+              "model": 1.42523834056684,
+              "reference": 2.107915432989748,
+              "fp64": 1.4252368468696368
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 113,
+              "i": 580,
+              "j": 581,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0734487308161755,
+              "model": 1.9071551382973764,
+              "reference": 3.321770348069336,
+              "fp64": 1.9071536548293249
+            }
+          },
+          "excluded": {
+            "pairs": 134,
+            "frames": 113,
+            "kinds": {
+              "HH": 134
+            },
+            "inter": 134,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 190,
+              "i": 76,
+              "j": 199,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.9497122636841013,
+              "model": 0.6585445913221414,
+              "reference": 4.649923247752986,
+              "fp64": 0.6585463502898236
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 26.733145720649713,
+              "reference": 10.231617056231475,
+              "fp64": 26.733131986465736
+            }
+          },
+          "OH_inter": {
+            "pairs": 9,
+            "frames": 9,
+            "kinds": {
+              "OH": 9
+            },
+            "inter": 9,
+            "min_A": 0.7439996726656684,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 230,
+              "i": 330,
+              "j": 334,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8012608015058467,
+              "model": 8.529862689341469,
+              "reference": 8.200651266036317,
+              "fp64": 8.529865648052548
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 237,
+              "i": 276,
+              "j": 281,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.7451374584046393,
+              "model": 10.111219035617603,
+              "reference": 11.969322206083927,
+              "fp64": 10.11122540151843
+            }
+          }
+        }
+      },
+      "derivatives": {
+        "blocks": 14.0,
+        "max_relative": 3.614e-09,
+        "affine_position": 4.864e-10,
+        "O3": 2.076e-14
+      },
+      "parity": {
+        "F_rms": 0.001875882,
+        "max": 0.010739151,
+        "signed": 8.4634867e-05,
+        "maxE": 0.00012053008,
+        "maxVirial": 0.00027319046
+      }
+    },
+    "a21": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 34.42, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 630, 31.53, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 405, 24.88, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "l21",
+      "valid": {
+        "frames": 30.0,
+        "E": 0.379099,
+        "F": 46.591462,
+        "S": 0.21637,
+        "maxF": 321.73387
+      },
+      "valid_probe": {
+        "frames": 30,
+        "teacher": {
+          "rms": 46.59146164015753,
+          "maximum": 321.733873167839,
+          "mean": -1.8389980055066214e-07,
+          "aligned_mean": -2.6349453866680626
+        },
+        "parity": {
+          "rms": 0.001835625567120342,
+          "maximum": 0.010260582621435255,
+          "mean": -1.9984630203539977e-07,
+          "aligned_mean": 5.8147162717750865e-05
+        },
+        "max_net_eV_A": 4.273391672441718e-06,
+        "trajectory": {
+          "hot": {
+            "rms": 50.99844242096086,
+            "maximum": 321.733873167839,
+            "mean": 1.5040954888675218e-07,
+            "aligned_mean": -2.9200766135267604
+          },
+          "target": {
+            "rms": 44.2235896549271,
+            "maximum": 227.55754703826915,
+            "mean": -3.5105447521381244e-07,
+            "aligned_mean": -2.4923797732387136
+          }
+        }
+      },
+      "invariance_probe": {
+        "fp32": {
+          "rms": 2.7678381335275407e-05,
+          "maximum": 0.0002384185791015625,
+          "mean": 5.950116448932224e-07,
+          "aligned_mean": -2.1175132612142052e-07
+        },
+        "fp64": {
+          "rms": 5.052610144289313e-11,
+          "maximum": 3.679279103607769e-10,
+          "mean": -6.710452952338266e-16,
+          "aligned_mean": 1.5691323412082557e-12
+        }
+      },
+      "dimer_probe": {
+        "OO_excluded": {
+          "count": 47,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.5914000000000001,
+            "model": 15.773812294006348,
+            "fp64": 15.773813256595968
+          }
+        },
+        "OO_switch": {
+          "count": 53,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 2.1691000000000003,
+            "model": 0.7269748747348785,
+            "fp64": 0.7269756545674948
+          }
+        },
+        "OH_excluded": {
+          "count": 61,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6480000000000001,
+            "model": 28.105228424072266,
+            "fp64": 28.10522595476098
+          }
+        },
+        "OH_switch": {
+          "count": 39,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.8059500000000002,
+            "model": 9.752443790435791,
+            "fp64": 9.752440916072043
+          }
+        },
+        "HH_excluded": {
+          "count": 62,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.9982,
+            "model": 4.874456882476807,
+            "fp64": 4.874456777025282
+          }
+        },
+        "HH_switch": {
+          "count": 38,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.2338,
+            "model": 1.4885318279266357,
+            "fp64": 1.488530915119664
+          }
+        }
+      },
+      "train_close_probe": {
+        "frames": 240,
+        "teacher": {
+          "rms": 93.37293364203946,
+          "maximum": 3827.089379989625,
+          "mean": -9.951267541939947e-08,
+          "aligned_mean": -3.7711915405445313
+        },
+        "parity": {
+          "rms": 0.001854542285044208,
+          "maximum": 0.025966743759653355,
+          "mean": -9.715499350417094e-08,
+          "aligned_mean": 4.993962927157836e-05
+        },
+        "max_net_eV_A": 5.2299042557082445e-06,
+        "signed_eV_A": {
+          "core": {
+            "pairs": 949,
+            "frames": 240,
+            "kinds": {
+              "OO": 518,
+              "HH": 378,
+              "OH": 53
+            },
+            "inter": 823,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 3,
+            "teacher_nonpositive": 4,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.0451221784247116,
+              "reference": -1.5642789188184987,
+              "fp64": -1.0451199289786401
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 39,
+              "i": 328,
+              "j": 434,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.8113899271063132,
+              "model": 8.84688124590903,
+              "reference": 5.383607338376442,
+              "fp64": 8.846880971666122
+            }
+          },
+          "OO_inter": {
+            "pairs": 518,
+            "frames": 225,
+            "kinds": {
+              "OO": 518
+            },
+            "inter": 518,
+            "min_A": 1.750403185456378,
+            "nonpositive": 2,
+            "teacher_nonpositive": 3,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.0451221784247116,
+              "reference": -1.5642789188184987,
+              "fp64": -1.0451199289786401
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 6,
+              "i": 18,
+              "j": 564,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 1.758480551108866,
+              "model": 12.904030326795128,
+              "reference": 9.641560416314192,
+              "fp64": 12.904033548896185
+            }
+          },
+          "HH_inter": {
+            "pairs": 296,
+            "frames": 173,
+            "kinds": {
+              "HH": 296
+            },
+            "inter": 296,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -0.6062746525780025,
+              "reference": -0.5203157369719018,
+              "fp64": -0.6062781983022282
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 39,
+              "i": 328,
+              "j": 434,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.8113899271063132,
+              "model": 8.84688124590903,
+              "reference": 5.383607338376442,
+              "fp64": 8.846880971666122
+            }
+          },
+          "closest_inter": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "HH": 138,
+              "OH": 102
+            },
+            "inter": 240,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 19,
+              "i": 591,
+              "j": 611,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 1.561949443195907,
+              "model": -0.226081291947846,
+              "reference": -0.3055067502744384,
+              "fp64": -0.2260797975665307
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 39,
+              "i": 328,
+              "j": 434,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.8113899271063132,
+              "model": 8.84688124590903,
+              "reference": 5.383607338376442,
+              "fp64": 8.846880971666122
+            }
+          },
+          "closest": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "OH": 171,
+              "HH": 69
+            },
+            "inter": 95,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 117,
+              "i": 381,
+              "j": 383,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.9056603014062672,
+              "model": 0.31308831721354163,
+              "reference": 1.3403849781068724,
+              "fp64": 0.3130873552846149
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 39,
+              "i": 328,
+              "j": 434,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.8113899271063132,
+              "model": 8.84688124590903,
+              "reference": 5.383607338376442,
+              "fp64": 8.846880971666122
+            }
+          },
+          "OH_intra": {
+            "pairs": 44,
+            "frames": 43,
+            "kinds": {
+              "OH": 44
+            },
+            "inter": 0,
+            "min_A": 0.7232403767833152,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 20,
+              "i": 291,
+              "j": 292,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8079077557447455,
+              "model": 11.921322975071233,
+              "reference": 12.389003423742315,
+              "fp64": 11.921322423613297
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 27,
+              "i": 117,
+              "j": 119,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.7792504477447182,
+              "model": 16.94870298252423,
+              "reference": 14.707082052310017,
+              "fp64": 16.94870540780056
+            }
+          },
+          "HH_intra": {
+            "pairs": 82,
+            "frames": 73,
+            "kinds": {
+              "HH": 82
+            },
+            "inter": 0,
+            "min_A": 1.003130730389701,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 33,
+              "i": 22,
+              "j": 23,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.2357805704860438,
+              "model": 1.652798358315677,
+              "reference": 2.2716889735433687,
+              "fp64": 1.6527953898952243
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 172,
+              "i": 514,
+              "j": 515,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0037433782308456,
+              "model": 4.069797825877991,
+              "reference": 2.107915432989748,
+              "fp64": 4.069798339675527
+            }
+          },
+          "excluded": {
+            "pairs": 134,
+            "frames": 113,
+            "kinds": {
+              "HH": 134
+            },
+            "inter": 134,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 106,
+              "i": 418,
+              "j": 437,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.9631073464076717,
+              "model": 4.7236273977560055,
+              "reference": 2.382128122519379,
+              "fp64": 4.723627907938783
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 39,
+              "i": 328,
+              "j": 434,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.8113899271063132,
+              "model": 8.84688124590903,
+              "reference": 5.383607338376442,
+              "fp64": 8.846880971666122
+            }
+          },
+          "OH_inter": {
+            "pairs": 9,
+            "frames": 9,
+            "kinds": {
+              "OH": 9
+            },
+            "inter": 9,
+            "min_A": 0.7439996726656684,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 230,
+              "i": 330,
+              "j": 334,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8012608015058467,
+              "model": 9.149033603566965,
+              "reference": 8.200651266036317,
+              "fp64": 9.149039845412535
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 32,
+              "i": 355,
+              "j": 462,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8011199026379813,
+              "model": 14.4127552926564,
+              "reference": 11.99266737822188,
+              "fp64": 14.412729732503413
+            }
+          }
+        }
+      },
+      "derivatives": {
+        "blocks": 14.0,
+        "max_relative": 2.679e-08,
+        "affine_position": 3.715e-10,
+        "O3": 2.021e-14
+      },
+      "parity": {
+        "F_rms": 0.0018356256,
+        "max": 0.010260583,
+        "signed": 5.8147163e-05,
+        "maxE": 3.1404187e-05,
+        "maxVirial": 0.00013015208
+      }
+    },
+    "aCal": {
+      "binary": "35b159246f8b4c288adda6f8e7ae94cc50a10bb6c20ffa05aefa115f39a253de",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2295, 34.88, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2295, 33.73, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 26.53, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "long19",
+      "valid": {
+        "frames": 30.0,
+        "E": 0.336327,
+        "F": 39.796845,
+        "S": 0.160384,
+        "maxF": 259.13165
+      },
+      "valid_probe": {
+        "frames": 30,
+        "teacher": {
+          "rms": 39.79684535015042,
+          "maximum": 259.1316500039671,
+          "mean": -3.6120560554147326e-07,
+          "aligned_mean": -1.971453351297579
+        },
+        "parity": {
+          "rms": 0.0018085975486903177,
+          "maximum": 0.011271885374197765,
+          "mean": -3.771521065476605e-07,
+          "aligned_mean": 1.0056857674022525e-05
+        },
+        "max_net_eV_A": 6.51436647758189e-06,
+        "trajectory": {
+          "hot": {
+            "rms": 43.43766190855876,
+            "maximum": 259.1316500039671,
+            "mean": -2.8303391789177676e-07,
+            "aligned_mean": -2.111649602213322
+          },
+          "target": {
+            "rms": 37.84531825331313,
+            "maximum": 252.73091310806285,
+            "mean": -4.0029144932903996e-07,
+            "aligned_mean": -1.9013552258397073
+          }
+        }
+      },
+      "invariance_probe": {
+        "fp32": {
+          "rms": 5.190001453725483e-05,
+          "maximum": 0.000476837158203125,
+          "mean": -2.450949738545673e-06,
+          "aligned_mean": 8.872476379567213e-07
+        },
+        "fp64": {
+          "rms": 5.086224337316359e-11,
+          "maximum": 3.6071146070071336e-10,
+          "mean": 1.920331749126589e-15,
+          "aligned_mean": 1.9107372291606926e-12
+        }
+      },
+      "dimer_probe": {
+        "OO_excluded": {
+          "count": 47,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.5914000000000001,
+            "model": 15.773812294006348,
+            "fp64": 15.773813256595968
+          }
+        },
+        "OO_switch": {
+          "count": 53,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 2.1691000000000003,
+            "model": 0.22108806669712067,
+            "fp64": 0.22108551791092768
+          }
+        },
+        "OH_excluded": {
+          "count": 61,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6480000000000001,
+            "model": 28.105228424072266,
+            "fp64": 28.10522595476098
+          }
+        },
+        "OH_switch": {
+          "count": 39,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.8059500000000002,
+            "model": 6.7349278926849365,
+            "fp64": 6.734916843080136
+          }
+        },
+        "HH_excluded": {
+          "count": 62,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.9982,
+            "model": 4.874456882476807,
+            "fp64": 4.874456777025282
+          }
+        },
+        "HH_switch": {
+          "count": 38,
+          "nonpositive": 4,
+          "failed_sample_runs_A": [
+            [
+              1.2151999999999998,
+              1.2338
+            ]
+          ],
+          "minimum": {
+            "r_A": 1.2338,
+            "model": -1.1127020120620728,
+            "fp64": -1.1127087218314442
+          }
+        }
+      },
+      "train_close_probe": {
+        "frames": 240,
+        "teacher": {
+          "rms": 75.72905893239987,
+          "maximum": 2873.729764645386,
+          "mean": -3.2268470987535647e-07,
+          "aligned_mean": -2.7394572612019967
+        },
+        "parity": {
+          "rms": 0.0018454097011422466,
+          "maximum": 0.028802630481550295,
+          "mean": -3.203270282622069e-07,
+          "aligned_mean": -6.260584781545758e-06
+        },
+        "max_net_eV_A": 7.503192909606186e-06,
+        "signed_eV_A": {
+          "core": {
+            "pairs": 949,
+            "frames": 240,
+            "kinds": {
+              "OO": 518,
+              "HH": 378,
+              "OH": 53
+            },
+            "inter": 823,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 4,
+            "teacher_nonpositive": 4,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.6028128258504062,
+              "reference": -1.5642789188184987,
+              "fp64": -1.6028162278148945
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.483229296031219,
+              "reference": 15.369521458175692,
+              "fp64": 12.48322883003861
+            }
+          },
+          "OO_inter": {
+            "pairs": 518,
+            "frames": 225,
+            "kinds": {
+              "OO": 518
+            },
+            "inter": 518,
+            "min_A": 1.750403185456378,
+            "nonpositive": 3,
+            "teacher_nonpositive": 3,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.6028128258504062,
+              "reference": -1.5642789188184987,
+              "fp64": -1.6028162278148945
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 6,
+              "i": 18,
+              "j": 564,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 1.758480551108866,
+              "model": 11.659032489405728,
+              "reference": 9.641560416314192,
+              "fp64": 11.659030478646267
+            }
+          },
+          "HH_inter": {
+            "pairs": 296,
+            "frames": 173,
+            "kinds": {
+              "HH": 296
+            },
+            "inter": 296,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -0.45344077803422356,
+              "reference": -0.5203157369719018,
+              "fp64": -0.45344786557278915
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.483229296031219,
+              "reference": 15.369521458175692,
+              "fp64": 12.48322883003861
+            }
+          },
+          "closest_inter": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "HH": 138,
+              "OH": 102
+            },
+            "inter": 240,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 19,
+              "i": 591,
+              "j": 611,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 1.561949443195907,
+              "model": -0.2625108519363616,
+              "reference": -0.3055067502744384,
+              "fp64": -0.2625123442073392
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.483229296031219,
+              "reference": 15.369521458175692,
+              "fp64": 12.48322883003861
+            }
+          },
+          "closest": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "OH": 171,
+              "HH": 69
+            },
+            "inter": 95,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 117,
+              "i": 381,
+              "j": 383,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.9056603014062672,
+              "model": 1.097818355415246,
+              "reference": 1.3403849781068724,
+              "fp64": 1.0978174774722576
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.483229296031219,
+              "reference": 15.369521458175692,
+              "fp64": 12.48322883003861
+            }
+          },
+          "OH_intra": {
+            "pairs": 44,
+            "frames": 43,
+            "kinds": {
+              "OH": 44
+            },
+            "inter": 0,
+            "min_A": 0.7232403767833152,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 20,
+              "i": 291,
+              "j": 292,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8079077557447455,
+              "model": 12.10532587427535,
+              "reference": 12.389003423742315,
+              "fp64": 12.105318859059624
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 103,
+              "i": 471,
+              "j": 473,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8021271039776855,
+              "model": 13.515125242399375,
+              "reference": 12.697463047248274,
+              "fp64": 13.515141623618677
+            }
+          },
+          "HH_intra": {
+            "pairs": 82,
+            "frames": 73,
+            "kinds": {
+              "HH": 82
+            },
+            "inter": 0,
+            "min_A": 1.003130730389701,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 49,
+              "i": 577,
+              "j": 578,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0405536107675146,
+              "model": 1.8319914574023421,
+              "reference": 2.143025985486025,
+              "fp64": 1.8319915138905578
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 172,
+              "i": 514,
+              "j": 515,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0037433782308456,
+              "model": 4.485097472186744,
+              "reference": 2.107915432989748,
+              "fp64": 4.485098734650708
+            }
+          },
+          "excluded": {
+            "pairs": 134,
+            "frames": 113,
+            "kinds": {
+              "HH": 134
+            },
+            "inter": 134,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 106,
+              "i": 418,
+              "j": 437,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.9631073464076717,
+              "model": 3.053262768952084,
+              "reference": 2.382128122519379,
+              "fp64": 3.053262927795472
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.483229296031219,
+              "reference": 15.369521458175692,
+              "fp64": 12.48322883003861
+            }
+          },
+          "OH_inter": {
+            "pairs": 9,
+            "frames": 9,
+            "kinds": {
+              "OH": 9
+            },
+            "inter": 9,
+            "min_A": 0.7439996726656684,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 230,
+              "i": 330,
+              "j": 334,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8012608015058467,
+              "model": 8.480637147874038,
+              "reference": 8.200651266036317,
+              "fp64": 8.480621854517457
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 32,
+              "i": 355,
+              "j": 462,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8011199026379813,
+              "model": 12.4479512514507,
+              "reference": 11.99266737822188,
+              "fp64": 12.447951100332428
+            }
+          }
+        }
+      },
+      "fd_absolute": {
+        "force": 1.06508541e-09,
+        "affine": 6.39676401e-09
+      },
+      "derivatives": {
+        "blocks": 14.0,
+        "max_relative": 2.467e-08,
+        "affine_position": 1.065e-09,
+        "O3": 1.954e-14
+      },
+      "parity": {
+        "F_rms": 0.0018085975,
+        "max": 0.011271885,
+        "signed": 1.0056858e-05,
+        "maxE": 9.6577102e-05,
+        "maxVirial": 0.00030418075
+      }
+    },
+    "aLong21": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 210, 12.06, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 12.04, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.99, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "long21",
+      "valid": {
+        "frames": 30.0,
+        "E": 0.34101,
+        "F": 38.612629,
+        "S": 0.128962,
+        "maxF": 255.87189
+      },
+      "valid_probe": {
+        "frames": 30,
+        "teacher": {
+          "rms": 38.61262946626138,
+          "maximum": 255.8718880804443,
+          "mean": 8.553220360147141e-08,
+          "aligned_mean": -1.8484483174704567
+        },
+        "parity": {
+          "rms": 0.0018033293791870355,
+          "maximum": 0.010885700475249394,
+          "mean": 6.958570157725691e-08,
+          "aligned_mean": -9.107362838964348e-06
+        },
+        "max_net_eV_A": 4.0696697251210575e-06,
+        "trajectory": {
+          "hot": {
+            "rms": 42.431133223795165,
+            "maximum": 255.8718880804443,
+            "mean": 5.577194527287376e-07,
+            "aligned_mean": -2.133241178038219
+          },
+          "target": {
+            "rms": 36.55409960757436,
+            "maximum": 205.4718910153198,
+            "mean": -1.5056142092561114e-07,
+            "aligned_mean": -1.706051887186575
+          }
+        }
+      },
+      "invariance_probe": {
+        "fp32": {
+          "rms": 1.776193468530782e-05,
+          "maximum": 0.00011920928955078125,
+          "mean": 7.42566867620366e-08,
+          "aligned_mean": -2.5151458419399496e-07
+        },
+        "fp64": {
+          "rms": 5.089544906312123e-11,
+          "maximum": 3.587130592563881e-10,
+          "mean": 1.427309773572481e-15,
+          "aligned_mean": 1.9221159978869877e-12
+        }
+      },
+      "dimer_probe": {
+        "OO_excluded": {
+          "count": 47,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.5914000000000001,
+            "model": 15.773812294006348,
+            "fp64": 15.773813256595968
+          }
+        },
+        "OO_switch": {
+          "count": 53,
+          "nonpositive": 15,
+          "failed_sample_runs_A": [
+            [
+              1.9620000000000002,
+              2.1146000000000003
+            ]
+          ],
+          "minimum": {
+            "r_A": 2.0165,
+            "model": -8.980451107025146,
+            "fp64": -8.980442438233734
+          }
+        },
+        "OH_excluded": {
+          "count": 61,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6480000000000001,
+            "model": 28.105228424072266,
+            "fp64": 28.10522595476098
+          }
+        },
+        "OH_switch": {
+          "count": 39,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.70065,
+            "model": 1.4815762042999268,
+            "fp64": 1.4815646352222172
+          }
+        },
+        "HH_excluded": {
+          "count": 62,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.9982,
+            "model": 4.874456882476807,
+            "fp64": 4.874456777025282
+          }
+        },
+        "HH_switch": {
+          "count": 38,
+          "nonpositive": 14,
+          "failed_sample_runs_A": [
+            [
+              1.023,
+              1.1036
+            ]
+          ],
+          "minimum": {
+            "r_A": 1.0602,
+            "model": -11.13386344909668,
+            "fp64": -11.133853502388192
+          }
+        }
+      },
+      "train_close_probe": {
+        "frames": 240,
+        "teacher": {
+          "rms": 74.22094337456917,
+          "maximum": 2636.7798474368283,
+          "mean": -1.8698644129180383e-08,
+          "aligned_mean": -2.524101693275307
+        },
+        "parity": {
+          "rms": 0.0018443872440376042,
+          "maximum": 0.04657592774393038,
+          "mean": -1.634096226614016e-08,
+          "aligned_mean": -2.9540180712383434e-05
+        },
+        "max_net_eV_A": 6.707924466560161e-06,
+        "signed_eV_A": {
+          "core": {
+            "pairs": 949,
+            "frames": 240,
+            "kinds": {
+              "OO": 518,
+              "HH": 378,
+              "OH": 53
+            },
+            "inter": 823,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 3,
+            "teacher_nonpositive": 4,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.472266720588111,
+              "reference": -1.5642789188184987,
+              "fp64": -1.4722691611885355
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.761062302078448,
+              "reference": 15.369521458175692,
+              "fp64": 12.761062879647847
+            }
+          },
+          "OO_inter": {
+            "pairs": 518,
+            "frames": 225,
+            "kinds": {
+              "OO": 518
+            },
+            "inter": 518,
+            "min_A": 1.750403185456378,
+            "nonpositive": 3,
+            "teacher_nonpositive": 3,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.472266720588111,
+              "reference": -1.5642789188184987,
+              "fp64": -1.4722691611885355
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 131,
+              "i": 384,
+              "j": 531,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 1.75904482803577,
+              "model": 6.960849577376046,
+              "reference": 5.610588980315233,
+              "fp64": 6.960841860312016
+            }
+          },
+          "HH_inter": {
+            "pairs": 296,
+            "frames": 173,
+            "kinds": {
+              "HH": 296
+            },
+            "inter": 296,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": 0.02179864577937515,
+              "reference": -0.5203157369719018,
+              "fp64": 0.021793756249086686
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.761062302078448,
+              "reference": 15.369521458175692,
+              "fp64": 12.761062879647847
+            }
+          },
+          "closest_inter": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "HH": 138,
+              "OH": 102
+            },
+            "inter": 240,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 19,
+              "i": 591,
+              "j": 611,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 1.561949443195907,
+              "model": -0.25655340630492424,
+              "reference": -0.3055067502744384,
+              "fp64": -0.25655437836998546
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.761062302078448,
+              "reference": 15.369521458175692,
+              "fp64": 12.761062879647847
+            }
+          },
+          "closest": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "OH": 171,
+              "HH": 69
+            },
+            "inter": 95,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 117,
+              "i": 381,
+              "j": 383,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.9056603014062672,
+              "model": 1.1642081167836824,
+              "reference": 1.3403849781068724,
+              "fp64": 1.1642038214017445
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.761062302078448,
+              "reference": 15.369521458175692,
+              "fp64": 12.761062879647847
+            }
+          },
+          "OH_intra": {
+            "pairs": 44,
+            "frames": 43,
+            "kinds": {
+              "OH": 44
+            },
+            "inter": 0,
+            "min_A": 0.7232403767833152,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 20,
+              "i": 291,
+              "j": 292,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8079077557447455,
+              "model": 12.246556463853405,
+              "reference": 12.389003423742315,
+              "fp64": 12.246554299690619
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 204,
+              "i": 204,
+              "j": 205,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.7656642293716386,
+              "model": 16.42349139817713,
+              "reference": 15.832736802378399,
+              "fp64": 16.423489167308365
+            }
+          },
+          "HH_intra": {
+            "pairs": 82,
+            "frames": 73,
+            "kinds": {
+              "HH": 82
+            },
+            "inter": 0,
+            "min_A": 1.003130730389701,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 80,
+              "i": 259,
+              "j": 260,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.2205691122554785,
+              "model": 1.8530768022968676,
+              "reference": 2.022949070107076,
+              "fp64": 1.853075903939615
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 172,
+              "i": 514,
+              "j": 515,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0037433782308456,
+              "model": 3.4378842310200914,
+              "reference": 2.107915432989748,
+              "fp64": 3.4378855964977855
+            }
+          },
+          "excluded": {
+            "pairs": 134,
+            "frames": 113,
+            "kinds": {
+              "HH": 134
+            },
+            "inter": 134,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 101,
+              "i": 119,
+              "j": 208,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.9998459406254,
+              "model": 4.123822202179019,
+              "reference": 3.1319789492440964,
+              "fp64": 4.123821542552396
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.761062302078448,
+              "reference": 15.369521458175692,
+              "fp64": 12.761062879647847
+            }
+          },
+          "OH_inter": {
+            "pairs": 9,
+            "frames": 9,
+            "kinds": {
+              "OH": 9
+            },
+            "inter": 9,
+            "min_A": 0.7439996726656684,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 230,
+              "i": 330,
+              "j": 334,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8012608015058467,
+              "model": 8.09950475110715,
+              "reference": 8.200651266036317,
+              "fp64": 8.099518199088324
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 160,
+              "i": 72,
+              "j": 163,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.7805028180393222,
+              "model": 11.873482258314679,
+              "reference": 12.575569456408898,
+              "fp64": 11.873498427963247
+            }
+          }
+        }
+      },
+      "fd_absolute": {
+        "force": 5.36955702e-10,
+        "affine": 3.44367379e-09
+      },
+      "derivatives": {
+        "blocks": 14.0,
+        "max_relative": 3.834e-09,
+        "affine_position": 5.37e-10,
+        "O3": 1.343e-14
+      },
+      "parity": {
+        "F_rms": 0.0018033294,
+        "max": 0.0108857,
+        "signed": -9.1073628e-06,
+        "maxE": 4.5308205e-05,
+        "maxVirial": 0.00023928933
+      }
+    },
+    "aStock": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2355, 35.38, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2355, 32.63, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 645, 25.27, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "stock240",
+      "valid": {
+        "frames": 30.0,
+        "E": 0.367938,
+        "F": 40.180028,
+        "S": 0.154725,
+        "maxF": 405.6705
+      },
+      "valid_probe": {
+        "frames": 30,
+        "teacher": {
+          "rms": 40.18002766552249,
+          "maximum": 405.670502175293,
+          "mean": 2.0296755676790964e-07,
+          "aligned_mean": -1.983476816087489
+        },
+        "parity": {
+          "rms": 0.0019215675702711152,
+          "maximum": 0.011854396909205533,
+          "mean": 1.8702105467031218e-07,
+          "aligned_mean": 4.4547225119654714e-05
+        },
+        "max_net_eV_A": 4.472022097150633e-06,
+        "trajectory": {
+          "hot": {
+            "rms": 44.03080365526014,
+            "maximum": 255.43518470848082,
+            "mean": 2.9726412382024884e-07,
+            "aligned_mean": -1.9199139874512192
+          },
+          "target": {
+            "rms": 38.109002867291,
+            "maximum": 405.670502175293,
+            "mean": 1.558192732512432e-07,
+            "aligned_mean": -2.0152582304056237
+          }
+        }
+      },
+      "invariance_probe": {
+        "fp32": {
+          "rms": 3.325449188013759e-05,
+          "maximum": 0.0002980232238769531,
+          "mean": 2.8169633429727434e-07,
+          "aligned_mean": -3.468505884884807e-07
+        },
+        "fp64": {
+          "rms": 5.09276529735402e-11,
+          "maximum": 3.61710661422876e-10,
+          "mean": 6.772917275032904e-15,
+          "aligned_mean": 2.0403078660736474e-12
+        }
+      },
+      "dimer_probe": {
+        "OO_excluded": {
+          "count": 47,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.5914000000000001,
+            "model": 2.472856283187866,
+            "fp64": 2.472856351990315
+          }
+        },
+        "OO_switch": {
+          "count": 53,
+          "nonpositive": 13,
+          "failed_sample_runs_A": [
+            [
+              1.7985000000000002,
+              1.8530000000000002
+            ],
+            [
+              2.1037,
+              2.1691000000000003
+            ]
+          ],
+          "minimum": {
+            "r_A": 2.1691000000000003,
+            "model": -5.831500768661499,
+            "fp64": -5.831500861741261
+          }
+        },
+        "OH_excluded": {
+          "count": 61,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6480000000000001,
+            "model": 1.4467592239379883,
+            "fp64": 1.4467592592592562
+          }
+        },
+        "OH_switch": {
+          "count": 39,
+          "nonpositive": 26,
+          "failed_sample_runs_A": [
+            [
+              0.6561000000000001,
+              0.7573500000000001
+            ]
+          ],
+          "minimum": {
+            "r_A": 0.7452000000000001,
+            "model": -30.32968235015869,
+            "fp64": -30.329692239390827
+          }
+        },
+        "HH_excluded": {
+          "count": 62,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.9982,
+            "model": 1.0953559875488281,
+            "fp64": 1.0953559587239412
+          }
+        },
+        "HH_switch": {
+          "count": 38,
+          "nonpositive": 36,
+          "failed_sample_runs_A": [
+            [
+              1.0168,
+              1.2338
+            ]
+          ],
+          "minimum": {
+            "r_A": 1.1408,
+            "model": -15.252885818481445,
+            "fp64": -15.252875145723818
+          }
+        }
+      },
+      "train_close_probe": {
+        "frames": 240,
+        "teacher": {
+          "rms": 130.9808719428803,
+          "maximum": 16733.604188449706,
+          "mean": 2.5930722576701823e-08,
+          "aligned_mean": -2.402312252475624
+        },
+        "parity": {
+          "rms": 0.002011371544219074,
+          "maximum": 0.05239841008641832,
+          "mean": 2.828840406337151e-08,
+          "aligned_mean": 1.834553233888877e-05
+        },
+        "max_net_eV_A": 6.0950839038503805e-06,
+        "signed_eV_A": {
+          "core": {
+            "pairs": 949,
+            "frames": 240,
+            "kinds": {
+              "OO": 518,
+              "HH": 378,
+              "OH": 53
+            },
+            "inter": 823,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 4,
+            "teacher_nonpositive": 4,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -3.098130515782536,
+              "reference": -0.5203157369719018,
+              "fp64": -3.0981261861902873
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 25.645558709567656,
+              "reference": 10.231617056231475,
+              "fp64": 25.645545788542098
+            }
+          },
+          "OO_inter": {
+            "pairs": 518,
+            "frames": 225,
+            "kinds": {
+              "OO": 518
+            },
+            "inter": 518,
+            "min_A": 1.750403185456378,
+            "nonpositive": 3,
+            "teacher_nonpositive": 3,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.5676344602240007,
+              "reference": -1.5642789188184987,
+              "fp64": -1.5676274427708867
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 132,
+              "i": 297,
+              "j": 312,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.038134952856739,
+              "model": 4.862246033666488,
+              "reference": 7.172236455684005,
+              "fp64": 4.862245281878995
+            }
+          },
+          "HH_inter": {
+            "pairs": 296,
+            "frames": 173,
+            "kinds": {
+              "HH": 296
+            },
+            "inter": 296,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -3.098130515782536,
+              "reference": -0.5203157369719018,
+              "fp64": -3.0981261861902873
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 25.645558709567656,
+              "reference": 10.231617056231475,
+              "fp64": 25.645545788542098
+            }
+          },
+          "closest_inter": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "HH": 138,
+              "OH": 102
+            },
+            "inter": 240,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 19,
+              "i": 591,
+              "j": 611,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 1.561949443195907,
+              "model": -0.22602222189053817,
+              "reference": -0.3055067502744384,
+              "fp64": -0.22602217879901595
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 25.645558709567656,
+              "reference": 10.231617056231475,
+              "fp64": 25.645545788542098
+            }
+          },
+          "closest": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "OH": 171,
+              "HH": 69
+            },
+            "inter": 95,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 117,
+              "i": 381,
+              "j": 383,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.9056603014062672,
+              "model": 0.389336361948019,
+              "reference": 1.3403849781068724,
+              "fp64": 0.389335761233941
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 25.645558709567656,
+              "reference": 10.231617056231475,
+              "fp64": 25.645545788542098
+            }
+          },
+          "OH_intra": {
+            "pairs": 44,
+            "frames": 43,
+            "kinds": {
+              "OH": 44
+            },
+            "inter": 0,
+            "min_A": 0.7232403767833152,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 198,
+              "i": 363,
+              "j": 365,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8028748083150107,
+              "model": 12.519370280092614,
+              "reference": 12.622344502777597,
+              "fp64": 12.51936965428441
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 103,
+              "i": 471,
+              "j": 473,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8021271039776855,
+              "model": 14.134326289033027,
+              "reference": 12.697463047248274,
+              "fp64": 14.134329955406667
+            }
+          },
+          "HH_intra": {
+            "pairs": 82,
+            "frames": 73,
+            "kinds": {
+              "HH": 82
+            },
+            "inter": 0,
+            "min_A": 1.003130730389701,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 80,
+              "i": 259,
+              "j": 260,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.2205691122554785,
+              "model": 1.6899462984630156,
+              "reference": 2.022949070107076,
+              "fp64": 1.689948346649213
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 113,
+              "i": 580,
+              "j": 581,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0734487308161755,
+              "model": 2.466806474507431,
+              "reference": 3.321770348069336,
+              "fp64": 2.466795318696406
+            }
+          },
+          "excluded": {
+            "pairs": 134,
+            "frames": 113,
+            "kinds": {
+              "HH": 134
+            },
+            "inter": 134,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 11,
+              "i": 104,
+              "j": 641,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.9898724032949032,
+              "model": 0.8401514358971327,
+              "reference": 3.9379194987441237,
+              "fp64": 0.8401481177926717
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 86,
+              "i": 236,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6614884447862556,
+              "model": 25.645558709567656,
+              "reference": 10.231617056231475,
+              "fp64": 25.645545788542098
+            }
+          },
+          "OH_inter": {
+            "pairs": 9,
+            "frames": 9,
+            "kinds": {
+              "OH": 9
+            },
+            "inter": 9,
+            "min_A": 0.7439996726656684,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 230,
+              "i": 330,
+              "j": 334,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8012608015058467,
+              "model": 8.054874113235968,
+              "reference": 8.200651266036317,
+              "fp64": 8.054879509010194
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 237,
+              "i": 276,
+              "j": 281,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.7451374584046393,
+              "model": 11.12991240917854,
+              "reference": 11.969322206083927,
+              "fp64": 11.129928529416615
+            }
+          }
+        }
+      },
+      "derivatives": {
+        "blocks": 14.0,
+        "max_relative": 4.666e-09,
+        "affine_position": 9.265e-10,
+        "O3": 1.477e-14
+      },
+      "parity": {
+        "F_rms": 0.0019215676,
+        "max": 0.011854397,
+        "signed": 4.4547225e-05,
+        "maxE": 7.7211221e-05,
+        "maxVirial": 0.00028776566
+      }
+    },
+    "aWide": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2175, 34.40, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 21.70, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 840, 18.11, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide240",
+      "valid": {
+        "frames": 30.0,
+        "E": 0.647821,
+        "F": 37.21414,
+        "S": 0.105245,
+        "maxF": 241.11323
+      },
+      "valid_probe": {
+        "frames": 30,
+        "teacher": {
+          "rms": 37.21413950427683,
+          "maximum": 241.1132263635254,
+          "mean": -3.026146842366203e-07,
+          "aligned_mean": -1.3538682941590918
+        },
+        "parity": {
+          "rms": 0.00209240054299337,
+          "maximum": 0.012734835270311606,
+          "mean": -3.185611859884893e-07,
+          "aligned_mean": 5.0799586734894034e-05
+        },
+        "max_net_eV_A": 3.812968606640494e-06,
+        "trajectory": {
+          "hot": {
+            "rms": 41.02480987598645,
+            "maximum": 235.1657596076966,
+            "mean": -2.2731744895675662e-07,
+            "aligned_mean": -1.5397535684493449
+          },
+          "target": {
+            "rms": 35.15424235971027,
+            "maximum": 241.1132263635254,
+            "mean": -3.402633018648559e-07,
+            "aligned_mean": -1.2609256570139653
+          }
+        }
+      },
+      "invariance_probe": {
+        "fp32": {
+          "rms": 2.7659385532305632e-05,
+          "maximum": 0.0002384185791015625,
+          "mean": -1.0712125909671862e-06,
+          "aligned_mean": 9.064106538953114e-07
+        },
+        "fp64": {
+          "rms": 5.074137702035648e-11,
+          "maximum": 3.6926017799032707e-10,
+          "mean": -7.509996282829635e-15,
+          "aligned_mean": 1.543939587518041e-12
+        }
+      },
+      "dimer_probe": {
+        "OO_excluded": {
+          "count": 47,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.5914000000000001,
+            "model": 15.773812294006348,
+            "fp64": 15.773813256595968
+          }
+        },
+        "OO_switch": {
+          "count": 53,
+          "nonpositive": 11,
+          "failed_sample_runs_A": [
+            [
+              1.9511,
+              2.0601000000000003
+            ]
+          ],
+          "minimum": {
+            "r_A": 2.0056000000000003,
+            "model": -7.241401433944702,
+            "fp64": -7.241406682270581
+          }
+        },
+        "OH_excluded": {
+          "count": 61,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6480000000000001,
+            "model": 28.105228424072266,
+            "fp64": 28.10522595476098
+          }
+        },
+        "OH_switch": {
+          "count": 39,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.8059500000000002,
+            "model": 5.00208592414856,
+            "fp64": 5.002076452634485
+          }
+        },
+        "HH_excluded": {
+          "count": 62,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.9982,
+            "model": 4.874456882476807,
+            "fp64": 4.874456777025282
+          }
+        },
+        "HH_switch": {
+          "count": 38,
+          "nonpositive": 5,
+          "failed_sample_runs_A": [
+            [
+              1.0602,
+              1.085
+            ]
+          ],
+          "minimum": {
+            "r_A": 1.0726,
+            "model": -0.45362573862075806,
+            "fp64": -0.4536266455580907
+          }
+        }
+      },
+      "train_close_probe": {
+        "frames": 240,
+        "teacher": {
+          "rms": 72.52907885630864,
+          "maximum": 2639.9110782199105,
+          "mean": 1.5621827134062007e-07,
+          "aligned_mean": -2.4194399881467223
+        },
+        "parity": {
+          "rms": 0.002114949133775225,
+          "maximum": 0.03220552680716082,
+          "mean": 1.585759528749079e-07,
+          "aligned_mean": 3.2868194959733576e-05
+        },
+        "max_net_eV_A": 5.113521478675009e-06,
+        "signed_eV_A": {
+          "core": {
+            "pairs": 949,
+            "frames": 240,
+            "kinds": {
+              "OO": 518,
+              "HH": 378,
+              "OH": 53
+            },
+            "inter": 823,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 3,
+            "teacher_nonpositive": 4,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.653356477039579,
+              "reference": -1.5642789188184987,
+              "fp64": -1.6533557801770178
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.268668802530895,
+              "reference": 15.369521458175692,
+              "fp64": 12.26866943774651
+            }
+          },
+          "OO_inter": {
+            "pairs": 518,
+            "frames": 225,
+            "kinds": {
+              "OO": 518
+            },
+            "inter": 518,
+            "min_A": 1.750403185456378,
+            "nonpositive": 2,
+            "teacher_nonpositive": 3,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.653356477039579,
+              "reference": -1.5642789188184987,
+              "fp64": -1.6533557801770178
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 118,
+              "i": 198,
+              "j": 201,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 1.753133363834255,
+              "model": 11.207955646175584,
+              "reference": 9.741262844582002,
+              "fp64": 11.207952497422268
+            }
+          },
+          "HH_inter": {
+            "pairs": 296,
+            "frames": 173,
+            "kinds": {
+              "HH": 296
+            },
+            "inter": 296,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -0.37761526084030456,
+              "reference": -0.5203157369719018,
+              "fp64": -0.3776236118244417
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.268668802530895,
+              "reference": 15.369521458175692,
+              "fp64": 12.26866943774651
+            }
+          },
+          "closest_inter": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "HH": 138,
+              "OH": 102
+            },
+            "inter": 240,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 19,
+              "i": 591,
+              "j": 611,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 1.561949443195907,
+              "model": -0.27101607606617495,
+              "reference": -0.3055067502744384,
+              "fp64": -0.27101826979811294
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.268668802530895,
+              "reference": 15.369521458175692,
+              "fp64": 12.26866943774651
+            }
+          },
+          "closest": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "OH": 171,
+              "HH": 69
+            },
+            "inter": 95,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 117,
+              "i": 381,
+              "j": 383,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.9056603014062672,
+              "model": 0.6241139021264962,
+              "reference": 1.3403849781068724,
+              "fp64": 0.624111804121262
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.268668802530895,
+              "reference": 15.369521458175692,
+              "fp64": 12.26866943774651
+            }
+          },
+          "OH_intra": {
+            "pairs": 44,
+            "frames": 43,
+            "kinds": {
+              "OH": 44
+            },
+            "inter": 0,
+            "min_A": 0.7232403767833152,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 93,
+              "i": 126,
+              "j": 127,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8085311478931616,
+              "model": 12.166236639365268,
+              "reference": 12.365766864405597,
+              "fp64": 12.16624392177346
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 184,
+              "i": 36,
+              "j": 37,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.7663018987882985,
+              "model": 15.839265289399036,
+              "reference": 16.466501695633905,
+              "fp64": 15.839265139313202
+            }
+          },
+          "HH_intra": {
+            "pairs": 82,
+            "frames": 73,
+            "kinds": {
+              "HH": 82
+            },
+            "inter": 0,
+            "min_A": 1.003130730389701,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 112,
+              "i": 361,
+              "j": 362,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.057808532472661,
+              "model": 1.7014096196269552,
+              "reference": 1.9911431050240924,
+              "fp64": 1.7014027420578968
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 172,
+              "i": 514,
+              "j": 515,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0037433782308456,
+              "model": 3.470286259315292,
+              "reference": 2.107915432989748,
+              "fp64": 3.4702868896313293
+            }
+          },
+          "excluded": {
+            "pairs": 134,
+            "frames": 113,
+            "kinds": {
+              "HH": 134
+            },
+            "inter": 134,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 106,
+              "i": 418,
+              "j": 437,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.9631073464076717,
+              "model": 3.6060048934771047,
+              "reference": 2.382128122519379,
+              "fp64": 3.6060034532446106
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 12.268668802530895,
+              "reference": 15.369521458175692,
+              "fp64": 12.26866943774651
+            }
+          },
+          "OH_inter": {
+            "pairs": 9,
+            "frames": 9,
+            "kinds": {
+              "OH": 9
+            },
+            "inter": 9,
+            "min_A": 0.7439996726656684,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 230,
+              "i": 330,
+              "j": 334,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.8012608015058467,
+              "model": 8.206043449582364,
+              "reference": 8.200651266036317,
+              "fp64": 8.206044312895859
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 144,
+              "i": 312,
+              "j": 316,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.7786475271070982,
+              "model": 16.9343732435979,
+              "reference": 17.116257534496576,
+              "fp64": 16.934360392308168
+            }
+          }
+        }
+      },
+      "fd_absolute": {
+        "force": 5.90882676e-10,
+        "affine": 2.77609224e-09
+      },
+      "derivatives": {
+        "blocks": 14.0,
+        "max_relative": 4.78e-08,
+        "affine_position": 4.812e-10,
+        "O3": 1.898e-14
+      },
+      "parity": {
+        "F_rms": 0.0020924005,
+        "max": 0.012734835,
+        "signed": 5.0799587e-05,
+        "maxE": 6.7203022e-05,
+        "maxVirial": 0.00043625478
+      }
+    },
+    "ac19": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.35, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2370, 26.46, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 660, 21.33, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "c19",
+      "valid": {
+        "frames": 30.0,
+        "E": 0.373203,
+        "F": 47.583866,
+        "S": 0.317557,
+        "maxF": 329.05317
+      },
+      "valid_probe": {
+        "frames": 30,
+        "teacher": {
+          "rms": 47.58386593782361,
+          "maximum": 329.05317307384485,
+          "mean": -9.274372910875606e-08,
+          "aligned_mean": -2.638866066322769
+        },
+        "parity": {
+          "rms": 0.0018975951504138135,
+          "maximum": 0.011381587239123192,
+          "mean": -1.0869023124198438e-07,
+          "aligned_mean": 5.527758651716569e-05
+        },
+        "max_net_eV_A": 4.836938086964453e-06,
+        "trajectory": {
+          "hot": {
+            "rms": 51.82619894809,
+            "maximum": 329.05317307384485,
+            "mean": 1.4969093579490314e-07,
+            "aligned_mean": -2.730849467355497
+          },
+          "target": {
+            "rms": 45.31400443218027,
+            "maximum": 242.9794816134262,
+            "mean": -2.1396106152111108e-07,
+            "aligned_mean": -2.5928743658064066
+          }
+        }
+      },
+      "invariance_probe": {
+        "fp32": {
+          "rms": 1.7413101387152333e-05,
+          "maximum": 0.00011920928955078125,
+          "mean": 2.7403112792183833e-07,
+          "aligned_mean": 7.281946056664236e-08
+        },
+        "fp64": {
+          "rms": 5.060236425618941e-11,
+          "maximum": 3.662070646726079e-10,
+          "mean": 1.0029985529824748e-15,
+          "aligned_mean": 1.855179675861147e-12
+        }
+      },
+      "dimer_probe": {
+        "OO_excluded": {
+          "count": 47,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.5914000000000001,
+            "model": 15.773812294006348,
+            "fp64": 15.773813256595968
+          }
+        },
+        "OO_switch": {
+          "count": 53,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 2.1691000000000003,
+            "model": 1.3287095427513123,
+            "fp64": 1.328702492837805
+          }
+        },
+        "OH_excluded": {
+          "count": 61,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.6480000000000001,
+            "model": 28.105228424072266,
+            "fp64": 28.10522595476098
+          }
+        },
+        "OH_switch": {
+          "count": 39,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.8059500000000002,
+            "model": 5.136162996292114,
+            "fp64": 5.136153937407031
+          }
+        },
+        "HH_excluded": {
+          "count": 62,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 0.9982,
+            "model": 4.874456882476807,
+            "fp64": 4.874456777025282
+          }
+        },
+        "HH_switch": {
+          "count": 38,
+          "nonpositive": 0,
+          "failed_sample_runs_A": [],
+          "minimum": {
+            "r_A": 1.1532,
+            "model": 0.5849406123161316,
+            "fp64": 0.5849435657948161
+          }
+        }
+      },
+      "train_close_probe": {
+        "frames": 240,
+        "teacher": {
+          "rms": 94.50201627291231,
+          "maximum": 4433.867524826051,
+          "mean": 4.0684161429803475e-09,
+          "aligned_mean": -3.4162948499642294
+        },
+        "parity": {
+          "rms": 0.0019119794295590121,
+          "maximum": 0.02388007597353692,
+          "mean": 6.426098076977054e-09,
+          "aligned_mean": 3.9314986920639094e-05
+        },
+        "max_net_eV_A": 5.406172904577347e-06,
+        "signed_eV_A": {
+          "core": {
+            "pairs": 949,
+            "frames": 240,
+            "kinds": {
+              "OO": 518,
+              "HH": 378,
+              "OH": 53
+            },
+            "inter": 823,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 4,
+            "teacher_nonpositive": 4,
+            "missed_repulsions": 1,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.0081248612412756,
+              "reference": -1.5642789188184987,
+              "fp64": -1.0081199142986788
+            },
+            "worst_miss": {
+              "frame": 117,
+              "i": 498,
+              "j": 519,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.1738041322597277,
+              "model": -0.058743569998083854,
+              "reference": 0.39449858493321543,
+              "fp64": -0.05873493920026472
+            },
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 11.756339679871429,
+              "reference": 15.369521458175692,
+              "fp64": 11.756339380549885
+            }
+          },
+          "OO_inter": {
+            "pairs": 518,
+            "frames": 225,
+            "kinds": {
+              "OO": 518
+            },
+            "inter": 518,
+            "min_A": 1.750403185456378,
+            "nonpositive": 3,
+            "teacher_nonpositive": 3,
+            "missed_repulsions": 1,
+            "minimum": {
+              "frame": 207,
+              "i": 45,
+              "j": 60,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.101057505997521,
+              "model": -1.0081248612412756,
+              "reference": -1.5642789188184987,
+              "fp64": -1.0081199142986788
+            },
+            "worst_miss": {
+              "frame": 117,
+              "i": 498,
+              "j": 519,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 2.1738041322597277,
+              "model": -0.058743569998083854,
+              "reference": 0.39449858493321543,
+              "fp64": -0.05873493920026472
+            },
+            "largest_error": {
+              "frame": 227,
+              "i": 87,
+              "j": 105,
+              "kind": "OO",
+              "inter": true,
+              "r_A": 1.7670259030710862,
+              "model": 13.327660306102947,
+              "reference": 10.006192810526263,
+              "fp64": 13.327662046233124
+            }
+          },
+          "HH_inter": {
+            "pairs": 296,
+            "frames": 173,
+            "kinds": {
+              "HH": 296
+            },
+            "inter": 296,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 86,
+              "i": 235,
+              "j": 295,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 1.1698705874268405,
+              "model": -0.7091665657619964,
+              "reference": -0.5203157369719018,
+              "fp64": -0.7091664843023956
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 11.756339679871429,
+              "reference": 15.369521458175692,
+              "fp64": 11.756339380549885
+            }
+          },
+          "closest_inter": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "HH": 138,
+              "OH": 102
+            },
+            "inter": 240,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 1,
+            "teacher_nonpositive": 1,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 19,
+              "i": 591,
+              "j": 611,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 1.561949443195907,
+              "model": -0.17151860854171716,
+              "reference": -0.3055067502744384,
+              "fp64": -0.17151772897419584
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 11.756339679871429,
+              "reference": 15.369521458175692,
+              "fp64": 11.756339380549885
+            }
+          },
+          "closest": {
+            "pairs": 240,
+            "frames": 240,
+            "kinds": {
+              "OH": 171,
+              "HH": 69
+            },
+            "inter": 95,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 117,
+              "i": 381,
+              "j": 383,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.9056603014062672,
+              "model": 0.875547213116467,
+              "reference": 1.3403849781068724,
+              "fp64": 0.8755448477454629
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 11.756339679871429,
+              "reference": 15.369521458175692,
+              "fp64": 11.756339380549885
+            }
+          },
+          "OH_intra": {
+            "pairs": 44,
+            "frames": 43,
+            "kinds": {
+              "OH": 44
+            },
+            "inter": 0,
+            "min_A": 0.7232403767833152,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 20,
+              "i": 291,
+              "j": 292,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.8079077557447455,
+              "model": 11.369969167791115,
+              "reference": 12.389003423742315,
+              "fp64": 11.369974297705811
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 41,
+              "i": 180,
+              "j": 181,
+              "kind": "OH",
+              "inter": false,
+              "r_A": 0.745473809271939,
+              "model": 14.231387034862319,
+              "reference": 16.540503721970065,
+              "fp64": 14.231392128344217
+            }
+          },
+          "HH_intra": {
+            "pairs": 82,
+            "frames": 73,
+            "kinds": {
+              "HH": 82
+            },
+            "inter": 0,
+            "min_A": 1.003130730389701,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 33,
+              "i": 22,
+              "j": 23,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.2357805704860438,
+              "model": 1.755820489412318,
+              "reference": 2.2716889735433687,
+              "fp64": 1.755818155110671
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 172,
+              "i": 514,
+              "j": 515,
+              "kind": "HH",
+              "inter": false,
+              "r_A": 1.0037433782308456,
+              "model": 3.630724829070852,
+              "reference": 2.107915432989748,
+              "fp64": 3.630724739617703
+            }
+          },
+          "excluded": {
+            "pairs": 134,
+            "frames": 113,
+            "kinds": {
+              "HH": 134
+            },
+            "inter": 134,
+            "min_A": 0.6509661257227825,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 106,
+              "i": 418,
+              "j": 437,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.9631073464076717,
+              "model": 4.206416463297295,
+              "reference": 2.382128122519379,
+              "fp64": 4.206417117306321
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 67,
+              "i": 205,
+              "j": 317,
+              "kind": "HH",
+              "inter": true,
+              "r_A": 0.6721109642502066,
+              "model": 11.756339679871429,
+              "reference": 15.369521458175692,
+              "fp64": 11.756339380549885
+            }
+          },
+          "OH_inter": {
+            "pairs": 9,
+            "frames": 9,
+            "kinds": {
+              "OH": 9
+            },
+            "inter": 9,
+            "min_A": 0.7439996726656684,
+            "nonpositive": 0,
+            "teacher_nonpositive": 0,
+            "missed_repulsions": 0,
+            "minimum": {
+              "frame": 237,
+              "i": 276,
+              "j": 281,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.7451374584046393,
+              "model": 9.609147860274664,
+              "reference": 11.969322206083927,
+              "fp64": 9.609140995044466
+            },
+            "worst_miss": null,
+            "largest_error": {
+              "frame": 237,
+              "i": 276,
+              "j": 281,
+              "kind": "OH",
+              "inter": true,
+              "r_A": 0.7451374584046393,
+              "model": 9.609147860274664,
+              "reference": 11.969322206083927,
+              "fp64": 9.609140995044466
+            }
+          }
+        }
+      },
+      "derivatives": {
+        "blocks": 14.0,
+        "max_relative": 3.539e-08,
+        "affine_position": 2.784e-10,
+        "O3": 2.065e-14
+      },
+      "parity": {
+        "F_rms": 0.0018975952,
+        "max": 0.011381587,
+        "signed": 5.5277587e-05,
+        "maxE": 2.5061746e-05,
+        "maxVirial": 0.00015727644
+      }
+    }
+  },
+  "md": {
+    "b0": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 41.40, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2370, 33.33, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 300, 26.59, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "zero",
+      "protocol": "bulk",
+      "legs": [
+        {
+          "n": 331776.0,
+          "steps": 32.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 7811072.0,
+          "rebuilds": 6.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 296.73395,
+          "drift_meV_atom": 0.00218101886,
+          "max_abs_drift_meV_atom": 0.0311683621,
+          "net_force_eV_A": "(-2.5279587e-05,-3.866991e-05,-1.4216406e-05)",
+          "max_net_force_eV_A": 0.00017293617,
+          "wall_s": 0.30548871,
+          "ns_atom_step": 28.773999
+        }
+      ]
+    },
+    "b19": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.27, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 660, 26.45, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 420, 21.35, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "o19",
+      "protocol": "bulk",
+      "legs": [
+        {
+          "n": 331776.0,
+          "steps": 32.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 7821312.0,
+          "rebuilds": 6.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 295.54333,
+          "drift_meV_atom": 0.00295693029,
+          "max_abs_drift_meV_atom": 0.02867156,
+          "net_force_eV_A": "(-3.8345112e-05,2.3937318e-05,3.1322474e-05)",
+          "max_net_force_eV_A": 0.00019343512,
+          "wall_s": 0.35410399,
+          "ns_atom_step": 33.353075
+        }
+      ]
+    },
+    "bWide": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 210, 12.20, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 12.17, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 12.15, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide240",
+      "protocol": "bulk",
+      "legs": [
+        {
+          "n": 331776.0,
+          "steps": 100.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21460992.0,
+          "rebuilds": 21.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 282.52246,
+          "drift_meV_atom": 0.0216469676,
+          "max_abs_drift_meV_atom": 0.0325667123,
+          "net_force_eV_A": "(3.0736439e-05,-4.5756344e-05,5.2872812e-05)",
+          "max_net_force_eV_A": 0.00013571823,
+          "wall_s": 1.6427577,
+          "ns_atom_step": 49.514061
+        }
+      ]
+    },
+    "mirror": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2400, 33.28, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 480, 27.62, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 300, 20.80, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide21",
+      "protocol": "pair",
+      "legs": [
+        {
+          "model": "A",
+          "mode": 0.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21491712.0,
+          "rebuilds": 60.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 287.07094,
+          "drift_meV_atom": 0.00614122675,
+          "max_abs_drift_meV_atom": 0.0345210959,
+          "net_force_eV_A": "(-2.6737107e-05,2.005836e-05,6.2863808e-05)",
+          "max_net_force_eV_A": 0.00024739938,
+          "wall_s": 3.7941416,
+          "ns_atom_step": 39.433976
+        },
+        {
+          "model": "B",
+          "mode": 21.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21541888.0,
+          "rebuilds": 61.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 285.70416,
+          "drift_meV_atom": 0.00130811211,
+          "max_abs_drift_meV_atom": 0.0319074207,
+          "net_force_eV_A": "(-1.5349127e-05,-7.3210103e-05,3.306591e-05)",
+          "max_net_force_eV_A": 0.00015993914,
+          "wall_s": 4.7788908,
+          "ns_atom_step": 49.668854
+        },
+        {
+          "model": "B",
+          "mode": 21.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21541888.0,
+          "rebuilds": 61.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 285.70416,
+          "drift_meV_atom": 0.00130847259,
+          "max_abs_drift_meV_atom": 0.031907574,
+          "net_force_eV_A": "(-9.132782e-06,-2.2561348e-05,5.405047e-05)",
+          "max_net_force_eV_A": 0.00014357398,
+          "wall_s": 4.79534,
+          "ns_atom_step": 49.839817
+        },
+        {
+          "model": "A",
+          "mode": 0.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21491712.0,
+          "rebuilds": 60.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 287.07094,
+          "drift_meV_atom": 0.00613991161,
+          "max_abs_drift_meV_atom": 0.0345214981,
+          "net_force_eV_A": "(1.6211066e-05,-3.7197256e-05,8.3414139e-05)",
+          "max_net_force_eV_A": 0.00023571648,
+          "wall_s": 3.8162327,
+          "ns_atom_step": 39.663577
+        },
+        {
+          "model": "B",
+          "mode": 21.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21541888.0,
+          "rebuilds": 61.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 285.70415,
+          "drift_meV_atom": 0.00130706271,
+          "max_abs_drift_meV_atom": 0.0319071821,
+          "net_force_eV_A": "(4.3599168e-05,-2.1646265e-05,5.1688636e-05)",
+          "max_net_force_eV_A": 0.00017804772,
+          "wall_s": 4.8184281,
+          "ns_atom_step": 50.07978
+        },
+        {
+          "model": "A",
+          "mode": 0.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21491712.0,
+          "rebuilds": 60.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 287.07094,
+          "drift_meV_atom": 0.00614039586,
+          "max_abs_drift_meV_atom": 0.0345213096,
+          "net_force_eV_A": "(-8.4000174e-05,5.783746e-05,4.2232685e-05)",
+          "max_net_force_eV_A": 0.00023603296,
+          "wall_s": 3.8431253,
+          "ns_atom_step": 39.943083
+        },
+        {
+          "model": "A",
+          "mode": 0.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21491712.0,
+          "rebuilds": 60.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 287.07094,
+          "drift_meV_atom": 0.00614081573,
+          "max_abs_drift_meV_atom": 0.0345225502,
+          "net_force_eV_A": "(4.0929066e-05,-5.3443946e-06,6.4637279e-05)",
+          "max_net_force_eV_A": 0.00023774455,
+          "wall_s": 3.8398076,
+          "ns_atom_step": 39.9086
+        },
+        {
+          "model": "B",
+          "mode": 21.0,
+          "H": 32.0,
+          "params": 4662.0,
+          "packed": 1.0,
+          "n": 331776.0,
+          "steps": 290.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 21541888.0,
+          "rebuilds": 61.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 285.70415,
+          "drift_meV_atom": 0.00130886448,
+          "max_abs_drift_meV_atom": 0.0319068836,
+          "net_force_eV_A": "(-2.4091685e-05,-2.7768314e-05,3.1908508e-05)",
+          "max_net_force_eV_A": 0.00017227902,
+          "wall_s": 4.8366114,
+          "ns_atom_step": 50.268767
+        }
+      ],
+      "A": "wide0",
+      "B": "wide21",
+      "A_ns": {
+        "mean": 39.737308999999996,
+        "sd": 0.2374383165301396
+      },
+      "B_ns": {
+        "mean": 49.9643045,
+        "sd": 0.26383084265806694
+      },
+      "B_over_A_by_order": [
+        1.25804992981262,
+        1.2566866874928608
+      ]
+    },
+    "nWide": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2280, 33.22, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2280, 30.03, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 690, 24.15, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide240",
+      "protocol": "nve",
+      "legs": [
+        {
+          "n": 5184.0,
+          "steps": 20000.0,
+          "dt_fs": 0.5,
+          "skin_A": 0.25,
+          "edges": 338654.0,
+          "rebuilds": 4865.0,
+          "graph": 1.0,
+          "T0_K": 298.78129,
+          "T_K": 300.63076,
+          "drift_meV_atom": 0.00609799306,
+          "max_abs_drift_meV_atom": 0.039763751,
+          "net_force_eV_A": "(3.0919909e-07,1.9501895e-06,1.9557774e-06)",
+          "max_net_force_eV_A": 1.545045e-05,
+          "wall_s": 5.9893942,
+          "ns_atom_step": 57.768077
+        }
+      ]
+    }
+  },
+  "fits": {
+    "c19": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 210, 11.53, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.52, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.51, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "275cb48dbec25f9da880627193378b57230a755ca3146efacd9169b6c42808a6",
+      "magic": "SHW1",
+      "command": "fit water 19 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.373203,
+        "F": 47.583866,
+        "S": 0.317557,
+        "maxF": 329.05317
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.929918,
+        "F": 94.502016,
+        "S": 0.353829,
+        "maxF": 4433.86752
+      }
+    },
+    "cfull": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.43, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 23.04, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 930, 17.99, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "ac66196c2421215f12e227b9b545a14c9f07b884629a46a2b0c6731aa3338ec8",
+      "magic": "SHW1",
+      "command": "fit water 19 32 3.6 4.8 .75 42 35 .003 data OUT 100",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.379947,
+        "F": 49.203072,
+        "S": 0.303721,
+        "maxF": 339.83987
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.725253,
+        "F": 85.760701,
+        "S": 0.332302,
+        "maxF": 5166.60387
+      }
+    },
+    "cr4": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.74, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2340, 26.46, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 390, 19.89, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "74315c55b47dd1e68fbff4a48b57f98d6fbdc7768058c0a3d5a4c8a958973e75",
+      "magic": "SHW1",
+      "command": "fit water 19 32 4 5.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.34267,
+        "F": 42.930309,
+        "S": 0.181109,
+        "maxF": 353.36813
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.950872,
+        "F": 94.017008,
+        "S": 0.26524,
+        "maxF": 4068.03071
+      }
+    },
+    "full": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.79, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 570, 28.08, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 360, 20.69, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "f56db961b0627341c27ad9006717af12335b35b26e12efb1340f4e22426f1d08",
+      "magic": "SHL1",
+      "command": "fit water 19 32 3.6 4.8 .75 42 35 .003 data OUT 100",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.393328,
+        "F": 49.724209,
+        "S": 0.288406,
+        "maxF": 349.06187
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.986495,
+        "F": 187.46251,
+        "S": 0.336147,
+        "maxF": 20198.46415
+      }
+    },
+    "gate": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2175, 34.64, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 30.12, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 885, 23.70, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "0100c9f456ae26760bce1cdf0141f05a562e3dd7219c2f2de70bf8c0f10d1186",
+      "magic": "SHL1",
+      "command": "fit water 16 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.403028,
+        "F": 49.09198,
+        "S": 0.275058,
+        "maxF": 335.41318
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.899307,
+        "F": 170.696875,
+        "S": 0.314797,
+        "maxF": 19102.85449
+      }
+    },
+    "l20": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2175, 33.69, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 30.25, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 25.37, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "d34b0a06f07d6fdc5b38612d01f2218f7c807b7f7fd5ecb47001e64112495c94",
+      "magic": "SHW2",
+      "command": "fit water 20 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.409919,
+        "F": 46.84958,
+        "S": 0.264913,
+        "maxF": 334.64221
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.007187,
+        "F": 94.270899,
+        "S": 0.330667,
+        "maxF": 5156.49874
+      }
+    },
+    "l21": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "47, 20010, 2400, 37.94, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "36, 20010, 2400, 39.69, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "2, 20010, 2400, 39.50, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "f6735173c37f2b92ed4ac1d81ea67200f25a5795f10b571409c12160a74a473e",
+      "magic": "SHW2",
+      "command": "fit water 21 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.379099,
+        "F": 46.591462,
+        "S": 0.21637,
+        "maxF": 321.73387
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.906038,
+        "F": 93.372934,
+        "S": 0.29863,
+        "maxF": 3827.08938
+      }
+    },
+    "long0": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 210, 11.52, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.52, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.53, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "87eb0b018d418c20d7a305b37dc2516e490f4859803370d696b9370e3ae27ced",
+      "magic": "SHW1",
+      "command": "fit water 0 32 4 5.5 .75 42 240 .003 data OUT 3",
+      "best_epoch": 235.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.616087,
+        "F": 46.196316,
+        "S": 0.171292,
+        "maxF": 325.02043
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.747834,
+        "F": 77.775016,
+        "S": 0.220095,
+        "maxF": 2872.90303
+      }
+    },
+    "long19": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2175, 34.59, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 29.58, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 885, 21.97, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "b1941c5352fab01dc7d7d185ce2316ea0ca649ec497b9706c9d5851013b39729",
+      "magic": "SHW1",
+      "command": "fit water 19 32 4 5.5 .75 42 240 .003 data OUT 3",
+      "best_epoch": 235.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.336327,
+        "F": 39.796845,
+        "S": 0.160384,
+        "maxF": 259.13165
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.684409,
+        "F": 75.729059,
+        "S": 0.21899,
+        "maxF": 2873.72976
+      }
+    },
+    "long20": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "2, 20010, 2385, 39.23, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "10, 19520, 2175, 37.01, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "33, 19834, 2175, 36.39, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "5fa9b2512d2af55896d3a516c4c67246b955c8fd401e64bef68bffaa52214b56",
+      "magic": "SHW2",
+      "command": "fit water 20 32 4 5.5 .75 42 240 .003 data OUT 3",
+      "best_epoch": 240.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.379418,
+        "F": 40.088237,
+        "S": 0.118527,
+        "maxF": 283.69033
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.721913,
+        "F": 75.724708,
+        "S": 0.19597,
+        "maxF": 3236.02751
+      }
+    },
+    "long21": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 35.25, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2385, 32.19, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 26.54, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "e4f676723213e185a14bc6d8518d30be39bef6f7d4ff667830e37ead43c24f97",
+      "magic": "SHW2",
+      "command": "fit water 21 32 4 5.5 .75 42 240 .003 data OUT 3",
+      "best_epoch": 235.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.34101,
+        "F": 38.61263,
+        "S": 0.128962,
+        "maxF": 255.87189
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.662377,
+        "F": 74.220943,
+        "S": 0.19098,
+        "maxF": 2636.77985
+      }
+    },
+    "o15": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.49, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 30.98, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 24.75, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "9e0a1962d109aa6e5b9b230cf285313c4c216bce4cb598d17f0f4862e7a2e795",
+      "magic": "SHL1",
+      "command": "fit water 15 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.394798,
+        "F": 48.613276,
+        "S": 0.263819,
+        "maxF": 344.95648
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.66784,
+        "F": 170.319871,
+        "S": 0.311622,
+        "maxF": 18824.09167
+      }
+    },
+    "o19": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "44, 20010, 2175, 35.35, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "48, 19520, 2175, 35.73, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "2, 19834, 2370, 38.68, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "b0b423457dda4bc9e86fb1d2635638ba25854109024441377906454ee7144b30",
+      "magic": "SHL1",
+      "command": "fit water 19 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.396394,
+        "F": 49.10454,
+        "S": 0.283682,
+        "maxF": 326.00028
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.674533,
+        "F": 168.73794,
+        "S": 0.320209,
+        "maxF": 18914.41035
+      }
+    },
+    "pl": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2175, 34.32, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 31.32, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 390, 24.55, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "a3c7b794ba227306a3ec54fcee7a7251b22ff3d55ef63b69f41728c461e1508b",
+      "magic": "SHL1",
+      "command": "fit water 3 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.437744,
+        "F": 52.445015,
+        "S": 0.362674,
+        "maxF": 404.72981
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.876041,
+        "F": 176.082042,
+        "S": 0.348902,
+        "maxF": 20336.54666
+      }
+    },
+    "plt": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.67, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2370, 31.51, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 615, 24.31, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "b75e04ceacf46e911a03893bc560f3ec22c34eac079f0ca460e5b017dae7dfac",
+      "magic": "SHL1",
+      "command": "fit water 4 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.427947,
+        "F": 51.710194,
+        "S": 0.335605,
+        "maxF": 422.25441
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.824699,
+        "F": 173.039358,
+        "S": 0.37194,
+        "maxF": 19197.74699
+      }
+    },
+    "polar": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.73, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2370, 31.10, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 615, 22.58, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "c84db2745d94e5c251395de9a57802d7614e9be17611babbd141a365f4a5597d",
+      "magic": "SHL1",
+      "command": "fit water 8 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.431432,
+        "F": 51.900496,
+        "S": 0.296354,
+        "maxF": 420.78786
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.930611,
+        "F": 171.98143,
+        "S": 0.345467,
+        "maxF": 19296.30351
+      }
+    },
+    "r4": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 42.75, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2370, 34.00, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 480, 26.84, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "aa20d3cedadf5634ab314acca9f65358c5b35dcaaeec7edde13dc82bf6aa8cee",
+      "magic": "SHL1",
+      "command": "fit water 19 32 4 5.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.411221,
+        "F": 42.86797,
+        "S": 0.203257,
+        "maxF": 367.15594
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 2.140344,
+        "F": 180.47582,
+        "S": 0.33302,
+        "maxF": 19988.0321
+      }
+    },
+    "short15": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 390, 23.24, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 240, 13.14, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.57, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "93fd6cf3f3715e17b0447466fc3e2518961392dd24eab67f78d29c954b5786b0",
+      "magic": "SHL1",
+      "command": "fit water 15 32 3.6 3.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.467046,
+        "F": 53.264933,
+        "S": 0.341629,
+        "maxF": 395.36312
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.895241,
+        "F": 173.132595,
+        "S": 0.357966,
+        "maxF": 19313.41815
+      }
+    },
+    "stock240": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 210, 11.70, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.66, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.62, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "e037f24de8ce0c9388617d15dbf1ff2f958c54ae49b25144849c7a0783e21a3b",
+      "magic": "SHL1",
+      "command": "fit water 19 32 4 5.5 .75 42 240 .003 data OUT 3",
+      "best_epoch": 235.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.367938,
+        "F": 40.180028,
+        "S": 0.154725,
+        "maxF": 405.6705
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.412675,
+        "F": 130.980872,
+        "S": 0.280329,
+        "maxF": 16733.60419
+      }
+    },
+    "swirl": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.55, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 30.01, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 960, 23.68, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "f2739c51b427023cc02dbff2231c8531a39fc9f0a9527d1d4ca72b42f78996ad",
+      "magic": "SHL1",
+      "command": "fit water 5 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.524314,
+        "F": 53.572578,
+        "S": 0.336287,
+        "maxF": 394.55694
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.767692,
+        "F": 174.168923,
+        "S": 0.342487,
+        "maxF": 18126.29389
+      }
+    },
+    "w20": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 34.49, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2385, 26.92, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 660, 22.29, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "1ec137547419aa924f800628355a3b7bd32f5bbda515701e110895cb37374ffd",
+      "magic": "SHW2",
+      "command": "fit water 20 32 4 5.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.353275,
+        "F": 41.758936,
+        "S": 0.156407,
+        "maxF": 351.70763
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.890038,
+        "F": 96.294916,
+        "S": 0.248315,
+        "maxF": 5193.51327
+      }
+    },
+    "w21": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 34.88, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 31.45, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 480, 26.01, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "e55e30ac04ab9edfb38546ddb0175d6ccde1e95012f37d348bb7cc8d574ec7dd",
+      "magic": "SHW2",
+      "command": "fit water 21 32 4 5.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.369858,
+        "F": 41.944468,
+        "S": 0.160734,
+        "maxF": 349.40236
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.043369,
+        "F": 97.080054,
+        "S": 0.232026,
+        "maxF": 5713.59534
+      }
+    },
+    "wide0": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 34.24, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2385, 29.73, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 690, 23.77, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "21ecbb77029d97a9fcb547d0ebc3febab6e9701df88f9793265a4f7c1a11d1cc",
+      "magic": "SHW2",
+      "command": "fit water 0 32 5.15 5.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.57647,
+        "F": 42.444709,
+        "S": 0.116481,
+        "maxF": 270.75694
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.927396,
+        "F": 98.306793,
+        "S": 0.236421,
+        "maxF": 6131.25272
+      }
+    },
+    "wide19": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2175, 33.69, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 30.17, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 25.16, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "592814838d47c2f030b1dad420dbaf096d41e4abc533e132fe246619d77698d5",
+      "magic": "SHW2",
+      "command": "fit water 19 32 5.15 5.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.430837,
+        "F": 40.236814,
+        "S": 0.135248,
+        "maxF": 345.30374
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.610434,
+        "F": 108.179914,
+        "S": 0.274674,
+        "maxF": 6407.69866
+      }
+    },
+    "wide21": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2175, 30.66, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 840, 24.12, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 345, 18.88, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "9dd5d094870738953ae9a95f895f47312a7a87222058dabdb0bcb9b5ba4dcb33",
+      "magic": "SHW2",
+      "command": "fit water 21 32 5.15 5.5 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.384136,
+        "F": 37.862553,
+        "S": 0.126282,
+        "maxF": 397.4335
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.11726,
+        "F": 95.92329,
+        "S": 0.24832,
+        "maxF": 4326.65867
+      }
+    },
+    "wide240": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 210, 12.12, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 12.10, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 12.13, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "243935c8e82fe45337a0b34e5899ae9defee17224d65d2ee1698e60af31c1702",
+      "magic": "SHW2",
+      "command": "fit water 21 32 5.15 5.5 .75 42 240 .003 data OUT 3",
+      "best_epoch": 240.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.647821,
+        "F": 37.21414,
+        "S": 0.105245,
+        "maxF": 241.11323
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 0.853641,
+        "F": 72.529079,
+        "S": 0.201486,
+        "maxF": 2639.91108
+      }
+    },
+    "zero": {
+      "binary": "1314a5f96362ad52f40683e0fb5ae02bb63824ad76ba53b8d94800c5fa22f81a",
+      "host": "leto",
+      "guard": [
+        "0, 20010, 2370, 34.19, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2175, 30.50, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 930, 23.85, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "model": "971827445b0aeb6156bed0a31c52653fe2c8714149084de67e861074b63bd69f",
+      "magic": "SHL1",
+      "command": "fit water 0 32 3.6 4.8 .75 42 35 .003 data OUT 3",
+      "best_epoch": 35.0,
+      "valid": {
+        "frames": 30.0,
+        "E": 0.527544,
+        "F": 54.565343,
+        "S": 0.373733,
+        "maxF": 382.02735
+      },
+      "train_close": {
+        "frames": 240.0,
+        "E": 1.984597,
+        "F": 181.570448,
+        "S": 0.368222,
+        "maxF": 19578.88102
+      }
+    }
+  },
+  "sanitizer": {
+    "mWide": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 42.46, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2385, 33.03, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 525, 26.48, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide240",
+      "tool": "memcheck",
+      "version": "NVIDIA (R) Compute Sanitizer\nCopyright (c) 2020-2026 NVIDIA Corporation\nVersion 2026.1.1.0 (build 38000597) (public-release)",
+      "summary": "========= ERROR SUMMARY: 0 errors",
+      "md": {
+        "n": 648.0,
+        "steps": 4.0,
+        "dt_fs": 0.5,
+        "skin_A": 0.25,
+        "edges": 41924.0,
+        "rebuilds": 0.0,
+        "graph": 1.0,
+        "T0_K": 298.78129,
+        "T_K": 294.00046,
+        "drift_meV_atom": 0.0159192497,
+        "max_abs_drift_meV_atom": 0.0246787731,
+        "net_force_eV_A": "(-2.3003668e-07,-5.9790909e-07,-1.5823171e-06)",
+        "max_net_force_eV_A": 2.5533157e-06,
+        "wall_s": 0.013529793,
+        "ns_atom_step": 5219.8275
+      }
+    },
+    "rWide": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 34.26, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2385, 32.48, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 645, 25.78, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide240",
+      "tool": "racecheck",
+      "version": "NVIDIA (R) Compute Sanitizer\nCopyright (c) 2020-2026 NVIDIA Corporation\nVersion 2026.1.1.0 (build 38000597) (public-release)",
+      "summary": "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",
+      "md": {
+        "n": 648.0,
+        "steps": 4.0,
+        "dt_fs": 0.5,
+        "skin_A": 0.25,
+        "edges": 41924.0,
+        "rebuilds": 0.0,
+        "graph": 0.0,
+        "T0_K": 298.78129,
+        "T_K": 294.00046,
+        "drift_meV_atom": 0.0159157203,
+        "max_abs_drift_meV_atom": 0.0246805221,
+        "net_force_eV_A": "(1.3783574e-07,-1.1185184e-06,7.301569e-07)",
+        "max_net_force_eV_A": 2.1805778e-06,
+        "wall_s": 0.4615488,
+        "ns_atom_step": 178066.67
+      }
+    }
+  },
+  "frozen": {
+    "mask19": {
+      "binary": "ddf4e2f83611b5a4fbc9c03f935007a3ea397e9f027c9238e507c80eeba240b9",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 210, 12.10, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 12.18, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 12.18, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "long19",
+      "validation": {
+        "intact": {
+          "frames": 30.0,
+          "E": 0.336327,
+          "F": 39.796845,
+          "S": 0.160384,
+          "maxF": 259.13165
+        },
+        "no_shell": {
+          "frames": 30.0,
+          "E": 1.469742,
+          "F": 49.546358,
+          "S": 0.295577,
+          "maxF": 301.79856
+        },
+        "no_axial": {
+          "frames": 30.0,
+          "E": 0.625737,
+          "F": 39.975846,
+          "S": 0.168681,
+          "maxF": 257.98214
+        },
+        "no_J": {
+          "frames": 30.0,
+          "E": 0.371795,
+          "F": 39.820571,
+          "S": 0.162329,
+          "maxF": 258.98097
+        },
+        "no_scalar": {
+          "frames": 30.0,
+          "E": 0.779946,
+          "F": 43.527612,
+          "S": 0.23569,
+          "maxF": 272.77289
+        },
+        "no_center": {
+          "frames": 30.0,
+          "E": 1.560363,
+          "F": 41.406065,
+          "S": 0.196962,
+          "maxF": 270.03
+        },
+        "no_linear_T_U": {
+          "frames": 30.0,
+          "E": 0.570534,
+          "F": 40.914459,
+          "S": 0.25609,
+          "maxF": 262.00855
+        }
+      }
+    },
+    "mask21": {
+      "binary": "4eb7f27b7eb5efc82e41103265cd8ca0d0b3491fa194eaca9849353cb0f94a24",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 34.68, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 840, 24.62, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 315, 18.62, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "long21",
+      "validation": {
+        "intact": {
+          "frames": 30.0,
+          "E": 0.34101,
+          "F": 38.61263,
+          "S": 0.128962,
+          "maxF": 255.87189
+        },
+        "no_shell": {
+          "frames": 30.0,
+          "E": 12.090246,
+          "F": 73.099771,
+          "S": 1.21654,
+          "maxF": 413.29787
+        },
+        "no_axial": {
+          "frames": 30.0,
+          "E": 0.524802,
+          "F": 38.723404,
+          "S": 0.135718,
+          "maxF": 256.7597
+        },
+        "no_J": {
+          "frames": 30.0,
+          "E": 1.159938,
+          "F": 39.025743,
+          "S": 0.238811,
+          "maxF": 257.62146
+        },
+        "no_scalar": {
+          "frames": 30.0,
+          "E": 1.654482,
+          "F": 44.219429,
+          "S": 0.319673,
+          "maxF": 319.1303
+        },
+        "no_center": {
+          "frames": 30.0,
+          "E": 6.081604,
+          "F": 49.156201,
+          "S": 0.471055,
+          "maxF": 273.86822
+        },
+        "no_linear_T_U": {
+          "frames": 30.0,
+          "E": 1.586175,
+          "F": 43.089187,
+          "S": 0.32808,
+          "maxF": 335.55382
+        },
+        "flat_radial": {
+          "frames": 30.0,
+          "E": 15.592263,
+          "F": 106.925588,
+          "S": 0.53666,
+          "maxF": 760.5038
+        },
+        "no_long": {
+          "frames": 30.0,
+          "E": 6.810864,
+          "F": 58.007385,
+          "S": 0.753193,
+          "maxF": 384.29418
+        },
+        "no_short": {
+          "frames": 30.0,
+          "E": 5.332078,
+          "F": 47.075123,
+          "S": 0.534257,
+          "maxF": 258.20047
+        }
+      }
+    },
+    "maskWide": {
+      "binary": "08353f375b6d861e78bf6ef8cce00cd86fe099f6d5f547f87bcd48f165bfec4b",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 2385, 34.06, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 465, 32.03, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 300, 25.11, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide240",
+      "validation": {
+        "intact": {
+          "frames": 30.0,
+          "E": 0.647821,
+          "F": 37.21414,
+          "S": 0.105245,
+          "maxF": 241.11323
+        },
+        "no_shell": {
+          "frames": 30.0,
+          "E": 1.328691,
+          "F": 47.581095,
+          "S": 0.11569,
+          "maxF": 295.90358
+        },
+        "no_axial": {
+          "frames": 30.0,
+          "E": 0.650739,
+          "F": 37.211076,
+          "S": 0.11167,
+          "maxF": 240.88101
+        },
+        "no_J": {
+          "frames": 30.0,
+          "E": 0.704663,
+          "F": 37.618338,
+          "S": 0.166388,
+          "maxF": 243.73754
+        },
+        "no_scalar": {
+          "frames": 30.0,
+          "E": 1.088582,
+          "F": 41.360981,
+          "S": 0.133119,
+          "maxF": 256.29088
+        },
+        "no_center": {
+          "frames": 30.0,
+          "E": 1.003624,
+          "F": 40.169932,
+          "S": 0.353555,
+          "maxF": 299.22199
+        },
+        "no_linear_T_U": {
+          "frames": 30.0,
+          "E": 0.716853,
+          "F": 43.835399,
+          "S": 0.146589,
+          "maxF": 288.13677
+        },
+        "flat_radial": {
+          "frames": 30.0,
+          "E": 12.31181,
+          "F": 436.025122,
+          "S": 0.942035,
+          "maxF": 3321.93286
+        },
+        "no_long": {
+          "frames": 30.0,
+          "E": 1.658825,
+          "F": 48.30464,
+          "S": 0.117661,
+          "maxF": 320.62277
+        },
+        "no_short": {
+          "frames": 30.0,
+          "E": 0.578265,
+          "F": 51.50509,
+          "S": 0.119687,
+          "maxF": 365.4486
+        }
+      }
+    }
+  },
+  "moving": {
+    "motion": {
+      "binary": "5f388120a86e99257526e88a343e90d0edb1dfcfe02a6129880a2d7f1a5b1c05",
+      "host": "leeloo",
+      "guard": [
+        "0, 20010, 210, 11.94, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.87, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.90, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "fit": "wide240",
+      "rebuild_checks": 17,
+      "maxima": {
+        "maxF": 2.4202807e-06,
+        "dE_atom": 1.3163897e-08,
+        "dW_atom": 2.845133e-08
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+pid, process_name, used_gpu_memory [MiB]
+4, 19990, 2370, 42.07
+2, 19982, 2370, 41.30
+2, 20010, 2370, 41.69
+  --load: adopted the checkpoint's rc=4.5 rc1=3.7000000000000002 rc2=3.6000000000000001 warp=0 kappa=6 l0=6 l0_dip=0 l0_c=1 l0_dir=1 r0=4.5 r0_short=3.2999999999999998 nb=4 C=16 K2=8 K3=8 H=32 softnorm=0 k3_paths=3 layer2=3 Cm=4 Cv=2 H2=16 nbv=2 tail_rc=4.5 tail_k=12 basis_r2=1
+  --load: the checkpoint does not record l1_lmax1_z (the command line's kept)
+layer 0 compressed (--l0-c): 54 columns -> 1 learned columns; C1 sees 16 columns a species block
+layer 0 (MicroHop-L): nb0 6 r0 4.500 dip 0 -> 57 sender columns (3 sp + 36 feat + 18 dir + 0 quad; vec 0; mlp 0->0; sweepb 0 r0b 4.000)
+  loaded /mnt/homes/zwingel/pareto_dec17/relay/lift/edge/edge.loupt (6274 params)
+sto.train stripped=0 frames=366 F=10.8158054 E=0.0861989165 S=0.179606028
+sto.train stripped=1 frames=366 F=86.279595 E=31.3437329 S=6.73325232
+  --load: adopted the checkpoint's rc=4.5 rc1=3.7000000000000002 rc2=3.6000000000000001 warp=0 kappa=6 l0=6 l0_dip=0 l0_c=1 l0_dir=1 r0=4.5 r0_short=3.2999999999999998 nb=4 C=16 K2=8 K3=8 H=32 softnorm=0 k3_paths=3 layer2=3 Cm=4 Cv=2 H2=16 nbv=2 tail_rc=4.5 tail_k=12 basis_r2=1
+  --load: the checkpoint does not record l1_lmax1_z (the command line's kept)
+layer 0 compressed (--l0-c): 54 columns -> 1 learned columns; C1 sees 16 columns a species block
+layer 0 (MicroHop-L): nb0 6 r0 4.500 dip 0 -> 57 sender columns (3 sp + 36 feat + 18 dir + 0 quad; vec 0; mlp 0->0; sweepb 0 r0b 4.000)
+  loaded /mnt/homes/zwingel/pareto_dec17/relay/lift/edge/edge.loupt (6274 params)
+sto.valid stripped=0 frames=30 F=8.1425006 E=0.0490190984 S=0.101022458
+sto.valid stripped=1 frames=30 F=81.7107279 E=31.8562765 S=6.89957541
+  --load: adopted the checkpoint's rc=5.1500000000000004 rc1=3.4500000000000002 rc2=5.1500000000000004 ron2=0 nb=12 C=16 K2=8 K3=8 H=32 softnorm=0 k3_paths=3 layer2=7 Cm=2 Cv=1 nb2=12 H2=16 rad_rank=4 z_c=2 rs_pair=s:1-1=1.1,1-8=0.8,8-8=2.0 tail_rc=5.1500000000000004 tail_k=12 b2r_sp=2 b2r_x=1 b2r_dq=1 b2r_t3=1 l2_rv=4 l2_rq=3 l2_skip=1 l1_eqgate=1 Cq=1
+  --load: the checkpoint does not record l1_lmax1_z b2r_iter (the command line's kept)
+  loaded /mnt/homes/zwingel/pareto_dec17/water/compactP/compactP.loupt (7324 params)
+water.train stripped=0 frames=540 F=32.0723302 E=0.310186119 S=0.430395289
+water.train stripped=1 frames=540 F=111.988156 E=35.1698607 S=0.429255972
+  --load: adopted the checkpoint's rc=5.1500000000000004 rc1=3.4500000000000002 rc2=5.1500000000000004 ron2=0 nb=12 C=16 K2=8 K3=8 H=32 softnorm=0 k3_paths=3 layer2=7 Cm=2 Cv=1 nb2=12 H2=16 rad_rank=4 z_c=2 rs_pair=s:1-1=1.1,1-8=0.8,8-8=2.0 tail_rc=5.1500000000000004 tail_k=12 b2r_sp=2 b2r_x=1 b2r_dq=1 b2r_t3=1 l2_rv=4 l2_rq=3 l2_skip=1 l1_eqgate=1 Cq=1
+  --load: the checkpoint does not record l1_lmax1_z b2r_iter (the command line's kept)
+  loaded /mnt/homes/zwingel/pareto_dec17/water/compactP/compactP.loupt (7324 params)
+water.valid stripped=0 frames=30 F=23.733332 E=0.221557844 S=0.43116466
+water.valid stripped=1 frames=30 F=97.9189866 E=35.6530698 S=0.389081046

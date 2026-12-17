@@ -290,10 +290,6 @@ static __global__ void collect(int count, const Sample* partial, Sample* state) 
     if (!threadIdx.x) { sum.step=state->step+1; *state=sum; }
 }
 
-template<class P> auto reserve(P& p, int n, int cap, int) -> decltype(p.reserve(n,cap),void()) {
-    p.reserve(n,cap);
-}
-template<class P> void reserve(P&,int,int,...) {} // Predictors without edge scratch.
 
 struct Replay {
     cudaGraphExec_t exec=nullptr;
@@ -321,10 +317,9 @@ struct Replay {
 
 // Predict overwrites E,F,W on the default stream and applies its own cutoff:
 // the directed CSR contains the entire skin. Compile with --default-stream
-// per-thread for graph replay. A predictor with dynamic scratch may implement
-// reserve(n,edge_capacity); it runs outside capture, only when capacity grows.
+// per-thread for graph replay. Reserve scratch outside capture on capacity growth.
 template<class Predict>
-void relay_md(Predict predict, const char* xyz, bool water, double cutoff, int repeat,
+void relay_md(Predict& predict, const char* xyz, bool water, double cutoff, int repeat,
               int steps, double dt, double skin) {
     using namespace relay_dynamics;
     if (!xyz || repeat<1 || steps<1 || !(dt>0 && cutoff>0 && skin>=0) ||
@@ -378,8 +373,9 @@ void relay_md(Predict predict, const char* xyz, bool water, double cutoff, int r
         bool grow=!capacity || edges>capacity;
         if (grow) {
             capacity=int(std::min<unsigned long long>(INT_MAX,count+count/8+1));
-            dst.allocate(capacity); rev.allocate(capacity); dx.allocate(capacity); image.allocate(capacity);
-            relay_dynamics::reserve(predict,n,capacity,0);
+            dst.allocate(capacity); rev.allocate(capacity); image.allocate(capacity);
+            if(!predict.optimized)dx.allocate(capacity);
+            predict.reserve(n,capacity);
         }
         prefix(row.p,n);
         pairs<true><<<warps,threads>>>(n,h,radius*radius,x.p,cell.p,starts.p,sorted.p,images.p,
@@ -388,9 +384,11 @@ void relay_md(Predict predict, const char* xyz, bool water, double cutoff, int r
         return grow;
     };
     auto evaluate = [&]() {
-        geometry<<<warps,threads>>>(n,row.p,dst.p,image.p,images.p,x.p,dx.p);
-        check(cudaGetLastError());
-        predict(n,z.p,row.p,dst.p,rev.p,dx.p,E.p,F.p,W.p);
+        if(!predict.optimized){
+            geometry<<<warps,threads>>>(n,row.p,dst.p,image.p,images.p,x.p,dx.p);
+            check(cudaGetLastError());
+        }
+        predict.run({n,z.p,row.p,dst.p,rev.p,dx.p,E.p,F.p,W.p},{},nullptr,nullptr,{x.p,images.p,image.p});
         check(cudaGetLastError());
     };
     auto advance = [&]() {

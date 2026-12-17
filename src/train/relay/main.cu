@@ -61,8 +61,8 @@ void check_model(Model& m,const Frame& frame){
     if(!(worst<1e-5&&maxfd<1e-6&&o3<=1e-11))throw std::runtime_error("gradient gate failed");
 }
 void parity(Model& m,const Dataset& data){
-    Session<float> a(m);Session<double> b(m);a.reserve(data,false);b.reserve(data,false);
-    a.predict.freeze(m.p);
+    Session<float> a(m);Session<double> b(m);a.predict.freeze(m.p);
+    a.reserve(data,false);b.reserve(data,false);
     double sq=0,mx=0,bias=0,de=0,dw=0;long count=0;
     for(auto& d:data){
         a.predict.run(a.out.graph(*d));b.predict.run(b.out.graph(*d));
@@ -80,25 +80,44 @@ void parity(Model& m,const Dataset& data){
 } // namespace relay
 int main(int argc,char** argv)try{
     using namespace relay;
-    if(argc==13&&string(argv[1])=="fit"){
+    if((argc==13||argc==14)&&string(argv[1])=="fit"){
         string sys=argv[2];if(sys!="water"&&sys!="sto")throw std::invalid_argument("system");
         Config c{sys=="water"?2:3,std::stoi(argv[4]),std::stoi(argv[3]),std::stod(argv[5]),std::stod(argv[6]),std::stod(argv[7])};
         int seed=std::stoi(argv[8]),epochs=std::stoi(argv[9]);double lr=std::stod(argv[10]);string root=argv[11];
         if(c.mode<0||c.mode>4||(c.hidden!=16&&c.hidden!=32)||!(c.R>2.52&&c.L>2.52&&c.taper>=0&&c.taper<std::min(c.R,c.L)&&epochs>0&&lr>0))throw std::invalid_argument("model or fit parameters");
-        Model m(c);printf("relay system=%s mode=%d H=%d R=%g L=%g taper=%g seed=%d epochs=%d lr=%g\n",sys.c_str(),c.mode,c.hidden,c.R,c.L,c.taper,seed,epochs,lr);
-        fit(m,frames(root+(c.ns==2?"/train_aug.xyz":"/train.xyz"),c.ns),frames(root+"/valid.xyz",c.ns),seed,epochs,lr,argv[12]);return 0;
+        // Preserve historical defaults; use the same explicit scale in water
+        // depth comparisons so changing the architecture does not change the loss.
+        double close_scale=argc==14?std::stod(argv[13]):(c.mode>=3?3:100);
+        if(!(close_scale>0&&std::isfinite(close_scale)))throw std::invalid_argument("invalid close weight");
+        Model m(c);printf("relay system=%s mode=%d H=%d R=%g L=%g taper=%g seed=%d epochs=%d lr=%g",sys.c_str(),c.mode,c.hidden,c.R,c.L,c.taper,seed,epochs,lr);
+        if(argc==14)printf(" close_scale=%.17g",close_scale);
+        printf("\n");
+        fit(m,frames(root+(c.ns==2?"/train_aug.xyz":"/train.xyz"),c.ns),frames(root+"/valid.xyz",c.ns),seed,epochs,lr,argv[12],close_scale);return 0;
     }
     if(argc>=4){
         string op=argv[1];auto m=Model::load(argv[2]);
-        if(op=="md"&&argc==8){
-            Session<float> net(m);net.predict.freeze(m.p);
-            relay_md<Engine<float,float>&>(net.predict,argv[3],m.c.ns==2,m.c.radius(),std::stoi(argv[4]),std::stoi(argv[5]),std::stod(argv[6]),std::stod(argv[7]));return 0;
+        bool compare=op=="compare"&&argc==9,paired=op=="pair"&&argc==8;
+        if(compare||paired||(op=="md"&&argc==8)){
+            if(paired&&m.c.mode!=2&&m.c.mode!=3)throw std::invalid_argument("pair requires mode 2 or 3");
+            auto b=compare?std::make_unique<Model>(Model::load(argv[3])):nullptr;
+            if(compare&&m.c.ns!=b->c.ns)throw std::invalid_argument("compare requires matching species");
+            auto args=argv+(compare?4:3);
+            // Each leg starts from the same frame and a fresh engine/graph.
+            for(char side:string(paired||compare?"ABBABAAB":"B")){
+                auto& model=compare&&side=='B'?*b:m;
+                Session<float> net(model);net.predict.freeze(model.p,!paired||side=='B');
+                if(paired)printf("variant=%s ",net.predict.optimized?"packed":"reference");
+                if(compare)printf("model=%c mode=%d H=%d params=%d packed=%d ",side,model.c.mode,model.c.hidden,model.c.size(),int(net.predict.optimized));
+                relay_md(net.predict,args[0],model.c.ns==2,model.c.radius(),std::stoi(args[1]),std::stoi(args[2]),std::stod(args[3]),std::stod(args[4]));
+                fflush(stdout);
+            }
+            return 0;
         }
         if(op=="check"||op=="score"){
             auto f=frames(argv[3],m.c.ns);if(op=="check")check_model(m,f.front());
-            auto data=pack(f,m.c,m.offset);Session<float> net(m);net.reserve(data,false);
-            net.predict.freeze(m.p);net.score(data,net.p.p).print(argv[3]);if(op=="check")parity(m,data);return 0;
+            auto data=pack(f,m.c,m.offset);Session<float> net(m);net.predict.freeze(m.p);net.reserve(data,false);
+            net.score(data,net.p.p).print(argv[3]);if(op=="check")parity(m,data);return 0;
         }
     }
-    fprintf(stderr,"fit sto|water MODE H R L TAPER SEED EPOCHS LR DATA_DIR OUT\ncheck|score MODEL XYZ\nmd MODEL XYZ REPEAT STEPS DT_FS SKIN\n");return 2;
+    fprintf(stderr,"fit sto|water MODE H R L TAPER SEED EPOCHS LR DATA_DIR OUT [CLOSE_SCALE]\ncheck|score MODEL XYZ\nmd|pair MODEL XYZ REPEAT STEPS DT_FS SKIN\ncompare MODEL_A MODEL_B XYZ REPEAT STEPS DT_FS SKIN\n");return 2;
 }catch(const std::exception& e){fprintf(stderr,"relay: %s\n",e.what());return 1;}

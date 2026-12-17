@@ -1,0 +1,37 @@
+{
+  "schema": "shell_oracle_evidence/v1",
+  "provenance": {
+    "header_source": "user-supplied reference doc (Downloads, 17 Dec 2026), section 1 cpp block extracted verbatim with attribution banner",
+    "header_sha256": "1fa757b0f5b2462e84ced4f23a7849da34ebfe6d7a9ffaeefd2a5b04ba7c9def",
+    "test_sha256": "a0a48945ba483999d66fdc6edd75f57dc181cbeb00515c35feb8317d0235de86",
+    "cpp_run": "leto CPU, g++ 11.4.0 Ubuntu 22.04, -std=c++17 -O2 -Wall -Wextra, clean compile, /mnt/homes/zwingel/shell_oracle17/src",
+    "js_run": "WSL local node v24.15.0 (leto has no node; probes are pure CPU algebra, no GPU); JS extracted to scratch only, not kept in repo",
+    "geometry_inputs": "LoupMD-fasttiers pinned files plans/bond-student/diagnostics/oxide/ramp-init.xyz.gz and plans/probe-density-student/blocks/valid_0.xyz.gz (read-only)"
+  },
+  "cpp_fd_checks": {
+    "fd_all15_nonunit_nonconst_w": {"maxabs": 2.875e-10, "tol": 1e-5, "result": "PASS", "note": "each feature 0..14 one-by-one, nonunit n (R0=1.7), w=1/(1+s), dw/ds=-1/(1+s)^2, grads wrt x,p,q vs central FD h=1e-6"},
+    "fd_feature_maxabs": [2.875e-10, 1.518e-10, 8.338e-11, 6.448e-11, 3.102e-11, 6.649e-11, 2.999e-11, 1.170e-10, 7.951e-12, 1.520e-11, 3.505e-12, 6.487e-12, 6.786e-12, 5.180e-12, 2.172e-12],
+    "fd_coupled_const_w": {"maxabs": 2.49e-9, "tol": 1e-5, "result": "PASS"},
+    "zero_neighbors": {"maxabs": 0.0, "result": "PASS"},
+    "fd_large_row40": {"maxabs": 3.685e-9, "tol": 1e-5, "result": "PASS"},
+    "rotation_reflection_invariance": {"maxabs": 8.882e-16, "tol": 1e-9, "result": "PASS", "note": "proper rotation and improper det=-1 reflection applied to x,p; q scalar unchanged"},
+    "swirl_expected_values": {"maxabs": 0.0, "result": "PASS", "note": "I4=16 (s=-1) / 0 (s=+1), D=4, ||J||^2=8 exactly"},
+    "dilation_counterexample": {"result": "PASS", "note": "swirl shell, x dilated by lam=1.37 at fixed r0,w=1: I4 scales lam^2 (16 -> 30.03), ||J||^2 scales lam^2, D unchanged; features are not dilation invariant"},
+    "tetrahedral_dilation_counterexample": {"maxabs": 1.13e-10, "tol": 1e-5, "result": "PASS", "note": "four ideal tetrahedral n at scale lam (r0=1), p0=n0(unit), p1-3=0, w=1: L^2=(4B-T^2)/3=1 at lam=1, but d(L^2)/dlam=4.000000 vs d((4B-T^2)/3)/dlam=2.000000 at lam=1; L scales lam^2 (not lam), verified componentwise at 1+/-h and 1"},
+    "nonfinite_handling": "all max reductions go through upd_max: nonfinite values set a flag and fail the run (std::fmax NaN-swallowing rejected); final nonfinite=0",
+    "overall": "PASS (exit 0)"
+  },
+  "js_symmetry_probe": {
+    "Oh": {"polar": [48, 8], "polarRank": 8, "polarNoAxial": 7, "polarNoJ": 7, "combined": [48, 15], "combinedRank": 15, "matches_expected": true},
+    "Td": {"polar": [24, 6], "polarRank": 6, "polarNoAxial": 5, "polarNoJ": 6, "combined": [24, 11], "combinedRank": 11, "matches_expected": true},
+    "swirl_minus1": [0, 0, 0, 0, 16, 4, 0, 8],
+    "swirl_plus1": [0, 0, 0, 0, 0, 4, 0, 8],
+    "oxide_fd": {"maxCoordinate": 6.45e-11, "maxAffine": 1.14e-10, "expected_order": "5.38e-11 / 8.58e-11 (doc: last digits depend on math library)"},
+    "water_fd": {"maxCoordinate": 9.45e-11, "maxAffine": 7.55e-11, "expected_order": "7.24e-11 / 7.55e-11"}
+  },
+  "js_geometry_probe": {
+    "oxide": {"primary_sites_pass": 192, "fd_max_scaled": 4.213e-10, "expected": 4.22e-10, "R2_residual": 0.266175, "expected_R2": 0.266175, "J2_residual": 0.218217, "expected_J2": 0.218217},
+    "water": {"primary_sites_pass": 216, "fd_max_scaled": 1.305e-8, "expected": 1.31e-8, "R2_residual": 0.53093, "expected_R2": 0.53093, "J2_residual": 0.336781, "expected_J2": 0.336781}
+  },
+  "scope": "Pure algebraic oracle checks only. No training, MD, physics, GPU, or cloud activity. Header is an algebra reference, not a launch-ready CUDA kernel."
+}

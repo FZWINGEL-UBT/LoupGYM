@@ -160,7 +160,7 @@ template<class R> struct Session {
         norm.upload(vector<R>(model.norm.begin(),model.norm.end()).data(),model.norm.size());
     }
 };
-inline void fit(Model& m,const vector<Frame>& f,const vector<Frame>& valid,int seed,int epochs,double lr,const string& path){
+inline void fit(Model& m,const vector<Frame>& f,const vector<Frame>& valid,int seed,int epochs,double lr,const string& path,double close_scale){
     m.init(f,seed);auto train=pack(f,m.c,m.offset),dev=pack(valid,m.c,m.offset);
     Session<float> net(m);net.reserve(train,true);net.reserve(dev,false);net.calibrate(m,train,f);
     RelaySoap opt(net.p.p,net.dp.p,m.c.ns,m.c.hidden,m.c.mode>=3);
@@ -172,8 +172,8 @@ inline void fit(Model& m,const vector<Frame>& f,const vector<Frame>& valid,int s
         for(int a:order){
             auto& b=*train[a];net.predict.run(net.out.graph(b));
             // Match the close-contact attenuation of the water B2-R screen.
-            bool close=m.c.ns==2&&m.c.mode>=3&&f[a].regime=="close";
-            net.backward(b,4,m.c.ns==2?30:40,close?3:100);
+            bool close=m.c.ns==2&&f[a].regime=="close";
+            net.backward(b,4,m.c.ns==2?30:40,close?close_scale:100);
             ++n;double rate=lr*std::min(1.,n/200.)*(.505+.495*std::cos(3.141592653589793*n/total));
             opt.step(rate,.995,.99,10);
         }

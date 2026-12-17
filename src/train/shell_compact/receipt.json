@@ -1,0 +1,976 @@
+{
+  "checkpoint": "CMP1",
+  "supported_modes": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    15,
+    19
+  ],
+  "precision": "FP32 SIMT, FP64 positions and integration",
+  "seed": 42,
+  "selection": "Lowest validation force RMSE at epoch 1 or every 5 epochs. No test split used.",
+  "validation_units": "E, F, S: meV/atom, meV/Å, meV/Å³",
+  "sha256": {
+    "compact": "a88a685562e9166f8d64bbdc6d215eadff4d4ec5370d8118fe88205147dfc7cd",
+    "packed": "3c56dd115b3d6e27dc19bb43ccda70e1d1f4791280d7885217b2311422400fc8",
+    "compact-final": "38b6e67a94dcca701a734ba0e526e3251e1c4998bfafd6ef81ab3d97e87f4278",
+    "sto/train.xyz": "8b7b411d94f92b2b762dbc0a049ccbca1a4bbdbb069154055ff827c2d62f4fae",
+    "sto/valid.xyz": "b01df402109c60094338e078e10af205e54997821f2f0c286d6f62499804e619",
+    "water/train_aug.xyz": "15aa0e53e213c36a28f8cff3b9e53a4ddc7012c2492cd6799a76ee26d72b42ff",
+    "water/valid.xyz": "3b88a456922b0d8941e6072738fc8bd27cfc834ba65b44272e72bc35a060f04c",
+    "sto/sto-40.xyz": "c0dfe67a42de4157464fd7f14c83511bfa84bf3de3db088a3330bc1738a5f451",
+    "sto/Sr-O.xyz": "62b0ff5f69dbe8bded8e1937ebebed32696b9d923740359314e09eada9e450a9",
+    "sto/Ti-O.xyz": "34557b3888aa741a81ac03eeec3b3af25ee6d402e6f464fa811ff9d616920085",
+    "sto/dimer.xyz": "d2e986b1f4e65d45639af1d386c628a45c933d25ef484f2b6e1cdd70095058f5",
+    "water/data/train_close.xyz": "3179f43d22a87bba6c81d6f1d112a87aa996c0cf7dfad4c0af16c96dbb296a20",
+    "water/data/dimer.xyz": "a08d8de78c2771e0fbacf3377416f1df4fa7fa8d9b1701c6c3e19410991f4fda",
+    "water/data/invariance.xyz": "c8e53c372e12811b787e719eaeb08288b1a3072e9e31de856d6d27bbff8e212e"
+  },
+  "fits": {
+    "sto/0": {
+      "sha256": "b96ee2f3a628e8fdd87bf5286ce5dc2f99c5f1ae65e4f07c98baa87f8112f206",
+      "epoch": 45,
+      "command": {
+        "system": "sto",
+        "mode": 0,
+        "H": 32,
+        "R": 3.5,
+        "L": 2.6,
+        "taper": 0.65,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "fd": {
+        "force": 2.7499665e-10,
+        "affine": 2.14527063e-9
+      },
+      "gradcheck": {
+        "blocks": 26,
+        "max_relative": 2.222e-8,
+        "affine_position": 2.75e-10,
+        "O3": 1.243e-14
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.303491,
+        "F": 124.672896,
+        "S": 0.579087,
+        "maxF": 822.9037
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00077682728,
+        "max": 0.004876167,
+        "signed": 0.000066281764,
+        "maxE": 0.00006518938,
+        "maxVirial": 0.00070367152
+      }
+    },
+    "sto/15": {
+      "sha256": "ad218d55090bed1f2690dd02c3899110af9062fb90ee12794071bd8c71ac33d8",
+      "epoch": 55,
+      "command": {
+        "system": "sto",
+        "mode": 15,
+        "H": 32,
+        "R": 3.5,
+        "L": 2.6,
+        "taper": 0.65,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "fd": {
+        "force": 3.34957284e-10,
+        "affine": 1.95079508e-9
+      },
+      "gradcheck": {
+        "blocks": 27,
+        "max_relative": 3.536e-8,
+        "affine_position": 3.35e-10,
+        "O3": 7.105e-15
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.189684,
+        "F": 64.416853,
+        "S": 0.241972,
+        "maxF": 393.03019
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00079256919,
+        "max": 0.0054149394,
+        "signed": 0.000063000589,
+        "maxE": 0.000058702029,
+        "maxVirial": 0.00071637363
+      }
+    },
+    "sto/19": {
+      "sha256": "e68ca56df2667fab05ef83deff0a0447eea495990340d05c4212bcd3ef9f36e9",
+      "epoch": 55,
+      "command": {
+        "system": "sto",
+        "mode": 19,
+        "H": 32,
+        "R": 3.5,
+        "L": 2.6,
+        "taper": 0.65,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "fd": {
+        "force": 3.39470743e-10,
+        "affine": 2.01978878e-9
+      },
+      "gradcheck": {
+        "blocks": 31,
+        "max_relative": 8.615e-9,
+        "affine_position": 3.395e-10,
+        "O3": 6.994e-15
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.186186,
+        "F": 64.313271,
+        "S": 0.210777,
+        "maxF": 403.55836
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00076771527,
+        "max": 0.0041258698,
+        "signed": 0.000062892883,
+        "maxE": 0.000073451841,
+        "maxVirial": 0.00073525909
+      }
+    },
+    "sto/4": {
+      "sha256": "8c212c01d5709895ebd9b3c2bdf4ee3b20c1d52683c756d21bd64190a63899bb",
+      "epoch": 60,
+      "command": {
+        "system": "sto",
+        "mode": 4,
+        "H": 32,
+        "R": 3.5,
+        "L": 2.6,
+        "taper": 0.65,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "fd": {
+        "force": 3.47583018e-10,
+        "affine": 2.08812168e-9
+      },
+      "gradcheck": {
+        "blocks": 27,
+        "max_relative": 1.567e-8,
+        "affine_position": 3.476e-10,
+        "O3": 1.421e-14
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.203,
+        "F": 74.561227,
+        "S": 0.380677,
+        "maxF": 477.7631
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00074895616,
+        "max": 0.0042447219,
+        "signed": 0.000066216817,
+        "maxE": 0.000032639434,
+        "maxVirial": 0.00073155719
+      }
+    },
+    "sto/5": {
+      "sha256": "f92d4a2ca0c1a414939e54a10dd6268d0ca3f9585ee5a331f2b8bd7a2774f871",
+      "epoch": 60,
+      "command": {
+        "system": "sto",
+        "mode": 5,
+        "H": 32,
+        "R": 3.5,
+        "L": 2.6,
+        "taper": 0.65,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "fd": {
+        "force": 3.44604678e-10,
+        "affine": 1.49751145e-9
+      },
+      "gradcheck": {
+        "blocks": 27,
+        "max_relative": 3.695e-8,
+        "affine_position": 3.446e-10,
+        "O3": 5.44e-15
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.20994,
+        "F": 74.151988,
+        "S": 0.390957,
+        "maxF": 446.35541
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00074402397,
+        "max": 0.0045722701,
+        "signed": 0.000073254138,
+        "maxE": 0.000054768759,
+        "maxVirial": 0.00070859949
+      }
+    },
+    "sto/wide0": {
+      "sha256": "926322f1c4f5f52743baa8ae6911b6c114d73f425034451f5b3d00d0a0e02467",
+      "epoch": 60,
+      "command": {
+        "system": "sto",
+        "mode": 0,
+        "H": 32,
+        "R": 5.3,
+        "L": 4.9,
+        "taper": 0.85,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.138991,
+        "F": 40.917097,
+        "S": 0.26079,
+        "maxF": 252.65439
+      },
+      "gradcheck": {
+        "blocks": 26,
+        "max_relative": 1.29e-8,
+        "affine_position": 4.981e-10,
+        "O3": 7.105e-15
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00078300084,
+        "max": 0.0053172678,
+        "signed": 0.000012053667,
+        "maxE": 0.000039937322,
+        "maxVirial": 0.0002403854
+      }
+    },
+    "sto/wide15": {
+      "sha256": "e5b6cae6c420cf2fd9070c1a1bdddde0ac2bef8a065e6cc8b145f90f2929ac65",
+      "epoch": 60,
+      "command": {
+        "system": "sto",
+        "mode": 15,
+        "H": 32,
+        "R": 5.3,
+        "L": 4.9,
+        "taper": 0.85,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.100489,
+        "F": 24.580842,
+        "S": 0.143934,
+        "maxF": 190.25594
+      },
+      "gradcheck": {
+        "blocks": 27,
+        "max_relative": 1.189e-8,
+        "affine_position": 1.263e-9,
+        "O3": 7.605e-15
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00087026188,
+        "max": 0.0054956743,
+        "signed": 0.000016731601,
+        "maxE": 0.000068848452,
+        "maxVirial": 0.00041210496
+      }
+    },
+    "sto/wide19": {
+      "sha256": "e367778ee632651671aad5042a939a69291128ad63237ecc9b11c70551f373b6",
+      "epoch": 60,
+      "command": {
+        "system": "sto",
+        "mode": 19,
+        "H": 32,
+        "R": 5.3,
+        "L": 4.9,
+        "taper": 0.85,
+        "seed": 42,
+        "epochs": 60,
+        "lr": 0.0035,
+        "close_scale": 100
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.090241,
+        "F": 22.669787,
+        "S": 0.145702,
+        "maxF": 181.00287
+      },
+      "gradcheck": {
+        "blocks": 31,
+        "max_relative": 1.6e-8,
+        "affine_position": 8.891e-10,
+        "O3": 8.882e-15
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.00084909908,
+        "max": 0.0059715794,
+        "signed": 0.000043971896,
+        "maxE": 0.000074356674,
+        "maxVirial": 0.0005303812
+      }
+    },
+    "water/0": {
+      "sha256": "b8b7062a838d3c4d599769b92b63af7647fd51a2c59c403511bdcbc74eea6d02",
+      "epoch": 35,
+      "command": {
+        "system": "water",
+        "mode": 0,
+        "H": 32,
+        "R": 3.6,
+        "L": 4.8,
+        "taper": 0.75,
+        "seed": 42,
+        "epochs": 35,
+        "lr": 0.003,
+        "close_scale": 3
+      },
+      "fd": {
+        "force": 3.89379418e-10,
+        "affine": 2.47778331e-9
+      },
+      "gradcheck": {
+        "blocks": 17,
+        "max_relative": 3.084e-9,
+        "affine_position": 3.761e-10,
+        "O3": 2.487e-14
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.579079,
+        "F": 57.440972,
+        "S": 0.399464,
+        "maxF": 484.47821
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.0019684528,
+        "max": 0.012311999,
+        "signed": 0.0000039447141,
+        "maxE": 0.000044337174,
+        "maxVirial": 0.00021257963
+      }
+    },
+    "water/15": {
+      "sha256": "77f2ea127431b12850158855c5d6127769bbb48d0c58219d55a76c571ff590f3",
+      "epoch": 35,
+      "command": {
+        "system": "water",
+        "mode": 15,
+        "H": 32,
+        "R": 3.6,
+        "L": 4.8,
+        "taper": 0.75,
+        "seed": 42,
+        "epochs": 35,
+        "lr": 0.003,
+        "close_scale": 3
+      },
+      "fd": {
+        "force": 4.27165636e-10,
+        "affine": 1.55319313e-9
+      },
+      "gradcheck": {
+        "blocks": 18,
+        "max_relative": 4.443e-9,
+        "affine_position": 3.127e-10,
+        "O3": 1.893e-14
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.429746,
+        "F": 52.794156,
+        "S": 0.320685,
+        "maxF": 379.53165
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.0018388927,
+        "max": 0.010294595,
+        "signed": 0.000034495616,
+        "maxE": 0.000067355135,
+        "maxVirial": 0.0002992852
+      }
+    },
+    "water/19": {
+      "sha256": "91b0e22e9064cf340b4e99bc672b74caa9d3947bc6fb62bb10bf21cca99d2665",
+      "epoch": 35,
+      "command": {
+        "system": "water",
+        "mode": 19,
+        "H": 32,
+        "R": 3.6,
+        "L": 4.8,
+        "taper": 0.75,
+        "seed": 42,
+        "epochs": 35,
+        "lr": 0.003,
+        "close_scale": 3
+      },
+      "fd": {
+        "force": 7.60734808e-10,
+        "affine": 3.05962189e-9
+      },
+      "gradcheck": {
+        "blocks": 18,
+        "max_relative": 1.609e-9,
+        "affine_position": 5.735e-10,
+        "O3": 2.115e-14
+      },
+      "validation": {
+        "frames": 30,
+        "E": 0.445423,
+        "F": 51.92033,
+        "S": 0.31221,
+        "maxF": 423.56341
+      },
+      "fp32_vs_fp64": {
+        "F_rms": 0.0018359483,
+        "max": 0.011899931,
+        "signed": 0.000020291135,
+        "maxE": 0.000074492591,
+        "maxVirial": 0.00022296637
+      }
+    }
+  },
+  "timing": {
+    "sto/compact": {
+      "n": 320000,
+      "steps": 580,
+      "dt_fs": 1,
+      "skin_A": 0.25,
+      "rebuilds": [
+        62,
+        61,
+        61,
+        62,
+        61,
+        62,
+        62,
+        61
+      ],
+      "ns_atom_step": [
+        18.665733,
+        19.954414,
+        19.99787,
+        18.77041,
+        20.116629,
+        18.831035,
+        18.876171,
+        20.231817
+      ],
+      "mean_A_B": [
+        18.78583725,
+        20.075182499999997
+      ],
+      "ratio": 1.0686338986568191,
+      "min_seconds": 3.4643601,
+      "guard": [
+        "0, 20010, 210, 11.47, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.47, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 210, 11.48, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "post": "2310 MHz, 119.89 W"
+    },
+    "sto/packed": {
+      "n": 320000,
+      "steps": 650,
+      "dt_fs": 1,
+      "skin_A": 0.25,
+      "rebuilds": [
+        70,
+        69,
+        69,
+        70,
+        69,
+        70,
+        70,
+        69
+      ],
+      "ns_atom_step": [
+        18.208773,
+        19.812091,
+        19.830079,
+        18.362232,
+        19.916218,
+        18.384259,
+        18.425041,
+        20.013855
+      ],
+      "mean_A_B": [
+        18.345076249999998,
+        19.89306075
+      ],
+      "ratio": 1.0843814699325658,
+      "min_seconds": 3.7874247,
+      "guard": [
+        "0, 20010, 2355, 44.20, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2355, 40.02, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 480, 34.28, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "post": "2160 MHz, 119.44 W"
+    },
+    "water/compact": {
+      "n": 331776,
+      "steps": 510,
+      "dt_fs": 0.5,
+      "skin_A": 0.25,
+      "rebuilds": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "ns_atom_step": [
+        24.205863,
+        28.629435,
+        28.677165,
+        24.300187,
+        28.787575,
+        24.338085,
+        24.390221,
+        28.827016
+      ],
+      "mean_A_B": [
+        24.308588999999998,
+        28.730297750000002
+      ],
+      "ratio": 1.1818990295981393,
+      "min_seconds": 4.0957714,
+      "guard": [
+        "0, 20010, 2355, 51.76, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2355, 44.77, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2355, 35.37, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "post": "2325 MHz, 115.25 W"
+    },
+    "water/packed": {
+      "n": 331776,
+      "steps": 510,
+      "dt_fs": 0.5,
+      "skin_A": 0.25,
+      "rebuilds": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "ns_atom_step": [
+        23.797341,
+        28.637357,
+        28.643734,
+        23.940562,
+        28.705422,
+        24.005716,
+        23.953751,
+        28.746724
+      ],
+      "mean_A_B": [
+        23.924342499999998,
+        28.68330925
+      ],
+      "ratio": 1.1989173474673338,
+      "min_seconds": 4.0266472,
+      "guard": [
+        "0, 20010, 2355, 54.82, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2355, 46.86, 595.99.02, NVIDIA RTX 4000 Ada Generation",
+        "0, 20010, 2355, 36.82, 595.99.02, NVIDIA RTX 4000 Ada Generation"
+      ],
+      "post": "2340 MHz, 111.21 W"
+    }
+  },
+  "nve": {
+    "sto42": {
+      "n": 40,
+      "steps": 10000,
+      "dt_fs": 1,
+      "skin_A": 0.5,
+      "T0_K": 292.5,
+      "T_K": 280.42325,
+      "drift_meV_atom": -0.00871237261,
+      "max_abs_drift_meV_atom": 0.0341583857,
+      "rebuilds": 395
+    },
+    "sto43": {
+      "n": 40,
+      "steps": 10000,
+      "dt_fs": 1,
+      "skin_A": 0.5,
+      "T0_K": 292.5,
+      "T_K": 286.12825,
+      "drift_meV_atom": -0.0040923666,
+      "max_abs_drift_meV_atom": 0.0323699308,
+      "rebuilds": 411
+    },
+    "sto44": {
+      "n": 40,
+      "steps": 10000,
+      "dt_fs": 1,
+      "skin_A": 0.5,
+      "T0_K": 292.5,
+      "T_K": 310.85686,
+      "drift_meV_atom": 0.0066801425,
+      "max_abs_drift_meV_atom": 0.0374667903,
+      "rebuilds": 393
+    },
+    "water": {
+      "n": 5184,
+      "steps": 20000,
+      "dt_fs": 0.5,
+      "skin_A": 0.25,
+      "T0_K": 298.78129,
+      "T_K": 294.09085,
+      "drift_meV_atom": 0.00355103214,
+      "max_abs_drift_meV_atom": 0.044388174,
+      "rebuilds": 4844
+    }
+  },
+  "rebuild_checks": {
+    "sto": {
+      "observations": 9,
+      "maxF": 0.0000016571806,
+      "maxE_atom": 2.6891939e-8,
+      "maxW_atom": 1.5199184e-7
+    },
+    "water": {
+      "observations": 13,
+      "maxF": 0.0000028798976,
+      "maxE_atom": 9.7319077e-9,
+      "maxW_atom": 2.5148584e-8
+    }
+  },
+  "training_binary": "compact",
+  "check_binary": "compact-final (wide controls checked with compact)",
+  "timing_protocol": "RTX 4000 Ada; same-process ABBABAAB A=0 B=15, independent starts from first validation frame, FP32 forces, all steps include integration, virial and actual rebuilds. Both arms compute and store the oxygen packet and use the same local CUDA kernels. A omits shell CSR allocation, compaction, gather and packet reverse. STO list radius 3.75 Å both, water A 3.85 Å, B 5.05 Å filtered to local 3.85 Å and shell 5.05 Å. Separate compact and packed trials are not paired against each other. Packed predates final parent audit/response update.",
+  "physics": "compact-final, mode 15: STO sto-40.xyz thermal starts 42–44 and water first validation frame tiled 2×2×2. Signed projections in eV/Å. Water close contacts use the 240 training contacts only.",
+  "contacts": {
+    "SrO": {
+      "Sr-O_excluded": {
+        "count": 1,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 72.39385247732602,
+          "fp64": 72.39387539980704,
+          "r_A": 0.8,
+          "i": 0,
+          "j": 2
+        }
+      }
+    },
+    "TiO": {
+      "Ti-O_excluded": {
+        "count": 1,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 19.64860863460998,
+          "fp64": 19.64860605595872,
+          "r_A": 0.8000000000000002,
+          "i": 1,
+          "j": 2
+        }
+      }
+    },
+    "oxide_dimers": {
+      "Sr-Sr_excluded": {
+        "count": 59,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 0.8087273240089417,
+          "fp64": 0.8087274581020759,
+          "r_A": 1.9908000000000003,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Sr-Sr_switch": {
+        "count": 41,
+        "nonpositive": 5,
+        "minimum": {
+          "model": -5.548206329345703,
+          "fp64": -5.5482044633784,
+          "r_A": 2.5074,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Ti-Ti_excluded": {
+        "count": 59,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 0.8087273240089417,
+          "fp64": 0.8087274581020759,
+          "r_A": 1.9908000000000003,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Ti-Ti_switch": {
+        "count": 41,
+        "nonpositive": 19,
+        "minimum": {
+          "model": -4.219897270202637,
+          "fp64": -4.219893962633689,
+          "r_A": 2.2428,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Sr-Ti_excluded": {
+        "count": 62,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 0.6906312108039856,
+          "fp64": 0.6906312146530599,
+          "r_A": 1.8998000000000002,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Sr-Ti_switch": {
+        "count": 38,
+        "nonpositive": 25,
+        "minimum": {
+          "model": -56.934412240982056,
+          "fp64": -56.93444570726815,
+          "r_A": 2.1948,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Sr-O_excluded": {
+        "count": 64,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 0.7888829112052917,
+          "fp64": 0.7888823882794092,
+          "r_A": 1.44255,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Sr-O_switch": {
+        "count": 36,
+        "nonpositive": 26,
+        "minimum": {
+          "model": -65.55998039245605,
+          "fp64": -65.56006012444787,
+          "r_A": 1.63725,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Ti-O_excluded": {
+        "count": 62,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 0.7652062773704529,
+          "fp64": 0.7652064162353153,
+          "r_A": 1.1431,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "Ti-O_switch": {
+        "count": 38,
+        "nonpositive": 15,
+        "minimum": {
+          "model": -18.463150203227997,
+          "fp64": -18.46314654395068,
+          "r_A": 1.3205999999999998,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "O-O_excluded": {
+        "count": 81,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 0.1474989801645279,
+          "fp64": 0.14749915187987683,
+          "r_A": 1.395,
+          "i": 0,
+          "j": 1
+        }
+      },
+      "O-O_switch": {
+        "count": 19,
+        "nonpositive": 0,
+        "minimum": {
+          "model": 0.18456776440143585,
+          "fp64": 0.1845673339274747,
+          "r_A": 1.4027500000000002,
+          "i": 0,
+          "j": 1
+        }
+      }
+    },
+    "water_dimers": {
+      "OO_excluded": {
+        "count": 47,
+        "nonpositive": 0,
+        "minimum": {
+          "r_A": 1.5914000000000001,
+          "model": 2.472856283187866,
+          "fp64": 2.472856351990315
+        }
+      },
+      "OO_switch": {
+        "count": 53,
+        "nonpositive": 10,
+        "minimum": {
+          "r_A": 2.1691000000000003,
+          "model": -1.3299009799957275,
+          "fp64": -1.3299014673838485
+        }
+      },
+      "OH_excluded": {
+        "count": 61,
+        "nonpositive": 0,
+        "minimum": {
+          "r_A": 0.6480000000000001,
+          "model": 1.4467592239379883,
+          "fp64": 1.4467592592592562
+        }
+      },
+      "OH_switch": {
+        "count": 39,
+        "nonpositive": 8,
+        "minimum": {
+          "r_A": 0.6804000000000001,
+          "model": -2.33034086227417,
+          "fp64": -2.3303395338049917
+        }
+      },
+      "HH_excluded": {
+        "count": 62,
+        "nonpositive": 0,
+        "minimum": {
+          "r_A": 0.9982,
+          "model": 1.0953559875488281,
+          "fp64": 1.0953559587239412
+        }
+      },
+      "HH_switch": {
+        "count": 38,
+        "nonpositive": 0,
+        "minimum": {
+          "r_A": 1.2276,
+          "model": 0.37125760316848755,
+          "fp64": 0.37125729392843165
+        }
+      }
+    },
+    "water_image_permutation_meV_A": {
+      "fp32": {
+        "rms": 0.00003153201270716315,
+        "maximum": 0.0002384185791015625,
+        "mean": 9.581507969295047e-9,
+        "aligned_mean": 0.0000011785254802232907
+      },
+      "fp64": {
+        "rms": 5.051443844493229e-11,
+        "maximum": 3.6110003875933216e-10,
+        "mean": -1.3759997942161712e-15,
+        "aligned_mean": 1.9168498093100965e-12
+      }
+    },
+    "water_close_240_meV_A": {
+      "rms": 216.3770324938003,
+      "maximum": 28421.473334991453,
+      "mean": -1.0025125000519083e-7,
+      "aligned_mean": -5.199541860615086
+    },
+    "water_core_eV_A": {
+      "pairs": 949,
+      "frames": 240,
+      "kinds": {
+        "OO": 518,
+        "HH": 378,
+        "OH": 53
+      },
+      "inter": 823,
+      "min_A": 0.6509661257227825,
+      "nonpositive": 11,
+      "teacher_nonpositive": 4,
+      "missed_repulsions": 9,
+      "minimum": {
+        "frame": 237,
+        "i": 276,
+        "j": 281,
+        "kind": "OH",
+        "inter": true,
+        "r_A": 0.7451374584046393,
+        "model": -15.895736848525395,
+        "reference": 11.969322206083927,
+        "fp64": -15.895729991924814
+      },
+      "worst_miss": {
+        "frame": 237,
+        "i": 276,
+        "j": 281,
+        "kind": "OH",
+        "inter": true,
+        "r_A": 0.7451374584046393,
+        "model": -15.895736848525395,
+        "reference": 11.969322206083927,
+        "fp64": -15.895729991924814
+      },
+      "largest_error": {
+        "frame": 237,
+        "i": 276,
+        "j": 281,
+        "kind": "OH",
+        "inter": true,
+        "r_A": 0.7451374584046393,
+        "model": -15.895736848525395,
+        "reference": 11.969322206083927,
+        "fp64": -15.895729991924814
+      }
+    }
+  },
+  "parent_sha256": {
+    "audit.cuh": "05cfc32a94f442b91c500aac817338f96ba9277adc07670d79af5d25793762d9",
+    "diagnostics.cuh": "bc690cfda22cae52d38f1275fe48f9267254641233bf98e91b70031a4f3b1da2",
+    "lists.cuh": "814c8b8701477837bfe16da1757f38f1a5d3828d2ca01bdd9c313512daad4c9c",
+    "response.cuh": "5680dcf60d1096311f951488204f7b4c7309e4d31dd805fe993aaee5dca89665",
+    "schedule.cuh": "bce3a19e10e758a22f4a2f77f7c3e076222fe3c2653feebbb265fed8a55f51cd",
+    "generate.py": "d5d4c3df2dc3494d85514191184a0dcbf8a4c5c0eab721d13c05b7cc6e64a2f2",
+    "shell_response.cuh": "1fa757b0f5b2462e84ced4f23a7849da34ebfe6d7a9ffaeefd2a5b04ba7c9def"
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "shell_a100/v1",
+ "session_created_by_this_helper": "shell-a10017-120231-0ad774",
+ "gpu": "A100 (see gpu.txt in stage dir)",
+ "steps_per_leg": 1500,
+ "protocol": "STO 320k via repeat=10 on 320-at valid.xyz, dt=1fs, skin=0.25, ABBABAAB same-process compare",
+ "balance_cu_before": "1269.66",
+ "balance_cu_after": "1269.66",
+ "compare_log_tail": [
+  "model=A mode=0 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5070000 rebuilds=163 graph=1 T0_K=311.99234 T_K=297.55639 drift_meV_atom=+0.00469709513 max_abs_drift_meV_atom=0.0100198695 net_force_eV_A=(5.9825834e-06,2.4108682e-05,-2.3507746e-05) max_net_force_eV_A=0.00020212397 wall_s=4.4196929 ns_atom_step=9.2076936",
+  "model=B mode=15 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5014000 rebuilds=162 graph=1 T0_K=311.99234 T_K=294.49037 drift_meV_atom=+0.002382758 max_abs_drift_meV_atom=0.00880130384 net_force_eV_A=(-2.4935929e-05,3.4200493e-06,-5.456619e-06) max_net_force_eV_A=0.00026349354 wall_s=5.0453846 ns_atom_step=10.511218",
+  "model=B mode=15 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5014000 rebuilds=162 graph=1 T0_K=311.99234 T_K=294.49036 drift_meV_atom=+0.00238250691 max_abs_drift_meV_atom=0.00880164202 net_force_eV_A=(-3.8545113e-06,2.7352711e-05,-1.4403602e-05) max_net_force_eV_A=0.00023956694 wall_s=5.0445653 ns_atom_step=10.509511",
+  "model=A mode=0 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5070000 rebuilds=163 graph=1 T0_K=311.99234 T_K=297.55639 drift_meV_atom=+0.00469644092 max_abs_drift_meV_atom=0.0100195667 net_force_eV_A=(7.3309056e-06,1.4381018e-05,-1.4683697e-05) max_net_force_eV_A=0.00019846534 wall_s=4.4035127 ns_atom_step=9.1739847",
+  "model=B mode=15 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5014000 rebuilds=162 graph=1 T0_K=311.99234 T_K=294.49037 drift_meV_atom=+0.00238222685 max_abs_drift_meV_atom=0.00880128569 net_force_eV_A=(-3.246218e-05,3.2821205e-05,1.4076242e-05) max_net_force_eV_A=0.00026314408 wall_s=5.0418784 ns_atom_step=10.503913",
+  "model=A mode=0 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5070000 rebuilds=163 graph=1 T0_K=311.99234 T_K=297.55639 drift_meV_atom=+0.00469697608 max_abs_drift_meV_atom=0.0100202059 net_force_eV_A=(1.3418263e-05,4.454283e-06,1.9161263e-05) max_net_force_eV_A=0.00022657117 wall_s=4.4033059 ns_atom_step=9.1735539",
+  "model=A mode=0 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5070000 rebuilds=163 graph=1 T0_K=311.99234 T_K=297.55639 drift_meV_atom=+0.00469682665 max_abs_drift_meV_atom=0.0100200743 net_force_eV_A=(1.3101031e-05,1.021917e-05,2.2239983e-06) max_net_force_eV_A=0.00022229082 wall_s=4.4059353 ns_atom_step=9.1790319",
+  "model=B mode=15 H=32 params=6993 packed=1 relay_md n=320000 steps=1500 dt_fs=1 skin_A=0.25 edges=5014000 rebuilds=162 graph=1 T0_K=311.99234 T_K=294.49037 drift_meV_atom=+0.00238235428 max_abs_drift_meV_atom=0.00880102521 net_force_eV_A=(-3.2237964e-05,1.5815254e-05,3.6717393e-06) max_net_force_eV_A=0.00024825078 wall_s=5.0437725 ns_atom_step=10.507859",
+  "compare_rc=0"
+ ]
+}
