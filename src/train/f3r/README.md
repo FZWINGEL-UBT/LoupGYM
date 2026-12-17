@@ -91,6 +91,125 @@ Run `build/test_soap` and `build/test_restart` only with GPU reservation.
 They compare a wide strided matrix against separately packed tiles and check
 exact continuation across a refresh and epoch change with fixed gradients.
 
+`make build/test_mixed` builds the trained FP64 directional derivative
+check. Run under the same GPU reservation with `build/test_mixed final.f3r
+matpes.xyz omat24.xyz` (one TRAIN file per head, checkpoint order), or
+`build/test_mixed --pair paired.f3r pairs.xyz` for a single force-only head.
+It takes the first labelled row per file or the first displacement doublet,
+then compares the packed GPU loss gradient with a central difference.
+
+### Small engineering checks, not accuracy or stability screens
+
+LoupGYM `a1f0c47ab9`, LoupMD `d94fbdde23`, CUDA 13.2.86, RTX 4000 Ada
+(`leto`, no other compute process in the guard preflight), seed and draw
+seed 42. The full R6 fit used FP32 parameters, 83 species and 2,673,568
+parameters; 2,672,800 received two-sided SOAP and 768 cautious Adam. Six
+draws from the smoke TRAIN files (`3a107a2112915fad`), batch/microbatch
+2/2, force denominator 12, 0.001→0.0001 cosine, one epoch, 90 atoms and
+5,240 directed edges. The three updates took 1.325 s in aggregate; invocation
+wall 7.357 s included setup, evaluations, two restart writes and EMA export.
+These small batches do not predict reference-schedule throughput.
+
+The following shows the commands **inside a GPU reservation**. `$TRAIN` is
+the Gate 1 `loup-f-million/data` directory; `$DEV` is `loup-f-large`. The
+two validation prefixes are held out. Input order matters for both the
+species table and the draw. E0 used the entire 8,253 + 8,526 TRAIN pool,
+not just the six optimization examples. All 10,037,548 directed neighbors
+across the pool and validation prefix packed without fallback: 41,096,880
+bytes of resident CSR including rows versus 281,051,344 bytes for the
+uncompressed edge values alone. This is not a process or GPU memory figure.
+
+```sh
+head -n 63 "$DEV/matpes128k/valid512.xyz" > valid-m.xyz
+head -n 86 "$DEV/omat24_128k/validation.xyz" > valid-o.xyz
+fit() {
+  build/f3r_train --train-head matpes="$TRAIN/smoke-matpes.xyz" \
+    --train-head omat24="$TRAIN/smoke-omat24.xyz" \
+    --valid-head matpes=valid-m.xyz --valid-head omat24=valid-o.xyz \
+    --data-threads 6 --wE 1 --wF 20 --wS 100 --soap-center --soap-refresh 32 \
+    --force-sites 12 --batch 2 --microbatch 2 --epochs 1 --epoch-samples 6 \
+    --timing --train-metrics 6 --arm R6 --seed 42 --draw-seed 42 \
+    --lr .001 --lr-final .0001 "$@"
+}
+fit --save-state 'state-{step}.bin' --save-every 2 --save-ema continuous.f3r
+fit --resume state-2.bin --save-ema restart.f3r
+build/test_mixed continuous.f3r "$TRAIN/smoke-matpes.xyz" "$TRAIN/smoke-omat24.xyz"
+```
+
+| Final EMA split | Frames | E RMSE (meV/atom) | F RMSE (meV/Å) | S RMSE (meV/Å³) |
+|---|---:|---:|---:|---:|
+| MatPES TRAIN draws | 5 | 567.09 | 977.89 | 67.30 |
+| OMat24 TRAIN draws | 1 | 17.64 | 2285.61 | 23.73 |
+| MatPES validation | 4 | 956.26 | 747.58 | 118.98 |
+| OMat24 validation | 4 | 739.54 | 2967.36 | 65.68 |
+
+A separate narrow R6 fit used three [PhononDB](https://github.com/WMD-group/phononDB)
+PBEsol TRAIN doublets (A. Togo, 2018-04-17 release, CC BY 4.0; mp-10474,
+mp-10492, mp-10811), ±0.01 Å displacements. `--paired-head PBEsol=pairs.xyz
+--wE 0 --wS 0 --wF 1 --batch 6 --microbatch 2 --epochs 1` gave differential
+loss 15.43920736 (eV/Å²)² and post-step absolute TRAIN force RMSE
+237.39 meV/Å. No E/S labels and all E0 entries zero. The packed FP64
+directional checks on the two trained EMAs gave relative discrepancies of
+1.63e-8 (one row per DFT method) and 5.19e-10 (one displacement pair).
+
+`$HARMONIC` below is the locked `harmonic-dev` reconstruction, not the
+development label split. The six records are TRAIN frames 82/83, 92/93
+and 156/157 (zero-based). Check the extracted input hash before fitting.
+
+```sh
+sed -n '9081,9148p;9917,9992p;16817,16876p;16876q' "$HARMONIC/cart/train.xyz" > pairs.xyz
+build/f3r_train --arm R6 --narrow --paired-head PBEsol=pairs.xyz \
+  --wE 0 --wS 0 --wF 1 --batch 6 --microbatch 2 --epochs 1 --seed 42 \
+  --draw-seed 42 --train-metrics 6 --timing --save-ema pairs.f3r
+build/test_mixed --pair pairs.f3r pairs.xyz
+```
+
+| Artifact | SHA-256 |
+|---|---|
+| `smoke-matpes.xyz` | `2dd1572d997c86925c81783a4a42daffc25678439d67e210966fbdac6a96a441` |
+| `smoke-omat24.xyz` | `d7d9b6820f5aa82f9d0fde78dd15a7996a5b9e98a609055a4794d9c8a8873d91` |
+| MatPES validation prefix | `41f7a03a5cb8a09b073e0d5fa47a71a231d2a8609790109dfe0c6d8b8bd6d739` |
+| OMat24 validation prefix | `dde832762e87efa67af2fbed1cf3e217035c1842ed8cc2c5ff2b1a38a8a29353` |
+| `pairs.xyz` | `70cb34ec66f66c01323b003f66ef0f487e6e0c32e796e18d45ce7250d7b73bb2` |
+| Full R6 EMA | `a84c890dcc1e111256ce34802d1484d594abad53610d41f4b30a6f29a1549828` |
+| Paired R6 EMA | `841e46ebe0fa05c16c470aafb65551dcf24004109875d8b7db8219ba0d3aa321` |
+| Cached full R6 EMA | `058f35f32671369bb12b38e9d4530ecabf334b8b32f8bae9575019a3096c14c1` |
+| Cached step-2 state | `1235ac640d2adb98240ba7713e21dc56a8d53c51adb3c647d7f313162b3aa16f` |
+| Cached resumed EMA | `5b684b680c87aca0e9b6de2beb5e0b3b87a36fdec1d7d80ce3202d51febc2cde` |
+
+With the same three updates and LoupMD `3f17017fcc` (cached aggregates),
+the trainer measured 1.0616 s training, 0.3539 s per update and 5.8290 s
+through export. This is a separate short run, not a sustained throughput
+comparison. Resuming the exact step-2 snapshot produced a final EMA differing
+from the uninterrupted run by 4.93e-9 relative L2; the fixed-gradient
+continuation test was bit-exact. Trained mixed derivative checks gave 1.20e-8
+relative error for the cached full R6 and 8.22e-10 for the paired EMA.
+The cached validation RMSE triples (E/F/S, same units as above) were
+974.939307 / 740.707437 / 121.428684 for MatPES and
+747.609802 / 2966.70159 / 65.9800883 for OMat24. Resuming changed the
+two heads' scores by at most 0.000044 / 0.000057 / 0.000036 respectively.
+
+An independent restart control used the earlier engine (`114488cf30`),
+the same draw, and the same three-update command above. Continue through
+step 3, then resume twice from that run's single step-2 file. For comparison,
+repeat the entire fit twice with seed 42, then once with `--seed 43`
+keeping `--draw-seed 42`. Both resumed EMAs were within 4.97e-9 relative
+L2 of the uninterrupted EMA, versus 0.00490 and 0.00492 for the two fresh
+repeats. Relative to the **distance between seeds** 42 and 43, those restart
+differences were 3.46e-9 and 3.52e-9, versus 0.00347 and 0.00349 for the
+fresh repeats. The step-2 workspace, live parameters and EMA were finite;
+the first 41×41 basis had max absolute `QᵀQ−I` residual 1.03e-7.
+These checks distinguish restoring the optimizer from reproducing a fresh
+floating-point trajectory; they are not a statistical accuracy comparison.
+
+For a reduced sampler comparison on the same smoke TRAIN files, seed 42,
+`--epoch-samples 8397 --balance-low matpes=64 --protect-tail omat24=32`,
+both the native Gate 1 sampler and F3R returned `fe5df0b475e02a54`,
+`79c0e5907d26c7d1`, `52563fce0fee92b3` for epochs 1–3. This checks the
+low-force boundary and replay order, not the full reference exposure.
+
+### Sources
+
 | Source | Use |
 |---|---|
 | [Vyas et al., SOAP](https://arxiv.org/abs/2409.11321) | Two-sided preconditioning; here centered diagonal variance, coupled β=.995, tiles up to 64 per side |

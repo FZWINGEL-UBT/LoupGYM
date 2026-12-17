@@ -19,7 +19,7 @@ build/f3r_train: build/train.o build/engine.o
 
 -include build/train.d build/engine.d
 
-build/test_%: test_%.cu build/engine.o optimizer.cuh restart.cuh options.hpp sampler.hpp | build
+build/test_%: test_%.cu build/engine.o $(wildcard *.hpp *.cuh) | build
 	$(NVCC) $(FLAGS) $< build/engine.o -ldl -o $@
 
 build/test_loss: test_loss.cu loss.cuh options.hpp sampler.hpp $(ENGINE)/engine.cuh $(COMMON)/extxyz_dataset.hpp | build
