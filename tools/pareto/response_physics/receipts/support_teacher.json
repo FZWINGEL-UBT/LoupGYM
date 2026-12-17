@@ -1,0 +1,25 @@
+{
+  "bundle": "MACE-OFF24_medium_1_8_efc88599df915a81.loup",
+  "bundle_sha256": "c638c3ebc4012d423fe281cbdf0d74380032244184edd1531bfb830a7dcbdf10",
+  "head": "default",
+  "model_sha256": "e5ccf5837f685899811a68754e7c994393bfd1a81720393b03c643b46c70bc69",
+  "library": "0.0.6+9b1510ece520814e",
+  "library_sha256": "61ac1d86c9a3c677a646735c9a85227cbde8dd24cadb5a0285f092a2639fb448",
+  "kernel_signature": "dd662f9d3a2b5b2b;ae0a447b65f4fcd4",
+  "r_max_A": 6.0,
+  "precision": "FP64 input/output ABI, native CUDA inference (not FP64 reference)",
+  "skin_A": 0,
+  "mode": "single points via LoupEngine.evaluate; stress disabled, no MD or dispersion",
+  "coordinates": "angstrom, cell vectors in rows",
+  "energy": "eV",
+  "force": "eV/angstrom",
+  "input_sha256": "5911932e4546bfcea0f9a4c42ef4d7cdf6357dc88591025e624c0a8a4cc89c40",
+  "labels_sha256": "b0861cf5fdcbfecc08470fbacae75a79e1bae4f0a9928dee5d3dd3258857d3c1",
+  "shape": [
+    132,
+    8,
+    648,
+    3
+  ],
+  "max_total_force_eV_A": 1.0744096920388627e-14
+}

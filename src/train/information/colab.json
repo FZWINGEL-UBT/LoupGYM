@@ -1,0 +1,885 @@
+{
+  "source": "/mnt/homes/zwingel/loupi_fast17/colab_i6_17",
+  "device": "NVIDIA L4, 580.82.07; sm_80 binary; not A100",
+  "scope": "Only full session logs. Excludes probe; means never pool across different comparisons. Positive reduction = PACK16 faster. Corresponding Ada experiments and trained scores: receipt.json.",
+  "protocol": "331776 atoms; 1024 steps at 0.5 fs after 100 warmup; 300 K; same-process ABBABAAB then BAABABBA via reversed arguments; distinct LOUP_CACHE_DIR per invocation. Durations derived from whole_md_ns, not rounded status lines.",
+  "guards": "Checked per leg: loaded path, order, emitted name, PACK20/16, H2, directedness, dg2 dm1, atom count, graph, no RESPA, dt, T0, skins, positive rebuild counts and >=3 s. All 12 invocation rc=0 and SHA-256 matched.",
+  "times": "17 Dec 2026 CET. Session receipt reports full trials 13:02\u201313:24; individual completion minutes from i6_run.out file listing converted from Colab UTC. NFS mtimes are archive writes, not execution times.",
+  "allocation": {
+    "a100_attempts": "3x Service Unavailable (capacity), 12:43-12:54 CET",
+    "granted": "L4 at 12:54 CET (approved A100/L4 fallback)"
+  },
+  "archive_metadata": {
+    "receipt.json": {
+      "sha256": "a623f04fe516af9d7d1b8ee5026e1b7e1e6089a2e7d096da73814e1929f4e8bf",
+      "nfs_mtime": "2026-12-17T13:25:11.848+01:00"
+    },
+    "i6_run.out": {
+      "sha256": "1ace131a03ebba54fbda016acf2de2c5fbf73c0d17d98332da05a16b313c4018",
+      "nfs_mtime": "2026-12-17T13:24:47.950+01:00"
+    },
+    "run_i6.sh": {
+      "sha256": "2b12a1fefe878f9470f9d655e3050d4bd235b2b5aa155aa13b271373513dd353",
+      "nfs_mtime": "2026-12-17T13:24:48.113+01:00"
+    },
+    "results/SHA256SUMS.txt": {
+      "sha256": "cee2f255dfb85eedacef48fca845349dcbb3abe4a1647f68899ec314840d36d5",
+      "nfs_mtime": "2026-12-17T13:24:46.776+01:00"
+    }
+  },
+  "verified_inputs": {
+    "multi/obj-sm_80/paired": "23d07317883ea8a018ac5a79e3c151463efbae09f6e38745b25e154e7d8e9b00",
+    "refs/base.loupt": "9f6962fc458f0f9a0e649dfda6b13d089cc026cc52cdd0da9aa2b13cd6419e8e",
+    "fit1/ws.loupt": "b60897c378348d33a4b75a4e9d389a114852757ad92374ca40fa152425b72736",
+    "fit2/fit2.loupt": "e1b401b79e09898b770f1d4b9741f38038572726ba3cc66d1e0d22b4f0762aab",
+    "rank48/ws.loupt": "7227b9a0c3459b1e6d0a35e2f5b5523b8f642f0582ef22cae7d3528bad6c30b2",
+    "wide48/wide48.loupt": "9a934b8d6a5c33ea9fd6ce1d48295cedd5d57754956399ff5cfea9cfab690498",
+    "rank50p/ws.loupt": "647313dd2e683b7722b87177dde48991ae7f09c1120be84ee0b5b58ecb3a7652",
+    "wide50p/wide50p.loupt": "7716913b17b0067d39902fb8d46b6a44055699282d0f039be3b2a3e1b3da654f",
+    "iw16/iw16.loupt": "1ee8362e387f3a300212b4e22607ebf5722bb024798e344daa5f137b9a71f527",
+    "ir16/ws.loupt": "9e3c555224c859eaad3c96adaec7a587820ef64f5c6e948e97382784768fde3d",
+    "valid.xyz": "3b88a456922b0d8941e6072738fc8bd27cfc834ba65b44272e72bc35a060f04c"
+  },
+  "pairs": {
+    "fitbase": {
+      "A": "base",
+      "B": "fit1",
+      "mean_ns": {
+        "base": 22.723,
+        "fit1": 22.935925
+      },
+      "reduction_pct": -0.93705,
+      "min_leg_s": 7.606544,
+      "orders": [
+        {
+          "order": "ABBABAAB",
+          "log": "fitbase_o1.log",
+          "sha256": "f2be16be41f665a7dbe3f5fa1db07f226fbf6b013a35b629dd3997384b30041c",
+          "nfs_mtime": "2026-12-17T13:24:45.990+01:00",
+          "source_cet": "13:05",
+          "whole_md_ns": [
+            23.2168,
+            23.0449,
+            22.8019,
+            22.4167,
+            22.9293,
+            22.3981,
+            22.3894,
+            22.4633
+          ],
+          "mean_ns": {
+            "base": 22.60525,
+            "fit1": 22.80985
+          },
+          "min_leg_s": 7.606544,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              74,
+              136
+            ],
+            [
+              24,
+              73,
+              135
+            ],
+            [
+              24,
+              73,
+              133
+            ],
+            [
+              23,
+              77,
+              132
+            ],
+            [
+              24,
+              75,
+              137
+            ],
+            [
+              23,
+              74,
+              133
+            ],
+            [
+              23,
+              73,
+              131
+            ],
+            [
+              24,
+              73,
+              134
+            ]
+          ]
+        },
+        {
+          "order": "BAABABBA",
+          "log": "fitbase_o2.log",
+          "sha256": "b6b4374285bd6451b3b6f07e0862cc3806accd1514a2597bce0d4997eb19328a",
+          "nfs_mtime": "2026-12-17T13:24:46.122+01:00",
+          "source_cet": "13:07",
+          "whole_md_ns": [
+            23.2171,
+            23.1801,
+            22.6364,
+            22.9524,
+            22.5313,
+            23.0309,
+            23.0476,
+            23.0152
+          ],
+          "mean_ns": {
+            "base": 22.84075,
+            "fit1": 23.062
+          },
+          "min_leg_s": 7.654753,
+          "rebuilds_outer_l2_inner": [
+            [
+              24,
+              74,
+              137
+            ],
+            [
+              24,
+              72,
+              136
+            ],
+            [
+              23,
+              72,
+              131
+            ],
+            [
+              24,
+              73,
+              137
+            ],
+            [
+              23,
+              72,
+              135
+            ],
+            [
+              24,
+              75,
+              139
+            ],
+            [
+              24,
+              73,
+              135
+            ],
+            [
+              23,
+              73,
+              133
+            ]
+          ]
+        }
+      ]
+    },
+    "fit21": {
+      "A": "fit2",
+      "B": "fit1",
+      "mean_ns": {
+        "fit2": 24.4693125,
+        "fit1": 22.7806625
+      },
+      "reduction_pct": 6.90109,
+      "min_leg_s": 7.633791,
+      "orders": [
+        {
+          "order": "ABBABAAB",
+          "log": "fit21_o1.log",
+          "sha256": "911108342b83d694c4e4ded010fda53046aabae38cad75bbc88ca55e8dd9d744",
+          "nfs_mtime": "2026-12-17T13:24:45.714+01:00",
+          "source_cet": "13:08",
+          "whole_md_ns": [
+            24.5896,
+            22.6438,
+            22.5422,
+            24.6017,
+            22.5167,
+            24.6103,
+            24.2196,
+            22.4696
+          ],
+          "mean_ns": {
+            "fit2": 24.5053,
+            "fit1": 22.543075
+          },
+          "min_leg_s": 7.633791,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              75,
+              135
+            ],
+            [
+              24,
+              75,
+              136
+            ],
+            [
+              24,
+              74,
+              135
+            ],
+            [
+              23,
+              75,
+              138
+            ],
+            [
+              24,
+              75,
+              138
+            ],
+            [
+              23,
+              74,
+              138
+            ],
+            [
+              23,
+              75,
+              138
+            ],
+            [
+              24,
+              73,
+              136
+            ]
+          ]
+        },
+        {
+          "order": "BAABABBA",
+          "log": "fit21_o2.log",
+          "sha256": "eec752f92ba8209afa56bdb7e8d90308740c107983f2c37e57659254fb69da98",
+          "nfs_mtime": "2026-12-17T13:24:45.855+01:00",
+          "source_cet": "13:10",
+          "whole_md_ns": [
+            22.9872,
+            24.7225,
+            24.2302,
+            23.0246,
+            24.2004,
+            23.0376,
+            23.0236,
+            24.5802
+          ],
+          "mean_ns": {
+            "fit2": 24.433325,
+            "fit1": 23.01825
+          },
+          "min_leg_s": 7.80964,
+          "rebuilds_outer_l2_inner": [
+            [
+              24,
+              74,
+              136
+            ],
+            [
+              23,
+              76,
+              137
+            ],
+            [
+              23,
+              75,
+              135
+            ],
+            [
+              24,
+              73,
+              136
+            ],
+            [
+              23,
+              75,
+              137
+            ],
+            [
+              24,
+              74,
+              139
+            ],
+            [
+              24,
+              74,
+              134
+            ],
+            [
+              23,
+              75,
+              140
+            ]
+          ]
+        }
+      ]
+    },
+    "base48": {
+      "A": "base",
+      "B": "rank48",
+      "mean_ns": {
+        "base": 22.7844625,
+        "rank48": 22.3349875
+      },
+      "reduction_pct": 1.97273,
+      "min_leg_s": 7.537645,
+      "orders": [
+        {
+          "order": "ABBABAAB",
+          "log": "base48_o1.log",
+          "sha256": "93e2395522eba339119b78a74f85ebc42e7f2773b055f54e394f34c0aa589195",
+          "nfs_mtime": "2026-12-17T13:24:45.454+01:00",
+          "source_cet": "13:11",
+          "whole_md_ns": [
+            22.9745,
+            22.2764,
+            22.6388,
+            22.7348,
+            22.2394,
+            22.8608,
+            22.9601,
+            22.2369
+          ],
+          "mean_ns": {
+            "base": 22.88255,
+            "rank48": 22.347875
+          },
+          "min_leg_s": 7.554734,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              71,
+              133
+            ],
+            [
+              23,
+              71,
+              130
+            ],
+            [
+              23,
+              70,
+              132
+            ],
+            [
+              23,
+              73,
+              133
+            ],
+            [
+              23,
+              70,
+              133
+            ],
+            [
+              23,
+              73,
+              129
+            ],
+            [
+              23,
+              72,
+              132
+            ],
+            [
+              23,
+              70,
+              131
+            ]
+          ]
+        },
+        {
+          "order": "BAABABBA",
+          "log": "base48_o2.log",
+          "sha256": "ef7e2b0848469e768177fbb61e9d7f84578c4edc731db007eb9085e165938324",
+          "nfs_mtime": "2026-12-17T13:24:45.583+01:00",
+          "source_cet": "13:13",
+          "whole_md_ns": [
+            22.2526,
+            22.6589,
+            22.589,
+            22.6216,
+            22.7221,
+            22.2276,
+            22.1866,
+            22.7755
+          ],
+          "mean_ns": {
+            "base": 22.686375,
+            "rank48": 22.3221
+          },
+          "min_leg_s": 7.537645,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              71,
+              132
+            ],
+            [
+              23,
+              73,
+              126
+            ],
+            [
+              23,
+              73,
+              128
+            ],
+            [
+              23,
+              71,
+              131
+            ],
+            [
+              23,
+              72,
+              133
+            ],
+            [
+              23,
+              70,
+              133
+            ],
+            [
+              23,
+              71,
+              130
+            ],
+            [
+              23,
+              73,
+              133
+            ]
+          ]
+        }
+      ]
+    },
+    "wide48": {
+      "A": "wide48",
+      "B": "rank48",
+      "mean_ns": {
+        "wide48": 24.136175,
+        "rank48": 22.5043875
+      },
+      "reduction_pct": 6.76075,
+      "min_leg_s": 7.558165,
+      "orders": [
+        {
+          "order": "ABBABAAB",
+          "log": "wide48_o1.log",
+          "sha256": "db868298c69c5e87e13e16b60d267cd5a0cf7d2ce3d0db116aba630165bd8321",
+          "nfs_mtime": "2026-12-17T13:24:46.904+01:00",
+          "source_cet": "13:15",
+          "whole_md_ns": [
+            24.263,
+            22.247,
+            22.62,
+            23.838,
+            22.6801,
+            24.3001,
+            24.2856,
+            22.6119
+          ],
+          "mean_ns": {
+            "wide48": 24.171675,
+            "rank48": 22.53975
+          },
+          "min_leg_s": 7.558165,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              72,
+              139
+            ],
+            [
+              23,
+              71,
+              133
+            ],
+            [
+              23,
+              71,
+              135
+            ],
+            [
+              23,
+              72,
+              135
+            ],
+            [
+              23,
+              70,
+              132
+            ],
+            [
+              23,
+              72,
+              138
+            ],
+            [
+              23,
+              72,
+              139
+            ],
+            [
+              23,
+              71,
+              131
+            ]
+          ]
+        },
+        {
+          "order": "BAABABBA",
+          "log": "wide48_o2.log",
+          "sha256": "a9084c1eb8e15a0fe5cbed64bccb3d10d22f20e35f19125cb4455b18d00024b5",
+          "nfs_mtime": "2026-12-17T13:24:47.036+01:00",
+          "source_cet": "13:16",
+          "whole_md_ns": [
+            22.6452,
+            23.8437,
+            24.3613,
+            22.2594,
+            24.2917,
+            22.2854,
+            22.6861,
+            23.906
+          ],
+          "mean_ns": {
+            "wide48": 24.100675,
+            "rank48": 22.469025
+          },
+          "min_leg_s": 7.562378,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              71,
+              134
+            ],
+            [
+              23,
+              71,
+              137
+            ],
+            [
+              23,
+              72,
+              138
+            ],
+            [
+              23,
+              71,
+              130
+            ],
+            [
+              23,
+              73,
+              131
+            ],
+            [
+              23,
+              71,
+              129
+            ],
+            [
+              23,
+              71,
+              133
+            ],
+            [
+              23,
+              71,
+              136
+            ]
+          ]
+        }
+      ]
+    },
+    "pair50": {
+      "A": "wide50p",
+      "B": "rank50p",
+      "mean_ns": {
+        "wide50p": 26.026025,
+        "rank50p": 24.1883375
+      },
+      "reduction_pct": 7.06096,
+      "min_leg_s": 8.147917,
+      "orders": [
+        {
+          "order": "ABBABAAB",
+          "log": "pair50_o1.log",
+          "sha256": "bb7c4a4e572438c4c59590590e8e88e86aa34a440eb8e3007c502a0c226b1b88",
+          "nfs_mtime": "2026-12-17T13:24:46.515+01:00",
+          "source_cet": "13:18",
+          "whole_md_ns": [
+            25.688,
+            24.4634,
+            24.0209,
+            26.2267,
+            24.0289,
+            25.7573,
+            26.2457,
+            23.9839
+          ],
+          "mean_ns": {
+            "wide50p": 25.979425,
+            "rank50p": 24.124275
+          },
+          "min_leg_s": 8.148257,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              73,
+              133
+            ],
+            [
+              23,
+              72,
+              129
+            ],
+            [
+              23,
+              73,
+              125
+            ],
+            [
+              23,
+              73,
+              134
+            ],
+            [
+              23,
+              73,
+              130
+            ],
+            [
+              23,
+              73,
+              136
+            ],
+            [
+              23,
+              74,
+              134
+            ],
+            [
+              23,
+              73,
+              127
+            ]
+          ]
+        },
+        {
+          "order": "BAABABBA",
+          "log": "pair50_o2.log",
+          "sha256": "100a186188d79f35b836e970086ba35c9991603daf31136cb1b7e47985a79fbe",
+          "nfs_mtime": "2026-12-17T13:24:46.648+01:00",
+          "source_cet": "13:20",
+          "whole_md_ns": [
+            24.4839,
+            25.857,
+            26.386,
+            24.5367,
+            26.2615,
+            24.0061,
+            23.9829,
+            25.786
+          ],
+          "mean_ns": {
+            "wide50p": 26.072625,
+            "rank50p": 24.2524
+          },
+          "min_leg_s": 8.147917,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              73,
+              133
+            ],
+            [
+              23,
+              74,
+              133
+            ],
+            [
+              23,
+              75,
+              132
+            ],
+            [
+              23,
+              72,
+              133
+            ],
+            [
+              23,
+              75,
+              133
+            ],
+            [
+              23,
+              72,
+              127
+            ],
+            [
+              23,
+              72,
+              127
+            ],
+            [
+              23,
+              75,
+              133
+            ]
+          ]
+        }
+      ]
+    },
+    "pair16": {
+      "A": "iw16",
+      "B": "ir16",
+      "mean_ns": {
+        "iw16": 24.5347125,
+        "ir16": 22.7774125
+      },
+      "reduction_pct": 7.1625,
+      "min_leg_s": 7.670245,
+      "orders": [
+        {
+          "order": "ABBABAAB",
+          "log": "pair16_o1.log",
+          "sha256": "3d7b313c0a46383d5689c0dc78246d399e69f7267ef53acb39fef2e9f43c3b9a",
+          "nfs_mtime": "2026-12-17T13:24:46.255+01:00",
+          "source_cet": "13:21",
+          "whole_md_ns": [
+            24.6822,
+            22.6116,
+            22.6125,
+            24.608,
+            22.9902,
+            24.1431,
+            24.6489,
+            22.6362
+          ],
+          "mean_ns": {
+            "iw16": 24.52055,
+            "ir16": 22.712625
+          },
+          "min_leg_s": 7.682034,
+          "rebuilds_outer_l2_inner": [
+            [
+              24,
+              72,
+              138
+            ],
+            [
+              23,
+              75,
+              132
+            ],
+            [
+              23,
+              74,
+              141
+            ],
+            [
+              24,
+              72,
+              134
+            ],
+            [
+              23,
+              73,
+              136
+            ],
+            [
+              24,
+              73,
+              133
+            ],
+            [
+              24,
+              73,
+              134
+            ],
+            [
+              23,
+              73,
+              138
+            ]
+          ]
+        },
+        {
+          "order": "BAABABBA",
+          "log": "pair16_o2.log",
+          "sha256": "cdbbeadf9eab107b9675c46bc54c7dbc8a1fa2e6741fb47187b4e7e65ca2574f",
+          "nfs_mtime": "2026-12-17T13:24:46.386+01:00",
+          "source_cet": "13:23",
+          "whole_md_ns": [
+            23.0714,
+            24.6718,
+            24.6097,
+            22.5769,
+            24.6477,
+            23.034,
+            22.6865,
+            24.2663
+          ],
+          "mean_ns": {
+            "iw16": 24.548875,
+            "ir16": 22.8422
+          },
+          "min_leg_s": 7.670245,
+          "rebuilds_outer_l2_inner": [
+            [
+              23,
+              74,
+              137
+            ],
+            [
+              24,
+              73,
+              129
+            ],
+            [
+              24,
+              72,
+              135
+            ],
+            [
+              23,
+              74,
+              133
+            ],
+            [
+              24,
+              73,
+              136
+            ],
+            [
+              23,
+              74,
+              128
+            ],
+            [
+              23,
+              73,
+              139
+            ],
+            [
+              24,
+              72,
+              136
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

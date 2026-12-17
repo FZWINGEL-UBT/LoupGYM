@@ -1,0 +1,6 @@
+9f6962fc458f0f9a0e649dfda6b13d089cc026cc52cdd0da9aa2b13cd6419e8e  /mnt/homes/zwingel/loupi_kit17/inputs/water_s23n05w_original.loupt
+15aa0e53e213c36a28f8cff3b9e53a4ddc7012c2492cd6799a76ee26d72b42ff  /mnt/homes/zwingel/loupt_screen/data/water/train_aug.xyz
+3b88a456922b0d8941e6072738fc8bd27cfc834ba65b44272e72bc35a060f04c  /mnt/homes/zwingel/loupt_screen/data/water/valid.xyz
+95103423041d8efc547c67f3154d133cc645e6d9935c56cb44477dc6e4cfe163  fresh.xyz
+70feeacb6d391b35bdec804c43d56416570cf93668555f9d1a3cadd62d697904  base/loupt/loupt.cu
+693a70f7287291bf7943bd9091048cda96722244700da6e3e554ec488fc9698a  ../shell_probe17/water.valid

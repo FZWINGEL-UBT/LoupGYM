@@ -1,0 +1,56 @@
+{
+  "artifact": "Loup-Response-Kit.zip (14 members, 279438 bytes uncompressed) + standalone Loup-Response.md",
+  "source": "Loup-Response-Kit.zip (user-provided; inspected before any execution)",
+  "archive_safety": {
+    "absolute_or_parent_path_members": 0,
+    "symlink_members": 0,
+    "pattern_hits": "only verify.mjs child_process (spawnSync of fixed sibling kit scripts via process.execPath; source read in full before running)",
+    "no_network_no_write_patterns": "no fetch/http/net/dns, writeFile/appendFile/mkdir/rm, or process.env hits in any .mjs/.js/.cuh/.json member"
+  },
+  "standalone_md_check": {
+    "standalone_sha256": "e383194eafbd61aa37e2e3626d1817e4eb468241a4e3a22d8886ccbeef2b4955",
+    "archive_member_sha256": "e383194eafbd61aa37e2e3626d1817e4eb468241a4e3a22d8886ccbeef2b4955",
+    "bytes": 200773,
+    "identical": true
+  },
+  "versions": {
+    "reference_checked_run": "Node v25.9.0 (results.json)",
+    "this_run": {"node": "v24.15.0 (~/.nvm, WSL)", "host": "local WSL, CPU only, no GPU process", "wall_s": "~5 for both forms"},
+    "extraction": "python3 zipfile module after member-safety inspection (guarded names verified)"
+  },
+  "runs": {
+    "base_form": "node verify.mjs -> PASS (geometry: skipped, no repo argument)",
+    "repo_form": "node verify.mjs /mnt/d/Margraf/LoupMD-fasttiers -> PASS (verified all three structures and both walk inputs)",
+    "asserts_inside_verify": "16 budget scenarios finite/adverse>=total; rows[4]=3.308116751, rows[5]=1.463556085 (tol 1e-6); q=48 slack<0; coverage sha256 equal and relativeResponseFloor <1e-9 per measure"
+  },
+  "diagnostics_vs_saved_results.json": {
+    "diagnostics_numeric_compared": 97,
+    "diagnostics_max_abs_diff": 0.0,
+    "scenarios_numeric_compared": 550,
+    "scenarios_max_abs_diff": 0.0,
+    "hashes_map_entries": 11,
+    "hashes_mismatched": 0,
+    "note": "bit-identical numerics across Node v24.15.0 vs reference v25.9.0"
+  },
+  "inputs": {
+    "kit_member_sha256": {
+      "verify.mjs": "8cd5eca2a4153d550590ca5d42f714f9b3d2e1cb23028679bddaef83c7759a81",
+      "results.json": "fa975d1b27114bb309ee33310f0ba2e706dd4ba1cb23dae0cbd3ad7b8827b85b",
+      "coverage.json": "0ecd399a49c5a41c4d2b906352b2f801431fb00e106f77182820704baad4a492",
+      "Loup-Response.md": "e383194eafbd61aa37e2e3626d1817e4eb468241a4e3a22d8886ccbeef2b4955"
+    },
+    "repo_xyz_read_by_coverage": {
+      "plans/bond-student/diagnostics/oxide/ramp-init.xyz.gz": "e8f8640b1a15498c639cb01f3d1f6c1c011ebfc78de3f5e2e778176693d06b0c",
+      "plans/probe-density-student/blocks/valid_0.xyz.gz": "115668d0012ecfc56c24dc99667edd27d063bb48974abf2d3e2df215bd488c80",
+      "plans/probe-density-student/blocks/valid_20.xyz.gz": "c64ac3a0f41eddafaef8c6ac198390ba7027bb88faa1f256ebc0fb913c0be0ad"
+    },
+    "note": "repo parameter was passed explicitly (/mnt/d/Margraf/LoupMD-fasttiers); fixtures read-only, hashes asserted equal to coverage.json"
+  },
+  "limitations": [
+    "Geometry-only diagnostic: the repo form checks hashes and repeats geometric tests; per kit README it is NOT an unopened teacher test and no teacher forces were evaluated or duplicated",
+    "bridge_core.cuh is illustrative/uncompiled and is hashed by verify.mjs but not executed or verified by the JS checks",
+    "budget.js scenarios are conditional schedule arithmetic; no trained-model accuracy or GPU benchmark is established by this kit",
+    "Node version differs from the checked run (v24.15.0 vs v25.9.0); all compared numerics nevertheless matched exactly",
+    "local_gpu.py check --cpu-only emitted no output during this validation; the run itself was short pure-Node CPU math with no GPU queue involvement"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "teacher": {
+    "bundle": "MACE-OFF24_medium_1_8_efc88599df915a81.loup",
+    "bundle_sha256": "c638c3ebc4012d423fe281cbdf0d74380032244184edd1531bfb830a7dcbdf10",
+    "head": "default",
+    "model_sha256": "e5ccf5837f685899811a68754e7c994393bfd1a81720393b03c643b46c70bc69",
+    "library": "0.0.6+9b1510ece520814e",
+    "library_sha256": "61ac1d86c9a3c677a646735c9a85227cbde8dd24cadb5a0285f092a2639fb448",
+    "kernel_signature": "dd662f9d3a2b5b2b;ae0a447b65f4fcd4"
+  },
+  "train_sha256": "15aa0e53e213c36a28f8cff3b9e53a4ddc7012c2492cd6799a76ee26d72b42ff",
+  "selection_sha256": "7a5b59f6410c08ce37d56b44517ae15326d669612090540ae8c3dee2162e2b2a",
+  "outputs": {
+    "replay": {
+      "sha256": "5c40281e19e2bbb2b1cbec0944f6dd23add48b0ed9fe7b4ea5b06d7e6c79106e",
+      "tail_sha256": "4a885fe3d2e63f993fff2f0b5d8737bc9289ae0960eef49d3bfa71b4ef25e679"
+    },
+    "bent": {
+      "sha256": "5000c8fb25e58323335fb21c38af9249d0a7257e8b8d645980c6a03b2b027e6c",
+      "tail_sha256": "81b92196da96998fa88bf462fb44e2394a8fb56d4ad0aa3e990be4ee7ad3d267"
+    }
+  },
+  "protocol": "540 verbatim + 3 ordinary temporal-third midpoint frames from each of 8 train trajectories. Replay and bent relabeled with identical native OFF24 evaluate_per_atom, entire 648-site PBC cell, zero skin.",
+  "frame_count": 564,
+  "ordinary": 324,
+  "close": 240,
+  "bends": 288,
+  "bins_115_178": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "angle_min_max": [
+    115.39198100671295,
+    177.15429026898778
+  ],
+  "replay_vs_source": {
+    "E_meV_atom": {
+      "rms": 9.291987677030707e-05,
+      "max_abs": 0.00010288374737066068
+    },
+    "F_meV_A": {
+      "rms": 0.0006114782047887215,
+      "max_abs": 0.0074980892641463015
+    },
+    "S_meV_A3": {
+      "rms": 2.2389497420625967e-06,
+      "max_abs": 6.803173889687042e-06
+    },
+    "node_meV": {
+      "rms": 0.0006544568674182678,
+      "max_abs": 0.003534516963554779
+    }
+  },
+  "max_net_eV_A": 4.534279142523387e-15,
+  "max_node_sum_error_eV": 4.656612873077393e-10,
+  "min_external_HO_A": 1.5776071594896934,
+  "min_external_HH_A": 1.4543806954128462,
+  "min_selected_OO_A": 6.485087135960713,
+  "max_shared_short_receivers": 13
+}

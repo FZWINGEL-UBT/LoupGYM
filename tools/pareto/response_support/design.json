@@ -1,0 +1,154 @@
+{
+  "train": "../loupt_screen/data/water/train_aug.xyz",
+  "sha256": "15aa0e53e213c36a28f8cff3b9e53a4ddc7012c2492cd6799a76ee26d72b42ff",
+  "seed": 17122026,
+  "numpy": "2.2.6",
+  "parents": [
+    {
+      "index": 25,
+      "id": "train-6725993e9631799657091ca8f644f43371b5f198fbc952ec67d6d9cfb30fa709:20400",
+      "regime": "target",
+      "replica": "0",
+      "temp": 300.0,
+      "trajectory": "train-6725993e9631799657091ca8f644f43371b5f198fbc952ec67d6d9cfb30fa709",
+      "length": 50,
+      "parent": 0,
+      "min_A": 0.915182318185541
+    },
+    {
+      "index": 62,
+      "id": "train-179961f4cdcb344cd1e23f56ff1699e12896c0b9e218d594ad0d3fb5b8521874:15200",
+      "regime": "hot",
+      "replica": "0",
+      "temp": 450.0,
+      "trajectory": "train-179961f4cdcb344cd1e23f56ff1699e12896c0b9e218d594ad0d3fb5b8521874",
+      "length": 25,
+      "parent": 1,
+      "min_A": 0.8925392461189576
+    },
+    {
+      "index": 100,
+      "id": "train-abb64170a2306e46860280a1778efb108164cd10e54435c9829b9464f50c652b:20400",
+      "regime": "target",
+      "replica": "1",
+      "temp": 300.0,
+      "trajectory": "train-abb64170a2306e46860280a1778efb108164cd10e54435c9829b9464f50c652b",
+      "length": 50,
+      "parent": 2,
+      "min_A": 0.8968058184827579
+    },
+    {
+      "index": 137,
+      "id": "train-1028d6e9fb20ef24707ece8b58d95cddc308523420a0cca0dd64768242a1a1b8:15200",
+      "regime": "hot",
+      "replica": "1",
+      "temp": 450.0,
+      "trajectory": "train-1028d6e9fb20ef24707ece8b58d95cddc308523420a0cca0dd64768242a1a1b8",
+      "length": 25,
+      "parent": 3,
+      "min_A": 0.8898677852105342
+    },
+    {
+      "index": 175,
+      "id": "train-6cf1dc5b3c4d44ffedb08c94e8e91d9891a66abaacccae803f7fda07d44ff51d:20400",
+      "regime": "target",
+      "replica": "2",
+      "temp": 300.0,
+      "trajectory": "train-6cf1dc5b3c4d44ffedb08c94e8e91d9891a66abaacccae803f7fda07d44ff51d",
+      "length": 50,
+      "parent": 4,
+      "min_A": 0.9065211107439175
+    },
+    {
+      "index": 212,
+      "id": "train-3d15b05095033e969869386e9e22f31a5e08cf0819b5db940b05455071f573ac:15200",
+      "regime": "hot",
+      "replica": "2",
+      "temp": 450.0,
+      "trajectory": "train-3d15b05095033e969869386e9e22f31a5e08cf0819b5db940b05455071f573ac",
+      "length": 25,
+      "parent": 5,
+      "min_A": 0.8887190823450425
+    },
+    {
+      "index": 250,
+      "id": "train-90b8c0568881d2537f66ddb11198dd9e6dd9f110dbfece7a7a6dcc0b91adf270:20400",
+      "regime": "target",
+      "replica": "3",
+      "temp": 300.0,
+      "trajectory": "train-90b8c0568881d2537f66ddb11198dd9e6dd9f110dbfece7a7a6dcc0b91adf270",
+      "length": 50,
+      "parent": 6,
+      "min_A": 0.9145474436000134
+    },
+    {
+      "index": 287,
+      "id": "train-4e30254b07d9a365ac8f373c34c1baab3eddd56cc5d13b741d407a7657b181ae:15200",
+      "regime": "hot",
+      "replica": "3",
+      "temp": 450.0,
+      "trajectory": "train-4e30254b07d9a365ac8f373c34c1baab3eddd56cc5d13b741d407a7657b181ae",
+      "length": 25,
+      "parent": 7,
+      "min_A": 0.8915253525471843
+    }
+  ],
+  "configs": {
+    "short": [
+      3.1,
+      4.8
+    ],
+    "main": [
+      3.45,
+      4.8
+    ],
+    "wide": [
+      5.15,
+      5.5
+    ]
+  },
+  "repeat": [
+    {
+      "source": 5,
+      "batch": 128,
+      "dx": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": 13,
+      "batch": 129,
+      "dx": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": 21,
+      "batch": 130,
+      "dx": [
+        2.618,
+        -1.414,
+        3.142
+      ]
+    },
+    {
+      "source": 29,
+      "batch": 131,
+      "dx": [
+        2.618,
+        -1.414,
+        3.142
+      ]
+    }
+  ],
+  "hashes": {
+    "pairs.csv": "65598777d5d08e19dab3f4713662a9aa5ee4f09fc70d247ab9df96c2036b18b5",
+    "counts.csv": "48e77744f57d057ce133cebcd2419b3121301ea6a938c4aac7aab91b9a9a4910",
+    "cache/masks.npy": "bb76f56e9e77923147cde95ebf8b6dcb95d4b99f22ddf470f00e19ef6179c06b",
+    "boxes.npz": "5911932e4546bfcea0f9a4c42ef4d7cdf6357dc88591025e624c0a8a4cc89c40"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "grid_deg": [
+    100,
+    104,
+    120,
+    130,
+    135,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175,
+    178
+  ],
+  "units": "meV/rad, positive opens; unweighted 13-angle RMSE",
+  "sha256": {
+    "paired42.json": "c840c7d02a2b9791a3f9ad379538a148101ac9b689aee64f2b171041d92630f2",
+    "paired44.json": "f55216e9c4bc93f9cfe15b229585e84b0434725c77fb18ea7c7fc6afc9e51cf8",
+    "/mnt/homes/zwingel/loupr_gram17/torque.py": "5922ce1bb25b2c5bea63edc6b0d1e61e42ac4f674f16d886e362e509be267104"
+  },
+  "scores": {
+    "paired42": {
+      "fluid": {
+        "start_deg": 160.96448513259094,
+        "teacher_start": -1447.8092898364328,
+        "replay": {
+          "start": -371.4038644316137,
+          "start_error": 1076.405425404819,
+          "rmse": 669.6513107735722
+        },
+        "bent": {
+          "start": -1361.237996489002,
+          "start_error": 86.57129334743081,
+          "rmse": 66.18626913484599
+        }
+      },
+      "monomer": {
+        "start_deg": 160.96448513259094,
+        "teacher_start": -1161.9178782672655,
+        "replay": {
+          "start": -563.9467585132011,
+          "start_error": 597.9711197540644,
+          "rmse": 418.82044593129393
+        },
+        "bent": {
+          "start": -1256.5524115842045,
+          "start_error": -94.63453331693904,
+          "rmse": 77.54322693222254
+        }
+      }
+    },
+    "paired44": {
+      "fluid": {
+        "start_deg": 160.96448513259094,
+        "teacher_start": -1447.8092898364328,
+        "replay": {
+          "start": -138.83618591585406,
+          "start_error": 1308.9731039205788,
+          "rmse": 1052.328756681563
+        },
+        "bent": {
+          "start": -1411.3267719198984,
+          "start_error": 36.482517916534334,
+          "rmse": 65.28644978630479
+        }
+      },
+      "monomer": {
+        "start_deg": 160.96448513259094,
+        "teacher_start": -1161.9178782672655,
+        "replay": {
+          "start": -122.79774945947614,
+          "start_error": 1039.1201288077893,
+          "rmse": 884.3117390548713
+        },
+        "bent": {
+          "start": -1354.8797908878419,
+          "start_error": -192.9619126205764,
+          "rmse": 108.93236129347491
+        }
+      }
+    }
+  }
+}

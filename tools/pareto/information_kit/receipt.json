@@ -1,0 +1,50 @@
+{
+  "artifact": "Loup-Information-Kit.zip",
+  "source": "Loup-Information-Kit.zip (user-provided, static-reviewed before execution)",
+  "archive_safety": {
+    "members": 30,
+    "uncompressed_bytes": 837476,
+    "absolute_or_parent_path_members": 0,
+    "symlink_members": 0,
+    "dangerous_pattern_hits_in_code": 0,
+    "patterns_swept": ["os.system", "subprocess", "socket", "urllib", "requests.", "eval(", "exec(", "shell=True", "rmtree", "unlink"]
+  },
+  "inputs_sha256": {
+    "inputs/fresh96637.xyz.gz": "11fc6e36d7b1fe7882f83cc6e9c630fed158edf31b2b5edf61245ad392dfbb8b",
+    "inputs/ramp-init.xyz.gz": "e8f8640b1a15498c639cb01f3d1f6c1c011ebfc78de3f5e2e778176693d06b0c",
+    "inputs/valid_0.xyz.gz": "115668d0012ecfc56c24dc99667edd27d063bb48974abf2d3e2df215bd488c80",
+    "inputs/valid_20.xyz.gz": "c64ac3a0f41eddafaef8c6ac198390ba7027bb88faa1f256ebc0fb913c0be0ad",
+    "inputs/water_s23n05w_original.loupt": "9f6962fc458f0f9a0e649dfda6b13d089cc026cc52cdd0da9aa2b13cd6419e8e",
+    "verify": "5/5 OK via kit/input-sha256.txt (sha256sum --check, first replay step)"
+  },
+  "reference_environment": {"os": "Linux", "compiler": "g++ C++17", "python": "3", "numpy": "2.3.5", "scipy": "1.17.0", "gpu": "none required"},
+  "run": {
+    "host": "leto (CPU only, no GPU process started)",
+    "when_cet": "2026-12-17 12:32",
+    "wall_s": 29.8,
+    "extract_root": "/mnt/homes/zwingel/loupi_kit17/",
+    "run_dir": "/mnt/homes/zwingel/loupi_kit17/run-ovRtgC/",
+    "python_env": "/mnt/homes/zwingel/environments/loupdft/bin/python3 (read-only reuse, PYTHONDONTWRITEBYTECODE=1)",
+    "versions": {"python": "3.10.12", "numpy": "2.2.6", "scipy": "1.15.3", "g++": "11.4.0", "sha256sum": "8.32"},
+    "tmp_cache": "/mnt/homes/zwingel/loupi_kit17/tmp and .../cache (all writes inside loupi_kit17)"
+  },
+  "outcome": {
+    "replay_asserts": "PASS (fresh aggregates, baseline stress, rank interpolation, oxide checks)",
+    "cpp_checks": {"signed_two_arm_field_max": 1.77e-10, "cubic_harmonic_max": 1.50e-9, "shell15_max": 1.68e-9, "coupled_fp64_max": 6.60e-11, "coupled_fp32_max": 5.22e-05},
+    "angle_hardcode": "82.67 deg in kit/fresh.py:21, kit/one.py:15, kit/field.py:18 == kit/rank.json dimer_angle_remove_deg 82.67",
+    "fresh16": "16/16 frames in both saved and real fresh.json (8x300K + 8x450K); per-frame keys original/drop_all_odd/drop_scalar_odd/drop_vector_odd/one_scalar/one_scalar_plus_vector x {force,energy,stress,movement} + mode_sse",
+    "pooled_rho_one_scalar_pct": {"all16": 88.42, "300K": 88.30, "450K": 88.52},
+    "common_mode_removal_teacher_rmse": [172.73, 169.13]
+  },
+  "reference_vs_run_max_abs_diff": {
+    "fresh.json": 3.9e-14,
+    "outer.json": 7.1e-09,
+    "rank.json": 1.8e-12,
+    "one.json": 3.6e-9,
+    "fields.json (run: field.json)": 2.2e-16,
+    "diagnostics.json (run: diag.json)": 3.6e-9,
+    "oxide.json": 0.0
+  },
+  "secrets_check": "Code-member pattern sweep clean (no credential/network/exec patterns); input manifest contains only SHA-256 hashes and relative paths; no secrets, private keys, or credentials in any member name or text artifact. No raw kit or dataset copied into this repo.",
+  "notes": "Aggregate-parity only: replay does not establish per-coordinate parity with the deployed rounded CUDA kernel. Fresh-16 is a reused correlated development set. FP64 evaluator rejects configs differing from the archived checkpoint; not a production MD engine."
+}

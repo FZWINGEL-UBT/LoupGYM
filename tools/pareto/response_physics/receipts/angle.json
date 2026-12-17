@@ -1,0 +1,77 @@
+{
+  "source_sha256": "24d0a92ab9138c619f699ef90ce01fd7d980cdb8fd82c4e7c61c2b741f72949b",
+  "source": "loupr17/rewind256/forward/start.xyz",
+  "indices_zero_based": [
+    5079,
+    5080,
+    5081
+  ],
+  "angle0_deg": 160.9644851325909,
+  "lengths_A": [
+    0.9780085520581826,
+    0.9989035546426935
+  ],
+  "bisector": [
+    0.710178972952184,
+    -0.5662369379523754,
+    0.4183557773891723
+  ],
+  "split_direction": [
+    0.6776017565440188,
+    0.7110163893871606,
+    -0.18791368643956152
+  ],
+  "cell_A": [
+    [
+      37.288706170391244,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      37.288706170391244,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      37.288706170391244
+    ]
+  ],
+  "generalized_force": "sum F_H dot dx_H/dtheta in meV/rad, positive opens",
+  "coordinates": "Frozen cell and background, fixed O, each unit OH rotates +/- half the angle change in radians.",
+  "contacts": "All atoms outside the indexed OHH, minimum image, indices zero based. Identical fluid distances attached to both rows.",
+  "phases": {
+    "fluid": {
+      "natoms": 5184,
+      "xyz_sha256": "c9512bcfc6d02884b1da37c9fae5611aa289ec9cb2a80987c27911d921d3a26e",
+      "Q0_meV_rad": -1447.8092898364328,
+      "Q_fd1": -1447.4867726378943,
+      "Q_fd2": -1445.519658146611,
+      "Q_Richardson_meV_rad": -1448.142477468322,
+      "abs_discrepancy_meV_rad": 0.3331876318893592,
+      "max_net_eV_A": 2.202163121761458e-14
+    },
+    "monomer": {
+      "natoms": 3,
+      "xyz_sha256": "93f9b0e7c0d95c3ef180f8c31f85f1ad63f047e549c2926f96937918d1252204",
+      "Q0_meV_rad": -1161.9178782672655,
+      "Q_fd1": -1161.5188045812806,
+      "Q_fd2": -1160.254345253705,
+      "Q_Richardson_meV_rad": -1161.940291023806,
+      "abs_discrepancy_meV_rad": 0.022412756540461487,
+      "max_net_eV_A": 0.0
+    }
+  },
+  "teacher": {
+    "bundle": "MACE-OFF24_medium_1_8_efc88599df915a81.loup",
+    "bundle_sha256": "c638c3ebc4012d423fe281cbdf0d74380032244184edd1531bfb830a7dcbdf10",
+    "head": "default",
+    "model_sha256": "e5ccf5837f685899811a68754e7c994393bfd1a81720393b03c643b46c70bc69",
+    "library": "0.0.6+9b1510ece520814e",
+    "library_sha256": "61ac1d86c9a3c677a646735c9a85227cbde8dd24cadb5a0285f092a2639fb448",
+    "kernel_signature": "dd662f9d3a2b5b2b;ae0a447b65f4fcd4"
+  },
+  "mode": "LoupEngine.evaluate, no stress, zero skin, native CUDA, FP64 I/O; no dispersion",
+  "csv_sha256": "8667910e005c6e70ee780dc1dd7eae9c97b17b28d7ae04f7d507c395129b8200"
+}
