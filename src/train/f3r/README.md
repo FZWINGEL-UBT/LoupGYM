@@ -39,7 +39,8 @@ measures completed training intervals, including upload, excluding validation,
 setup and checkpoint I/O. `[Wall]` includes these costs for the current
 invocation through final model export. `--train-metrics N` scores the first N
 presentations of each evaluated epoch using that epoch's EMA and reports
-`[Train]`, independently of the held-out `[Valid]` split. The latter reports
+`[Train]`, independently of the held-out `[Valid]` split. Epoch zero scores
+the same prefix of the first draw before any optimizer step. `[Valid]` reports
 EMA RMSE and MAE in meV/atom,
 meV/Å and meV/Å³, with counts of energy labels and force/stress components;
 `nan` with a zero count means absent labels. Pressure and shear are RMSE in
@@ -207,6 +208,60 @@ For a reduced sampler comparison on the same smoke TRAIN files, seed 42,
 both the native Gate 1 sampler and F3R returned `fe5df0b475e02a54`,
 `79c0e5907d26c7d1`, `52563fce0fee92b3` for epochs 1–3. This checks the
 low-force boundary and replay order, not the full reference exposure.
+
+### Two-frame TRAIN learnability diagnostic
+
+Fixed full-width arms, five species, one TRAIN example per head, no held-out
+scoring, no intermediate snapshots or model selection. Use the smoke files
+hashed above. These are zero-based examples 7 (MatPES `mp-1185409`) and 12
+(OMat24 `agm005789921_ABC3_5112_spg46_4_0_rattled-500-subsampled_fwthjg`).
+Under the same guard, with LoupMD `3f17017fcc`:
+
+```sh
+sed -n '98,103p;103q' "$TRAIN/smoke-matpes.xyz" > fit-matpes.xyz
+sed -n '194,205p;205q' "$TRAIN/smoke-omat24.xyz" > fit-omat24.xyz
+for arm in R1 R6; do
+  build/f3r_train --arm "$arm" --train-head matpes=fit-matpes.xyz \
+    --train-head omat24=fit-omat24.xyz --epochs 32 --batch 2 --microbatch 2 \
+    --seed 42 --draw-seed 42 --lr .003 --lr-final .0001 --force-sites 12 \
+    --wE 1 --wF 20 --wS 100 --soap-center --soap-refresh 32 --ema .98 \
+    --eval-every 8 --train-metrics 2 --timing --save-ema "fit-$arm.f3r"
+done
+```
+
+Both completed 32 updates (64 frame presentations, 448 atoms, 12,416 edges)
+on guarded `leto`, supervision `d52b63f13661132c`. `[Work]` records the
+live loss **before** each update. Both spiked at update 3, despite no
+reported excess SOAP steps. Peak gradient norms were 952.47 and 1013.44
+respectively. The EMA force errors initially rose on MatPES; neither final
+OMat24 stress error improved. This diagnostic tests whether the trainer can
+fit its inputs, not which arm to choose or how well it generalizes.
+
+| Arm | Parameters | Live loss 1 → 3 → 32 | Final EMA loss¹ | Training / invocation (s) |
+|---|---:|---|---:|---:|
+| R1 | 2,447,248 | 6.26966 → 132.633 → 0.073020 | 0.066645 | 0.641 / 1.269 |
+| R6 | 2,663,584 | 7.74823 → 149.115 → 0.063405 | 0.054438 | 3.476 / 4.215 |
+
+¹ Reconstructed from each head's RMSE in eV units as the mean of
+`E² + 20 (N/12) F² + 100 S²` for N = 4 and 10. Times are single short runs.
+
+| Arm / method | E RMSE 0 → 32 | F RMSE 0 → 32 | S RMSE 0 → 32 |
+|---|---:|---:|---:|
+| R1 MatPES | 116.19 → 35.38 | 441.85 → 35.02 | 23.90 → 15.99 |
+| R1 OMat24 | 138.40 → 26.63 | 816.00 → 50.21 | 22.45 → 23.57 |
+| R6 MatPES | 185.60 → 7.52 | 455.20 → 19.03 | 25.60 → 13.06 |
+| R6 OMat24 | 254.09 → 6.76 | 913.52 → 46.98 | 20.47 → 22.91 |
+
+Units as above. SHA-256 receipts (logs include GPU preflight):
+
+| Artifact | SHA-256 |
+|---|---|
+| `fit-matpes.xyz` | `d1905ad48a6fc918e9d5234315139042a9a726bf1a18240e9a957f56472a9e87` |
+| `fit-omat24.xyz` | `4cc0c0fd20ae9e29f46d1ec83bf980fd0467657f24e89cf464566b31b340950c` |
+| `fit-R1.log` | `19165f0617e1e11428e5d6479e32be6405b9994d094b3c58b26d08f89b1d6293` |
+| `fit-R6.log` | `22f5afd8ddfd51db3d3a5056b95247fc27684cc2a6034fd452818a0be3b9d430` |
+| `fit-R1.f3r` | `991c53ab4905a497fe033cd27818f4c9b12b345dd172f45d398b37cb9d266a7c` |
+| `fit-R6.f3r` | `7444a9f5771f7a6d2a9af494194c97ad9b89d89033333eb9f6717c7992fb4b2f` |
 
 ### Sources
 

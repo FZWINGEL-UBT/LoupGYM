@@ -105,6 +105,11 @@ void run(const Options& o) {
         int epoch=1+p.step/steps, offset=(p.step%steps)*s.batch;
         if (!offset) { draw.draw(); p.loss=0; }
         announce(draw,epoch);
+        if (!p.step && o.train_metrics) {
+            if (o.timing) p.seconds+=std::chrono::duration<double>(Clock::now()-start).count();
+            evaluate(engine,batches,data,opt.ema.p,sums,0,o.timing,draw.order.data(),o.train_metrics);
+            start=Clock::now();
+        }
         loss.put(&p.loss);
         while (offset<draw.count) {
             const int batch=std::min(s.batch,draw.count-offset);
