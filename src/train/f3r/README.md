@@ -209,6 +209,34 @@ both the native Gate 1 sampler and F3R returned `fe5df0b475e02a54`,
 `79c0e5907d26c7d1`, `52563fce0fee92b3` for epochs 1–3. This checks the
 low-force boundary and replay order, not the full reference exposure.
 
+### Matched three-update integration check
+
+Using LoupGYM `7f160518f1` (includes epoch-zero TRAIN evaluation), rebuild
+against each pinned LoupMD revision and repeat the `fit --save-state ...`
+invocation above, with distinct outputs. Guarded `leto`, cached first then
+joint, no compute PIDs at either preflight. Same supervision
+`9a4e402d744f1cee`, recipe `f067a800d1fae010`, draw `3a107a2112915fad`,
+90 atoms and 5,240 directed edges in both runs.
+
+| LoupMD | Train (s) | s/update | Invocation (s) | Epoch loss |
+|---|---:|---:|---:|---:|
+| Cached `3f17017fcc` | 1.065305 | 0.355102 | 6.248212 | 45.31346 |
+| Joint `147c62d50f` | 0.430257 | 0.143419 | 4.290598 | 45.50039 |
+
+One short ordered pair, not a mirrored throughput benchmark. The joint
+invocation followed a warm GPU; do not extrapolate to production batches or
+interpret independently trained EMAs as numerical equivalence checks.
+Final validation E/F/S RMSE (units above) changed from 997.47/737.05/123.67
+to 999.21/740.39/119.53 on MatPES and from 741.82/2963.29/65.81 to
+735.16/2971.50/65.90 on OMat24.
+
+| Artifact | SHA-256 |
+|---|---|
+| `cached.f3r` | `921c061c463522a578f891497c035b37db8ce4c257de48beb5c657897698a3a7` |
+| `integrated.f3r` | `5537849cbd756439de87092fed565b33c4afe4aedcfe05db6dc699a3f22ea50a` |
+| `cached.log` | `b6d39dd9a54d402dc88d5a5f870628df626e24f674185ab3d422a8a58fac7bed` |
+| `integrated.log` | `3acd8a231841a244e3bbde5c4809c30663aa47d703e6e92fe70e6f64b257fa0a` |
+
 ### Two-frame TRAIN learnability diagnostic
 
 Fixed full-width arms, five species, one TRAIN example per head, no held-out
