@@ -88,7 +88,7 @@ struct Dataset {
                 auto& h = supervision;
                 h.add(f.head_name); h.add(f.weight); h.add(f.cell); h.add(f.pbc);
                 h.add(f.Z); h.add(f.pos); h.add(f.has_E); h.add(f.E);
-                h.add(f.F); h.add(f.has_S); h.add(f.S);
+                h.add(f.has_F); h.add(f.F); h.add(f.has_S); h.add(f.S);
             }
             if (training && !s.paired_head.empty()) {
                 pair_length.resize(dst.size()+frames.size());
