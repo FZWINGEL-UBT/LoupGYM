@@ -36,7 +36,11 @@ have separate seeds. The default LR is .001; specify .003 explicitly for the
 matched recipe. Gradient accumulation preserves the effective `--batch` and
 the final partial update divides by its actual structure count. `[Timing]`
 measures completed training intervals, including upload, excluding validation,
-setup and checkpoint I/O. `[Valid]` reports EMA RMSE and MAE in meV/atom,
+setup and checkpoint I/O. `[Wall]` includes these costs for the current
+invocation through final model export. `--train-metrics N` scores the first N
+presentations of each evaluated epoch using that epoch's EMA and reports
+`[Train]`, independently of the held-out `[Valid]` split. The latter reports
+EMA RMSE and MAE in meV/atom,
 meV/Å and meV/Å³, with counts of energy labels and force/stress components;
 `nan` with a zero count means absent labels. Pressure and shear are RMSE in
 meV/Å³. No validation-based selection replaces the last EMA.
@@ -52,30 +56,40 @@ independent components and force the squared vector error divided by `3N`.
 `--force-sites` replaces N with a fixed denominator for training only.
 `--force-huber D` applies vector pseudo-Huber at site RMS scale D.
 
-For differential response, give `--paired-forces NAME=delta` with a separate
-head containing adjacent +/- displacement frames. Both must have identical
+For differential response, use `--paired-head PBEsol=pairs.xyz` for a separate
+method containing adjacent +/- displacement frames. The default is `--pair-mode delta`.
+Force-only heads get zero E0 and never contribute energy or stress supervision.
+Both members of a doublet must have identical
 ordered species, lattice, PBC and weight, with one site displaced. Use even
 batch and microbatch, full epochs and no quota sampling. The force residual is
 `(error_plus - error_minus) / separation` (eV/Å²), allowing different scales
 per doublet. `--pair-weight` multiplies its squared loss; `--pair-center-weight`
-adds squared mean error. Use `NAME=absolute` for identical grouping with
+adds squared mean error. Use `--pair-mode absolute` for identical grouping with
 ordinary force supervision. Validation always uses absolute errors.
+
+`[CSR]` reports resident host neighbor storage for both splits. A 32-bit
+entry encodes the local neighbor and three integer image shifts wherever it
+reconstructs the exact original displacement. Large indices, extreme images
+and non-exact reconstructions keep the uncompressed coordinates for that frame.
 
 ## Restart and checks
 
 Use `--stop-after K` to pause at **absolute** optimizer step K. Keep the
 original total schedule and training inputs, remove that stop and add
-`--resume state.bin`. The file includes live and EMA weights, SOAP bases,
+`--resume state.bin`. To retain intermediate snapshots while continuing,
+use `--save-every K --save-state 'state-{step}.bin'`; `{step}` expands to
+the completed update count. The file includes live and EMA weights, SOAP bases,
 covariances and moments, Adam state, step, counters, RNG and current
 permutations. Incompatible recipes or labels and truncated/corrupt states are
 rejected. Only `--save-ema` writes the inference format, at schedule completion.
 CUDA atomic reductions can differ between executions, so exact saved state does
 not imply bitwise identical independent fits.
 
-Build `make build/test_sampler build/test_loss build/test_soap`. The first
-two test host-side quotas, pair grouping and loss derivatives. Run
-`build/test_soap` only with GPU reservation; it compares a wide strided
-matrix against separately packed tiles across a basis refresh.
+Build `make build/test_sampler build/test_loss build/test_soap build/test_restart`.
+The first two test host-side quotas, pair grouping and loss derivatives.
+Run `build/test_soap` and `build/test_restart` only with GPU reservation.
+They compare a wide strided matrix against separately packed tiles and check
+exact continuation across a refresh and epoch change with fixed gradients.
 
 | Source | Use |
 |---|---|

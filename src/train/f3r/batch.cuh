@@ -1,6 +1,7 @@
 #pragma once
 #include "optimizer.cuh"
 #include "loss.cuh"
+#include "images.hpp"
 
 namespace gym {
 struct Capacity {
@@ -14,6 +15,7 @@ struct Capacity {
 inline Capacity prepare(Dataset& data, const Options& o, double cutoff) {
     const loup_f_g1::ZblTable core(2,data.vocab);
     int atoms=0, edges=1;
+    size_t resident=0, raw_edges=0, packed=0;
     bool active=false;
     for (auto* split:{&data.train,&data.valid}) {
         const bool fit=split==&data.train;
@@ -27,15 +29,23 @@ inline Capacity prepare(Dataset& data, const Options& o, double cutoff) {
                     loup_f_g1::precompute_frame_zbl(f,core);
                     std::vector<double>().swap(f.F_zbl);
                 }
+                compact_images(f);
             }
             return std::string{};
         });
         for (auto& f:*split) {
             atoms=std::max(atoms,f.n);
             edges=std::max(edges,int(f.csr1.col.size()));
+            const auto& el=f.csr1;
+            raw_edges+=el.col.size();
+            if (el.dx.empty()) packed+=el.col.size();
+            resident+=(el.row.capacity()+el.col.capacity())*sizeof(int)
+                     +(el.dx.capacity()+el.dy.capacity()+el.dz.capacity())*sizeof(double);
             if (fit) active |= (f.has_E && o.loss.energy) || (f.has_F && o.loss.force) || (f.has_S && o.loss.stress);
         }
     }
+    std::printf("[CSR] edges=%zu packed=%zu resident_bytes=%zu unpacked_edge_bytes=%zu\n",
+                raw_edges,packed,resident,raw_edges*(sizeof(int)+3*sizeof(double)));
     require(active,"no labels for active training objectives");
     loup_f_g1::fit_per_head_e0(data.train,data.vocab);
     // Avoid provisioning microbatch * largest outlier. Pack fewer structures
@@ -119,11 +129,16 @@ struct Batches {
             for (int i=0;i<f.n;++i) {
                 h.row[atom+i]=edge;
                 for (int e=el.row[i];e<el.row[i+1];++e,++edge) {
-                    int j=el.col[e];
-                    h.col[edge]=atom+j;
-                    h.image[3*edge]=el.dx[e]-(f.pos[3*j]-f.pos[3*i]);
-                    h.image[3*edge+1]=el.dy[e]-(f.pos[3*j+1]-f.pos[3*i+1]);
-                    h.image[3*edge+2]=el.dz[e]-(f.pos[3*j+2]-f.pos[3*i+2]);
+                    const int j=el.col[e];
+                    if (el.dx.empty()) {
+                        h.col[edge]=atom+(j&65535);
+                        image_vector(f,j,h.image+3*edge);
+                    } else {
+                        h.col[edge]=atom+j;
+                        h.image[3*edge]=el.dx[e]-(f.pos[3*j]-f.pos[3*i]);
+                        h.image[3*edge+1]=el.dy[e]-(f.pos[3*j+1]-f.pos[3*i+1]);
+                        h.image[3*edge+2]=el.dz[e]-(f.pos[3*j+2]-f.pos[3*i+2]);
+                    }
                 }
             }
             atom+=f.n;

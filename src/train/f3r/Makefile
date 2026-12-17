@@ -19,7 +19,7 @@ build/f3r_train: build/train.o build/engine.o
 
 -include build/train.d build/engine.d
 
-build/test_soap: test_soap.cu build/engine.o optimizer.cuh options.hpp sampler.hpp | build
+build/test_%: test_%.cu build/engine.o optimizer.cuh restart.cuh options.hpp sampler.hpp | build
 	$(NVCC) $(FLAGS) $< build/engine.o -ldl -o $@
 
 build/test_loss: test_loss.cu loss.cuh options.hpp sampler.hpp $(ENGINE)/engine.cuh $(COMMON)/extxyz_dataset.hpp | build
@@ -28,5 +28,5 @@ build/test_loss: test_loss.cu loss.cuh options.hpp sampler.hpp $(ENGINE)/engine.
 build:
 	mkdir -p $@
 
-build/test_sampler: test_sampler.cu sampler.hpp $(COMMON)/extxyz_dataset.hpp | build
+build/test_sampler: test_sampler.cu images.hpp sampler.hpp $(COMMON)/extxyz_dataset.hpp | build
 	$(NVCC) $(FLAGS) $< -o $@

@@ -7,14 +7,16 @@ namespace gym {
 using Clock=std::chrono::steady_clock;
 using Engine=f3r::Engine<float>;
 
-void validate(Engine& engine, Batches& batches, const Dataset& data, const float* ema,
-              Device<Metrics>& sums, int epoch, bool timing) {
-    if (data.valid.empty()) return;
+void evaluate(Engine& engine, Batches& batches, const Dataset& data, const float* ema,
+              Device<Metrics>& sums, int epoch, bool timing, const int* ids=nullptr, int count=0) {
+    if (!ids) count=int(data.valid.size());
+    if (!count) return;
+    const char* tag=ids ? "Train" : "Valid";
     auto start=Clock::now();
     sums.clear();
-    for (int i=0; i<int(data.valid.size());) {
-        // Unlike training, validation is unweighted and always uses absolute forces.
-        auto b=batches.upload(data.valid.data()+i,nullptr,int(data.valid.size())-i,nullptr);
+    for (int i=0; i<count;) {
+        // Metrics are unweighted and always use absolute forces.
+        auto b=batches.upload(ids ? data.train.data() : data.valid.data()+i,ids ? ids+i : nullptr,count-i,nullptr);
         engine.evaluate(b.g,ema,b.pred);
         error_sums<<<(b.g.n+127)/128,128>>>(b.g,b.labels,b.ref,b.pred,sums.p);
         i+=b.g.frames;
@@ -26,12 +28,12 @@ void validate(Engine& engine, Batches& batches, const Dataset& data, const float
         if (!m.e.count && !m.f.count && !m.s.count) continue;
         for (auto v:{m.e,m.f,m.s,m.pressure,m.shear})
             require(std::isfinite(v.sum2) && std::isfinite(v.absolute),"non-finite validation residuals");
-        std::printf("[Valid] epoch=%d head=%s E=%.9g F=%.9g S=%.9g E_mae=%.9g F_mae=%.9g S_mae=%.9g "
-                    "pressure=%.9g shear=%.9g nE=%.0f nF=%.0f nS=%.0f\n",epoch,data.vocab.head_names[h].c_str(),
+        std::printf("[%s] epoch=%d head=%s E=%.9g F=%.9g S=%.9g E_mae=%.9g F_mae=%.9g S_mae=%.9g "
+                    "pressure=%.9g shear=%.9g nE=%.0f nF=%.0f nS=%.0f\n",tag,epoch,data.vocab.head_names[h].c_str(),
                     m.e.rmse(),m.f.rmse(),m.s.rmse(),m.e.mae(),m.f.mae(),m.s.mae(),m.pressure.rmse(),m.shear.rmse(),
                     m.e.count,m.f.count,m.s.count);
     }
-    if (timing) std::printf("[ValidationTime] epoch=%d seconds=%.6f\n",epoch,
+    if (timing) std::printf("[ValidationTime] epoch=%d split=%s seconds=%.6f\n",epoch,tag,
                            std::chrono::duration<double>(Clock::now()-start).count());
 }
 
@@ -40,6 +42,7 @@ void announce(const Sampler& draw,int epoch) {
 }
 
 void run(const Options& o) {
+    const auto wall_start=Clock::now();
     Dataset data;
     data.read(o.train,true,o.sampling,o.threads);
     data.read(o.valid,false,o.sampling,o.threads);
@@ -50,6 +53,7 @@ void run(const Options& o) {
                 s.batch,o.micro,o.lr,o.final_lr,o.ema,o.refresh,o.loss.energy,o.loss.force,o.loss.stress,
                 o.loss.sites,data.supervision.hash);
     Sampler draw(data,s,o.draw_seed);
+    require(o.train_metrics<=draw.count,"--train-metrics exceeds epoch");
     const int steps=1+(draw.count-1)/s.batch;
     require(o.epochs<=INT_MAX/steps,"schedule exceeds optimizer step range");
     const int total=steps*o.epochs;
@@ -70,6 +74,14 @@ void run(const Options& o) {
     c.species=data.vocab.sp_z; c.heads=data.vocab.head_names;
     auto capacity=prepare(data,o,c.cutoff);
     c.e0=data.vocab.e0;
+    if (!s.paired_head.empty()) {
+        auto first=c.e0.begin()+c.head(s.paired_head)*c.species.size();
+        double maximum=0;
+        for (size_t j=0;j<c.species.size();++j) maximum=std::max(maximum,std::abs(first[j]));
+        const auto pairs=std::count_if(data.pair_length.begin(),data.pair_length.end(),[](double x){return x>0;});
+        std::printf("[Pairs] head=%s mode=%s pairs=%zu max_abs_e0=%.9g\n",s.paired_head.c_str(),
+                    o.loss.pair ? "delta" : "absolute",size_t(pairs),maximum);
+    }
     f3r::Layout layout(c);
     uint64_t signature=recipe(o,data,c,layout);
     std::printf("[Model] species=%zu heads=%zu params=%d max_atoms=%d max_edges=%d recipe=%016" PRIx64 "\n",
@@ -86,7 +98,7 @@ void run(const Options& o) {
         std::printf("[Resume] updates=%d structures=%" PRIu64 "\n",p.step,p.structures);
     } else {
         opt.initialize(layout,o.seed);
-        validate(engine,batches,data,opt.ema.p,sums,0,o.timing);
+        evaluate(engine,batches,data,opt.ema.p,sums,0,o.timing);
     }
     auto start=Clock::now();
     while (p.step<total) {
@@ -122,17 +134,32 @@ void run(const Options& o) {
                 std::printf("[Work] epoch=%d updates=%d structures=%" PRIu64 " atoms=%" PRIu64 " edges=%" PRIu64
                             " loss=%.10g lr=%.10g complete=%d\n",epoch,p.step,p.structures,p.atoms,p.edges,
                             p.loss/(1+(offset-1)/s.batch),lr,int(boundary));
-                if (o.timing) std::printf("[Timing] train_seconds=%.6f structures_per_s=%.6f\n",p.seconds,p.structures/p.seconds);
+                if (o.timing) std::printf("[Timing] train_seconds=%.6f structures_per_s=%.6f seconds_per_update=%.6f\n",
+                                          p.seconds,p.structures/p.seconds,p.seconds/p.step);
             }
-            if (checkpoint) Restart(o.state,false,signature,p,draw,opt);
-            if (boundary && (epoch==1 || epoch%o.eval_every==0 || final))
-                validate(engine,batches,data,opt.ema.p,sums,epoch,o.timing);
-            if (pause) { std::printf("[Paused] updates=%d state=%s\n",p.step,o.state.c_str()); return; }
+            std::string snapshot;
+            if (checkpoint) {
+                snapshot=o.state;
+                const auto pos=snapshot.find("{step}");
+                if (pos!=std::string::npos) snapshot.replace(pos,6,std::to_string(p.step));
+                require(snapshot!=o.save,"restart path conflicts with inference model");
+                for (const auto* inputs:{&o.train,&o.valid}) for (const auto& input:*inputs)
+                    require(snapshot!=input.path,"restart path conflicts with training or validation data");
+                Restart(snapshot,false,signature,p,draw,opt);
+                std::printf("[Snapshot] updates=%d path=%s\n",p.step,snapshot.c_str());
+            }
+            if (boundary && (epoch==1 || epoch%o.eval_every==0 || final)) {
+                if (o.train_metrics)
+                    evaluate(engine,batches,data,opt.ema.p,sums,epoch,o.timing,draw.order.data(),o.train_metrics);
+                evaluate(engine,batches,data,opt.ema.p,sums,epoch,o.timing);
+            }
+            if (pause) { std::printf("[Paused] updates=%d state=%s\n",p.step,snapshot.c_str()); return; }
             start=Clock::now();
         }
     }
     opt.export_ema(c,o.save);
     std::printf("[EMA] updates=%d path=%s\n",p.step,o.save.c_str());
+    if (o.timing) std::printf("[Wall] invocation_seconds=%.6f\n",std::chrono::duration<double>(Clock::now()-wall_start).count());
 }
 } // namespace gym
 

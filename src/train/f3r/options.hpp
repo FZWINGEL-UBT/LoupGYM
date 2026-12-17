@@ -14,7 +14,7 @@ struct Options {
     std::vector<Source> train, valid;
     std::string resume, save, state;
     int arm=6, epochs=12, micro=16, seed=42, draw_seed=42, threads=1;
-    int stop=0, save_every=0, refresh=32, eval_every=1;
+    int stop=0, save_every=0, refresh=32, eval_every=1, train_metrics=0;
     double lr=.001, final_lr=.0001, ema=.98;
     bool narrow=false, timing=false, draw_only=false;
 
@@ -23,9 +23,9 @@ struct Options {
                   "  [--arm R1..R6] [--narrow] [--epochs 12] [--batch 256] [--microbatch 16]\n"
                   "  [--lr .001] [--lr-final .0001] [--ema .98] [--soap-refresh 32]\n"
                   "  [--wE 1] [--wF 20] [--wS 100] [--force-sites N] [--force-huber D]\n"
-                  "  [--paired-forces HEAD=delta|absolute] [--pair-weight 1] [--pair-center-weight 0]\n"
+                  "  [--paired-head NAME=XYZ] [--pair-mode delta|absolute] [--pair-weight 1] [--pair-center-weight 0]\n"
                   "  [--epoch-samples 1048576 --balance-low matpes=65536 --protect-tail omat24=229325]\n"
-                  "  [--seed 42] [--draw-seed N] [--data-threads N] [--timing] [--eval-every N]\n"
+                  "  [--seed 42] [--draw-seed N] [--data-threads N] [--timing] [--eval-every N] [--train-metrics N]\n"
                   "  [--save-state FILE] [--save-every STEPS] [--resume FILE] [--stop-after STEPS]\n"
                   "  [--draw-only]  Print planned epoch hashes without initializing CUDA or fitting.\n"
                   "Repeat head options in dataset order. --stop-after is absolute; keep --epochs fixed on restart.");
@@ -71,14 +71,18 @@ struct Options {
             else if (key=="--data-threads") threads=number();
             else if (key=="--epochs") epochs=number();
             else if (key=="--eval-every") eval_every=number();
+            else if (key=="--train-metrics") train_metrics=number();
             else if (key=="--batch") s.batch=number();
             else if (key=="--microbatch") micro=number();
             else if (key=="--epoch-samples") s.samples=number();
             else if (key=="--balance-low") { s.low_head=split(); s.replay=number(); }
             else if (key=="--protect-tail") { s.tail_head=split(); s.protect=number(); }
-            else if (key=="--paired-forces") {
-                s.paired_head=split(); absolute=value=="absolute";
-                require(absolute || value=="delta", "expected HEAD=delta or HEAD=absolute");
+            else if (key=="--paired-head") {
+                s.paired_head=split();
+                train.push_back({s.paired_head,value});
+            } else if (key=="--pair-mode") {
+                absolute=value=="absolute";
+                require(absolute || value=="delta", "expected delta or absolute");
             } else if (key=="--pair-weight") loss.pair=real();
             else if (key=="--pair-center-weight") loss.center=real();
             else if (key=="--force-huber") loss.huber=real();
@@ -111,6 +115,12 @@ struct Options {
             require(file.path!=save && file.path!=state, "output would overwrite input data");
         require(loss.pair>0 && (loss.energy || loss.force || loss.stress), "invalid loss weights");
         require(s.paired_head.empty() || (micro%2==0 && loss.force), "pairs require even microbatch and nonzero wF");
+        require(!seen.count("--pair-mode") || !s.paired_head.empty(), "--pair-mode requires --paired-head");
+        if (!s.paired_head.empty()) {
+            int matched=0;
+            for (const auto& file:train) matched+=file.head==s.paired_head;
+            require(matched==1, "paired head must be distinct from ordinary training heads");
+        }
         require((!seen.count("--pair-weight") && !seen.count("--pair-center-weight")) ||
                 (!s.paired_head.empty() && !absolute), "pair weights require delta mode");
         if (absolute) loss.pair=0;

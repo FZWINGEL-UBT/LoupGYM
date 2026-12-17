@@ -1,4 +1,4 @@
-#include "sampler.hpp"
+#include "images.hpp"
 #include <cassert>
 #include <set>
 using namespace gym;
@@ -36,5 +36,24 @@ int main() {
             assert(k<7 && !(k%2) && pairs.order[k+1]==i+1);
         }
     }
-    std::puts("PASS: low-force boundary, relative protection, budget rejection, intact doublets");
+    Frame f;
+    f.n=2; f.cell[0]=4.; f.cell[1]=.5;
+    f.pos={0,0,0,7.625,.5,0};
+    loup_f_g1::build_frame_csr(f,5.,f.csr1);
+    auto src=f.csr1;
+    compact_images(f);
+    assert(!src.col.empty() && f.csr1.dx.empty());
+    for (int i=0;i<2;++i) for (int e=src.row[i];e<src.row[i+1];++e) {
+        int code=f.csr1.col[e],j=code&65535;
+        double image[3];
+        image_vector(f,code,image);
+        assert(src.col[e]==j && f.pos[j*3]-f.pos[i*3]+image[0]==src.dx[e]);
+        assert(f.pos[j*3+1]-f.pos[i*3+1]+image[1]==src.dy[e]);
+    }
+    f.pos[3]+=4*32; f.pos[4]+=.5*32;
+    loup_f_g1::build_frame_csr(f,5.,f.csr1);
+    src=f.csr1;
+    compact_images(f);
+    assert(src.col==f.csr1.col && src.dx==f.csr1.dx);
+    std::puts("PASS: replay boundaries, intact doublets, periodic images and distant unwrapped fallback");
 }
