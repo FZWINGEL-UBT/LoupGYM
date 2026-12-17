@@ -31,6 +31,7 @@ struct Options {
                   "Repeat head options in dataset order. --stop-after is absolute; keep --epochs fixed on restart.");
     }
 
+    Options()=default;
     Options(int argc, char** argv) {
         auto& s=sampling;
         std::set<std::string> seen;
