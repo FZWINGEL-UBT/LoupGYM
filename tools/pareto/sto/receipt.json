@@ -1,0 +1,833 @@
+{
+  "nfs": "/mnt/homes/zwingel/pareto_dec17/sto",
+  "host": "leeloo",
+  "gpu": "RTX 4000 Ada",
+  "driver": "595.99.02",
+  "source": "LoupMD-fasttiers 4f467a64902abefd2fe9e70c0331d79db944f2e1 + snapshot hashes in build.sha256",
+  "units": "meV/Angstrom, meV/atom, meV/Angstrom^3; ns/atom-step; force_max_ref_eV in eV/Angstrom",
+  "train": {
+    "c16b_e96_s1": {
+      "params": 6048,
+      "valid_F": 14.084942,
+      "valid_E": 0.057102,
+      "valid_S": 0.207373,
+      "train_s": 18.92157,
+      "sha256": "1b4cd10fd1d96f38f4e3c441a9fb084817656db95c6766e8b140ec1b3dec8d6c"
+    },
+    "c16f_e384_s1": {
+      "params": 5754,
+      "valid_F": 12.365572,
+      "valid_E": 0.0837,
+      "valid_S": 0.145259,
+      "train_s": 96.006713,
+      "sha256": "53c3924c47351dc55ecc54c98e92d65417a2ae22585abb082f3eb6890d99df0b"
+    },
+    "c16f_e96_s1": {
+      "params": 5754,
+      "valid_F": 13.971725,
+      "valid_E": 0.059758,
+      "valid_S": 0.202905,
+      "train_s": 23.990755,
+      "sha256": "83be8716e5aa640b4af3a89d747728db6cb09d865010124df41a3703d38c7f04"
+    },
+    "c16s_e512_s1": {
+      "params": 6066,
+      "valid_F": 11.993887,
+      "valid_E": 0.052939,
+      "valid_S": 0.145753,
+      "train_s": 125.803271,
+      "sha256": "b121d923a93c018a21f95c69efde322f4e95011323c4c2e74cf2d78d581c02fb"
+    },
+    "c16s_e96_s1": {
+      "params": 6066,
+      "valid_F": 13.76645,
+      "valid_E": 0.066064,
+      "valid_S": 0.143529,
+      "train_s": 23.545378,
+      "sha256": "09f628dc475e4d65d2b1c9be8ef67774a6cd49e119b8f6be8bf1ab85b3c618a6"
+    },
+    "c16t_e96_s1": {
+      "params": 6138,
+      "valid_F": 13.384664,
+      "valid_E": 0.057432,
+      "valid_S": 0.204841,
+      "train_s": 24.877288,
+      "sha256": "1882bcc7e1bac9515a9c2a671f61092947c1be79552e514c243fd13af1698e59"
+    },
+    "d1e_e96_s1": {
+      "params": 1982,
+      "valid_F": 22.220988,
+      "valid_E": 0.140918,
+      "valid_S": 0.163277,
+      "train_s": 23.692245,
+      "sha256": "9d5fb1263e1b85b93d9eff3f3766645454bd298b9ce4832540c5ea8183a599a0"
+    },
+    "d1r_e96_s1": {
+      "params": 2196,
+      "valid_F": 25.102843,
+      "valid_E": 0.188794,
+      "valid_S": 0.45293,
+      "train_s": 37.153567,
+      "sha256": "67fd4efcb79dab2b04492c03499999594e7febf36a6f92a5f7903b0d10b73f2d"
+    },
+    "d1t_e480_s1": {
+      "params": 1628,
+      "valid_F": 19.265547,
+      "valid_E": 0.098206,
+      "valid_S": 0.258914,
+      "train_s": 111.443187,
+      "sha256": "31bee4fc5f31d68d563a5441bcc70b55e131e0e1e5d00814128e4afb7f3a85a4"
+    },
+    "d1x_e96_s1": {
+      "params": 1556,
+      "valid_F": 23.453965,
+      "valid_E": 0.169826,
+      "valid_S": 0.398057,
+      "train_s": 22.379279,
+      "sha256": "d591444e2d8a62ed57eb27c98a78136c37b580998ababb3d9609ade131f4755a"
+    },
+    "d2e_e96_s1": {
+      "params": 3112,
+      "valid_F": 16.248344,
+      "valid_E": 0.057936,
+      "valid_S": 0.166961,
+      "train_s": 28.149181,
+      "sha256": "8c675e7e1d305ea33e209024457d1f40f72469699b5deadd814a4aa16f149aba"
+    },
+    "d2h_e96_s1": {
+      "params": 2562,
+      "valid_F": 17.844477,
+      "valid_E": 0.059811,
+      "valid_S": 0.203016,
+      "train_s": 25.685751,
+      "sha256": "613dba1c00351305c51f556fa05235d4b639e898a2d8918429dda06185ec14b1"
+    },
+    "d2n_e96_s1": {
+      "params": 3458,
+      "valid_F": 15.406941,
+      "valid_E": 0.136611,
+      "valid_S": 0.224612,
+      "train_s": 40.61964,
+      "sha256": "07a459cba9189e05ff3b1e47654d0b8593a3e9fde7a14ad7d4f11394281f1231"
+    },
+    "d2q_e96_s1": {
+      "params": 2900,
+      "valid_F": 17.177993,
+      "valid_E": 0.085619,
+      "valid_S": 0.165031,
+      "train_s": 82.34304,
+      "sha256": "721b632fd22dca91dcd7732e7976ff1becb5b54f7101e46e5caf263f071c3818"
+    },
+    "d2r_e96_s1": {
+      "params": 2882,
+      "valid_F": 18.257352,
+      "valid_E": 0.143788,
+      "valid_S": 0.229127,
+      "train_s": 49.391922,
+      "sha256": "e7acd2186122be20cb7630315e2913e3f2afc4c05c0cda4eb6a4035615e93c06"
+    },
+    "d2t_e96_s1": {
+      "params": 2634,
+      "valid_F": 17.016294,
+      "valid_E": 0.121577,
+      "valid_S": 0.157677,
+      "train_s": 26.445433,
+      "sha256": "b49976a9567950d01bed3341319cf6030011cdb8524bd69c85ae8560cf330465"
+    },
+    "d2x_e96_s1": {
+      "params": 2324,
+      "valid_F": 16.419069,
+      "valid_E": 0.137886,
+      "valid_S": 0.270598,
+      "train_s": 35.644324,
+      "sha256": "0850375fd9003e553ed98c135c03999c1b9ce9995267ad2d4651e506d139ba14"
+    }
+  },
+  "speed_screen_240": {
+    "s14n12": 16.7217,
+    "s22n36": 11.511,
+    "s20n40": 15.661,
+    "s22n42": 15.3421,
+    "d2x_e96_s1": 15.8203,
+    "d2r_e96_s1": 17.093,
+    "d1x_e96_s1": 11.6205,
+    "d2h_e96_s1": 14.4149,
+    "d2e_e96_s1": 16.3009,
+    "d1e_e96_s1": 12.6163,
+    "c16b_e96_s1": 16.1348,
+    "c16s_e96_s1": 16.1684,
+    "d1t_e480_s1": 11.3005,
+    "c16f_e384_s1": 16.3232,
+    "c16f_e96_s1": 16.3092,
+    "c16t_e96_s1": 16.5817,
+    "d2t_e96_s1": 14.7362
+  },
+  "pairs": {
+    "pace": {
+      "data": {
+        "s22n36": {
+          "ns": [
+            11.5067,
+            11.5022,
+            11.5167,
+            11.5135
+          ],
+          "mean": 11.509775000000001,
+          "abba_baab_means": [
+            11.50445,
+            11.5151
+          ]
+        },
+        "d1t_e480_s1": {
+          "ns": [
+            11.2523,
+            11.2753,
+            11.2749,
+            11.2671
+          ],
+          "mean": 11.2674,
+          "abba_baab_means": [
+            11.2638,
+            11.271
+          ]
+        }
+      },
+      "order": [
+        "s22n36",
+        "d1t_e480_s1",
+        "d1t_e480_s1",
+        "s22n36",
+        "d1t_e480_s1",
+        "s22n36",
+        "s22n36",
+        "d1t_e480_s1"
+      ],
+      "initial_clients": 0,
+      "clocks": {
+        "sm_mhz": 2370.0,
+        "watts": 127.85499999999999
+      },
+      "steps": 1500,
+      "N": 320000,
+      "temperatures": [
+        440.71,
+        440.98,
+        440.96,
+        440.74,
+        440.94,
+        440.72,
+        440.71,
+        440.95
+      ]
+    },
+    "quality": {
+      "data": {
+        "s14n12": {
+          "ns": [
+            16.7885,
+            16.8045,
+            16.8187,
+            16.8297
+          ],
+          "mean": 16.81035,
+          "abba_baab_means": [
+            16.7965,
+            16.824199999999998
+          ]
+        },
+        "c16s_e512_s1": {
+          "ns": [
+            16.2309,
+            16.2363,
+            16.2298,
+            16.2472
+          ],
+          "mean": 16.23605,
+          "abba_baab_means": [
+            16.2336,
+            16.238500000000002
+          ]
+        }
+      },
+      "order": [
+        "s14n12",
+        "c16s_e512_s1",
+        "c16s_e512_s1",
+        "s14n12",
+        "c16s_e512_s1",
+        "s14n12",
+        "s14n12",
+        "c16s_e512_s1"
+      ],
+      "initial_clients": 0,
+      "clocks": {
+        "sm_mhz": 2220.0,
+        "watts": 127.37
+      },
+      "steps": 1500,
+      "N": 320000,
+      "temperatures": [
+        440.42,
+        440.55,
+        440.55,
+        440.43,
+        440.55,
+        440.42,
+        440.42,
+        440.55
+      ]
+    }
+  },
+  "anchors": {
+    "s14n12": {
+      "name": "s14n12",
+      "train_s": 1e-06,
+      "params": 6138,
+      "valid_F": 10.440209,
+      "valid_E": 0.04119,
+      "valid_S": 0.084627
+    },
+    "s22n36": {
+      "name": "s22n36",
+      "train_s": 1e-06,
+      "params": 1556,
+      "valid_F": 18.396566,
+      "valid_E": 0.138575,
+      "valid_S": 0.181987
+    },
+    "s20n40": {
+      "name": "s20n40",
+      "train_s": 1e-06,
+      "params": 2562,
+      "valid_F": 12.290881,
+      "valid_E": 0.058511,
+      "valid_S": 0.128611
+    },
+    "s22n42": {
+      "name": "s22n42",
+      "train_s": 1e-06,
+      "params": 2324,
+      "valid_F": 13.036941,
+      "valid_E": 0.125552,
+      "valid_S": 0.17927
+    }
+  },
+  "checks": {
+    "c16f_e384_s1": {
+      "valid": {
+        "force_rms": 0.9079097038681713,
+        "force_signed": -0.05459381500259042,
+        "force_max": 4.209443926811218,
+        "force_max_ref_eV": 2.286700963973999,
+        "energy_per_atom": 0.000762939453125
+      },
+      "Sr-O": {
+        "force_rms": 8.966966576146753,
+        "force_signed": -0.7577796413291557,
+        "force_max": 94.512939453125,
+        "force_max_ref_eV": 225.4449462890625,
+        "energy_per_atom": 0.038909912109375,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 237.56531437073497,
+        "trainer_repulsion_eV_A": 237.56135386565816
+      },
+      "Ti-O": {
+        "force_rms": 1.0814901318323669,
+        "force_signed": -0.06367020250763744,
+        "force_max": 10.986328125,
+        "force_max_ref_eV": 459.359375,
+        "energy_per_atom": 0.003814697265625,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 461.5106187107445,
+        "trainer_repulsion_eV_A": 461.5020445556664
+      },
+      "nve": {
+        "name": "c16f_e384_s1",
+        "N": 2560,
+        "steps": 10000,
+        "dt": 1.0,
+        "u1_respa": 0,
+        "eff_inner_ns": 35.077,
+        "T0": 600.0,
+        "skin_out": 2.0,
+        "skin_l2": 0.5,
+        "skin_l1": 0.25,
+        "graph": 1,
+        "whole_md_ns": 35.077,
+        "force_skin_ns": 32.2625,
+        "integ_ns": 1.6,
+        "reb_amort_ns": 1.7382,
+        "outer_reb_ns": 28.8,
+        "inner_l2_ns": 12.4,
+        "inner_reb_ns": 9.2,
+        "n_outer": 0,
+        "n_l2": 757,
+        "n_inner": 869,
+        "e1_live_pa": 16.1,
+        "e2_live_pa": 16.1,
+        "l1_skin_ratio": 1.1181,
+        "step0_rms_mev": 0.2513,
+        "T_start": 442.76,
+        "T_end": 447.81,
+        "dE_mev_pa": 0.039
+      }
+    },
+    "d1t_e480_s1": {
+      "valid": {
+        "force_rms": 1.4122038055538766,
+        "force_signed": -0.010199878791657587,
+        "force_max": 5.299493670463562,
+        "force_max_ref_eV": 2.27347993850708,
+        "energy_per_atom": -0.030517578125
+      },
+      "Sr-O": {
+        "force_rms": 1.45104195712262,
+        "force_signed": -0.01672963020003711,
+        "force_max": 5.9750378131866455,
+        "force_max_ref_eV": 521.3621215820312,
+        "energy_per_atom": -0.037384033203125,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 686.1716375092927,
+        "trainer_repulsion_eV_A": 686.1779012995597
+      },
+      "Ti-O": {
+        "force_rms": 1.5155395545434436,
+        "force_signed": 0.018160801846534014,
+        "force_max": 9.677886962890625,
+        "force_max_ref_eV": 449.2735595703125,
+        "energy_per_atom": -0.02593994140625,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 449.88151134173745,
+        "trainer_repulsion_eV_A": 449.88214817141153
+      },
+      "nve": {
+        "name": "d1t_e480_s1",
+        "N": 2560,
+        "steps": 10000,
+        "dt": 1.0,
+        "u1_respa": 0,
+        "eff_inner_ns": 30.8152,
+        "T0": 600.0,
+        "skin_out": 2.0,
+        "skin_l2": 0.5,
+        "skin_l1": 0.25,
+        "graph": 1,
+        "whole_md_ns": 30.8152,
+        "force_skin_ns": 28.35,
+        "integ_ns": 1.6,
+        "reb_amort_ns": 1.7573,
+        "outer_reb_ns": 29.2,
+        "inner_l2_ns": 12.4,
+        "inner_reb_ns": 9.4625,
+        "n_outer": 0,
+        "n_l2": 754,
+        "n_inner": 869,
+        "e1_live_pa": 16.4,
+        "e2_live_pa": 16.4,
+        "l1_skin_ratio": 1.0719,
+        "step0_rms_mev": 0.4007,
+        "T_start": 443.91,
+        "T_end": 437.16,
+        "dE_mev_pa": 0.0065
+      }
+    },
+    "s14n12": {
+      "valid": {
+        "force_rms": 0.9383335510314211,
+        "force_signed": 0.00859251304063946,
+        "force_max": 3.5894662141799927,
+        "force_max_ref_eV": 2.286285400390625,
+        "energy_per_atom": 0.018310546875
+      },
+      "Sr-O": {
+        "force_rms": 151.21532981388629,
+        "force_signed": 9.597949297070349,
+        "force_max": 2554.8553466796875,
+        "force_max_ref_eV": 573.6299438476562,
+        "energy_per_atom": 1.4904022216796875,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 215.03952535301403,
+        "trainer_repulsion_eV_A": 211.8903149051224
+      },
+      "Ti-O": {
+        "force_rms": 2.187135669148526,
+        "force_signed": -0.05423754895067153,
+        "force_max": 36.442458629608154,
+        "force_max_ref_eV": 468.4668884277344,
+        "energy_per_atom": 0.043487548828125,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 463.45053246933145,
+        "trainer_repulsion_eV_A": 463.4615544128882
+      },
+      "nve": {
+        "name": "s14n12",
+        "N": 2560,
+        "steps": 10000,
+        "dt": 1.0,
+        "u1_respa": 0,
+        "eff_inner_ns": 36.0754,
+        "T0": 600.0,
+        "skin_out": 2.0,
+        "skin_l2": 0.5,
+        "skin_l1": 0.25,
+        "graph": 1,
+        "whole_md_ns": 36.0754,
+        "force_skin_ns": 33.5625,
+        "integ_ns": 1.6,
+        "reb_amort_ns": 1.7972,
+        "outer_reb_ns": 29.6,
+        "inner_l2_ns": 12.725,
+        "inner_reb_ns": 9.5,
+        "n_outer": 2,
+        "n_l2": 750,
+        "n_inner": 881,
+        "e1_live_pa": 16.7,
+        "e2_live_pa": 16.7,
+        "l1_skin_ratio": 1.0774,
+        "step0_rms_mev": 0.3568,
+        "T_start": 443.34,
+        "T_end": 448.61,
+        "dE_mev_pa": 0.0108
+      }
+    },
+    "s22n36": {
+      "valid": {
+        "force_rms": 1.809401732038803,
+        "force_signed": 0.100246869988041,
+        "force_max": 10.080903768539429,
+        "force_max_ref_eV": 2.3022727966308594,
+        "energy_per_atom": 0.05340576171875
+      },
+      "Sr-O": {
+        "force_rms": 1.932176572102351,
+        "force_signed": 0.08093316276548042,
+        "force_max": 21.453857421875,
+        "force_max_ref_eV": 511.4722900390625,
+        "energy_per_atom": 0.055694580078125,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 674.0501320755096,
+        "trainer_repulsion_eV_A": 674.0264354934584
+      },
+      "Ti-O": {
+        "force_rms": 1.7338288765681447,
+        "force_signed": 0.027559428356956534,
+        "force_max": 7.9770684242248535,
+        "force_max_ref_eV": 474.48394775390625,
+        "energy_per_atom": 0.0396728515625,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 475.0024905718873,
+        "trainer_repulsion_eV_A": 475.00453782749054
+      },
+      "nve": {
+        "name": "s22n36",
+        "N": 2560,
+        "steps": 10000,
+        "dt": 1.0,
+        "u1_respa": 0,
+        "eff_inner_ns": 31.1329,
+        "T0": 600.0,
+        "skin_out": 2.0,
+        "skin_l2": 0.5,
+        "skin_l1": 0.25,
+        "graph": 1,
+        "whole_md_ns": 31.1329,
+        "force_skin_ns": 28.2625,
+        "integ_ns": 1.6,
+        "reb_amort_ns": 1.7584,
+        "outer_reb_ns": 29.6,
+        "inner_l2_ns": 12.8,
+        "inner_reb_ns": 9.2,
+        "n_outer": 0,
+        "n_l2": 752,
+        "n_inner": 865,
+        "e1_live_pa": 16.7,
+        "e2_live_pa": 16.7,
+        "l1_skin_ratio": 1.0774,
+        "step0_rms_mev": 0.6891,
+        "T_start": 442.1,
+        "T_end": 436.43,
+        "dE_mev_pa": 0.0106
+      }
+    }
+  },
+  "checks2": {
+    "c16s_e512_s1": {
+      "valid": {
+        "force_rms": 0.7835699584140494,
+        "force_signed": 0.050001593687435765,
+        "force_max": 3.336489200592041,
+        "force_max_ref_eV": 2.2764651775360107,
+        "energy_per_atom": 0.064849853515625
+      },
+      "Sr-O": {
+        "force_rms": 23.496348437536756,
+        "force_signed": 1.820822132807128,
+        "force_max": 249.45449829101562,
+        "force_max_ref_eV": 574.9634399414062,
+        "energy_per_atom": -0.2532958984375,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 717.987520022912,
+        "trainer_repulsion_eV_A": 717.6846241089074
+      },
+      "Ti-O": {
+        "force_rms": 0.8975885874138567,
+        "force_signed": 0.07013040320392368,
+        "force_max": 6.866455078125,
+        "force_max_ref_eV": 456.39288330078125,
+        "energy_per_atom": 0.058746337890625,
+        "distance_A": 0.8,
+        "ws_repulsion_eV_A": 456.69186080869326,
+        "trainer_repulsion_eV_A": 456.687300677738
+      },
+      "nve": {
+        "name": "c16s_e512_s1",
+        "N": 2560,
+        "steps": 10000,
+        "dt": 1.0,
+        "u1_respa": 0,
+        "eff_inner_ns": 34.8473,
+        "T0": 600.0,
+        "skin_out": 2.0,
+        "skin_l2": 0.5,
+        "skin_l1": 0.25,
+        "graph": 1,
+        "whole_md_ns": 34.8473,
+        "force_skin_ns": 32.0,
+        "integ_ns": 1.6,
+        "reb_amort_ns": 1.737,
+        "outer_reb_ns": 28.8,
+        "inner_l2_ns": 12.4,
+        "inner_reb_ns": 9.2,
+        "n_outer": 0,
+        "n_l2": 759,
+        "n_inner": 865,
+        "e1_live_pa": 16.2,
+        "e2_live_pa": 16.2,
+        "l1_skin_ratio": 1.1096,
+        "step0_rms_mev": 0.3682,
+        "T_start": 443.21,
+        "T_end": 430.64,
+        "dE_mev_pa": -0.0278
+      }
+    }
+  },
+  "deployment": {
+    "c16f_e384_s1": {
+      "name": "c16f_e384_s1",
+      "train_s": 1e-06,
+      "params": 5754,
+      "valid_F": 12.365572,
+      "valid_E": 0.0837,
+      "valid_S": 0.145259,
+      "ws_valid": {
+        "rmse": 12.368579446912076,
+        "mae": 9.172620505850725,
+        "trainer_rms": 0.9336581886178588,
+        "trainer_signed": -0.008773835409859506
+      }
+    },
+    "d1t_e480_s1": {
+      "name": "d1t_e480_s1",
+      "train_s": 1e-06,
+      "params": 1628,
+      "valid_F": 19.265546,
+      "valid_E": 0.098206,
+      "valid_S": 0.258914,
+      "ws_valid": {
+        "rmse": 19.28065940538272,
+        "mae": 14.530092771805558,
+        "trainer_rms": 1.5199906637630862,
+        "trainer_signed": 0.048174837312318336
+      }
+    },
+    "s14n12": {
+      "name": "s14n12",
+      "train_s": 1e-06,
+      "params": 6138,
+      "valid_F": 10.440209,
+      "valid_E": 0.04119,
+      "valid_S": 0.084627,
+      "ws_valid": {
+        "rmse": 10.465366145110636,
+        "mae": 7.7371157394670105,
+        "trainer_rms": 0.9420621796495123,
+        "trainer_signed": -0.012650973640120355
+      }
+    },
+    "s22n36": {
+      "name": "s22n36",
+      "train_s": 1e-06,
+      "params": 1556,
+      "valid_F": 18.396562,
+      "valid_E": 0.138575,
+      "valid_S": 0.181987,
+      "ws_valid": {
+        "rmse": 18.461777653779013,
+        "mae": 13.871361133923394,
+        "trainer_rms": 1.7225264219151593,
+        "trainer_signed": -0.03412186139535657
+      }
+    },
+    "s20n40": {
+      "name": "s20n40",
+      "train_s": 1e-06,
+      "params": 2562,
+      "valid_F": 12.290881,
+      "valid_E": 0.058511,
+      "valid_S": 0.128611,
+      "ws_valid": {
+        "rmse": 12.301899256902624,
+        "mae": 9.0857374556154,
+        "trainer_rms": 1.0231490390308045,
+        "trainer_signed": 0.003651930739086614
+      }
+    }
+  },
+  "deployment2": {
+    "c16s_e512_s1": {
+      "name": "c16s_e512_s1",
+      "train_s": 1e-06,
+      "params": 6066,
+      "valid_F": 11.993888,
+      "valid_E": 0.052939,
+      "valid_S": 0.145753,
+      "ws_valid": {
+        "rmse": 12.01373770416002,
+        "mae": 8.883765595667105,
+        "trainer_rms": 0.8499279443978442,
+        "trainer_signed": 0.01606057540647675
+      }
+    }
+  },
+  "finalists": {
+    "c16s_e512_s1": {
+      "name": "c16s_e512_s1",
+      "train_s": 1e-06,
+      "params": 6066,
+      "valid_F": 11.993887,
+      "valid_E": 0.052939,
+      "valid_S": 0.145753,
+      "test_F": 8.506497,
+      "test_E": 0.042268,
+      "test_S": 0.062562,
+      "ws_test": {
+        "rmse": 8.547398454538595,
+        "mae": 6.6336675085116115,
+        "trainer_rms": 0.8431923708851893,
+        "trainer_signed": 0.010768557432419988
+      }
+    },
+    "d1t_e480_s1": {
+      "name": "d1t_e480_s1",
+      "train_s": 1e-06,
+      "params": 1628,
+      "valid_F": 19.265546,
+      "valid_E": 0.098206,
+      "valid_S": 0.258914,
+      "test_F": 14.556164,
+      "test_E": 0.110937,
+      "test_S": 0.148075,
+      "ws_test": {
+        "rmse": 14.600764553484861,
+        "mae": 11.424955680518359,
+        "trainer_rms": 1.507488830498261,
+        "trainer_signed": 0.05464600028062705
+      }
+    },
+    "s14n12": {
+      "name": "s14n12",
+      "train_s": 1e-06,
+      "params": 6138,
+      "valid_F": 10.440208,
+      "valid_E": 0.04119,
+      "valid_S": 0.084627,
+      "test_F": 7.386136,
+      "test_E": 0.02517,
+      "test_S": 0.080569,
+      "ws_test": {
+        "rmse": 7.428846901625865,
+        "mae": 5.749137482630848,
+        "trainer_rms": 0.926346825996381,
+        "trainer_signed": -0.02022606326742486
+      }
+    },
+    "s22n36": {
+      "name": "s22n36",
+      "train_s": 1e-06,
+      "params": 1556,
+      "valid_F": 18.396562,
+      "valid_E": 0.138575,
+      "valid_S": 0.181987,
+      "test_F": 13.625,
+      "test_E": 0.098347,
+      "test_S": 0.186695,
+      "ws_test": {
+        "rmse": 13.694941733521567,
+        "mae": 10.717608460639005,
+        "trainer_rms": 1.7110323564607473,
+        "trainer_signed": -0.015360464028420198
+      }
+    }
+  },
+  "fp64": {
+    "c16f_e384_s1": {
+      "max_trained_force_fd_eV_A": 1.8202223929508765e-08,
+      "shape_checks": [
+        "rotation: E +2.113930483944e+02 rotated +2.113930483944e+02 |diff| 2.842e-14",
+        "forces: max |diff| 4.202e-08 (max |F| 2.946e+01)",
+        "virial: max |diff| 5.209e-05 (max |V| 3.277e+03)",
+        "parameter gradients: worst relative 5.035e-06",
+        "GRADCHECK PASS"
+      ]
+    },
+    "d1t_e480_s1": {
+      "max_trained_force_fd_eV_A": 1.9418323699005313e-08,
+      "shape_checks": [
+        "rotation: E +7.428176626194e+00 rotated +7.428176626194e+00 |diff| 1.954e-14",
+        "forces: max |diff| 1.220e-08 (max |F| 6.431e+00)",
+        "virial: max |diff| 4.665e-07 (max |V| 4.766e+02)",
+        "parameter gradients: worst relative 3.070e-07",
+        "GRADCHECK PASS"
+      ]
+    },
+    "c16s_e512_s1": {
+      "max_trained_force_fd_eV_A": 1.5084423043987272e-08,
+      "shape_checks": [
+        "rotation: E -6.028476067371e+01 rotated -6.028476067371e+01 |diff| 2.913e-13",
+        "forces: max |diff| 4.514e-08 (max |F| 1.102e+01)",
+        "virial: max |diff| 8.813e-06 (max |V| 2.302e+03)",
+        "parameter gradients: worst relative 6.518e-07",
+        "GRADCHECK PASS"
+      ]
+    }
+  },
+  "sanitizer": {
+    "san_c16s/memcheck.log": [
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "san_c16s/racecheck.log": [
+      "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+    ],
+    "san_d1t/memcheck.log": [
+      "========= ERROR SUMMARY: 0 errors"
+    ],
+    "san_d1t/racecheck.log": [
+      "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+    ]
+  },
+  "inputs": [
+    "a3130fc27affcd51d79d1f154bdaf6e5180ef2cbd5209d4ed938efd029962185  /mnt/homes/zwingel/loupt_screen/bin/loupt_f32_s31n",
+    "8b7b411d94f92b2b762dbc0a049ccbca1a4bbdbb069154055ff827c2d62f4fae  /mnt/homes/zwingel/loupt_screen/data/sto/train.xyz",
+    "b01df402109c60094338e078e10af205e54997821f2f0c286d6f62499804e619  /mnt/homes/zwingel/loupt_screen/data/sto/valid.xyz",
+    "e015fe99ec49e6f093ef93f791963302e865391788ab2fffa096da103ed2a7e6  /mnt/homes/zwingel/loupt_screen/data/sto/teacher-test.xyz"
+  ],
+  "engine": "daaa03366fac350677461f26ac3738ba0e7690f7e2581769edc252015b3b8e6a  paired",
+  "initial_screen_engine": "0c253e2d530d7ea941668f99b93a819d1810ea8ed10b776f6229c74fb32e577e  paired",
+  "fd_engine": "ebac5f7e69e7c81b24ee0b79fc335e5d317f466808830bbdb0c3115769363cd2  trained_fd",
+  "anchors_sha256": [
+    "49a815795d979ce7a1da5966c0f5dde691b119b901541a825c9f0f1097f10e15  s14n12.loupt",
+    "74bdf18b45eb0e4571640d4f966cec7e707b42ba87e49125aa2565f80443d7cb  /mnt/homes/zwingel/loupt_screen/verify_ckpts/s22n36.loupt",
+    "f64a26ea92dbbd248ded1a721ce66ae3f13c5d41d85e2cb3b54c44b1fb294a8a  /mnt/homes/zwingel/loupt_screen/out/s20n40_r2_2L_l2_diet_dir_36_34_r045_b2v_cv1_tl/s20n40_r2_2L_l2_diet_dir_36_34_r045_b2v_cv1_tl.loupt",
+    "1f47b983dc84249a324d6d1141c1062b1e264ff04284af163841788d900d38ff  /mnt/homes/zwingel/loupt_screen/out/s22n42_r2_2L_l2_diet_dq_35_33_r040_h28_b2v_cv1_tl/s22n42_r2_2L_l2_diet_dq_35_33_r040_h28_b2v_cv1_tl.loupt"
+  ]
+}
