@@ -37,7 +37,7 @@ struct Fingerprint {
     }
 };
 
-struct Source { std::string head, path; };
+struct Source { std::string head, path; bool paired=false; };
 struct Sampling {
     int batch = 256, samples = 0, replay = 0, protect = 0;
     std::string low_head, tail_head, paired_head;
@@ -69,7 +69,7 @@ struct Dataset {
     Vocab vocab;
     Frames train, valid;
     Fingerprint supervision;
-    std::vector<double> pair_length; // nonzero only on the first frame of a doublet
+    std::vector<double> pair_length, valid_length; // nonzero only on the first frame of a doublet
 
     void read(const std::vector<Source>& files, bool training, const Sampling& s, int threads) {
         auto& dst = training ? train : valid;
@@ -90,13 +90,13 @@ struct Dataset {
                 h.add(f.Z); h.add(f.pos); h.add(f.has_E); h.add(f.E);
                 h.add(f.has_F); h.add(f.F); h.add(f.has_S); h.add(f.S);
             }
-            if (training && !s.paired_head.empty()) {
-                pair_length.resize(dst.size()+frames.size());
-                if (file.head == s.paired_head) {
-                    require(frames.size()%2 == 0, "paired input must contain complete adjacent doublets");
-                    for (size_t i=0; i<frames.size(); i+=2)
-                        pair_length[dst.size()+i] = separation(frames[i],frames[i+1]);
-                }
+            auto& lengths=training ? pair_length : valid_length;
+            const bool paired=training ? file.head==s.paired_head : file.paired;
+            if (paired || !lengths.empty()) lengths.resize(dst.size()+frames.size());
+            if (paired) {
+                require(frames.size()%2 == 0, "paired input must contain complete adjacent doublets");
+                for (size_t i=0; i<frames.size(); i+=2)
+                    lengths[dst.size()+i] = separation(frames[i],frames[i+1]);
             }
             loup_f_g1::append_frames(dst, std::move(frames));
         }

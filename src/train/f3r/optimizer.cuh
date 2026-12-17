@@ -77,8 +77,7 @@ struct Optimizer {
                     next,next-vectors,vectors,wide,soap.h_mats.size(),double(next-vectors)/next);
         soap.finalize();
     }
-    void initialize(const f3r::Layout& layout, uint64_t seed) {
-        auto values=layout.initialize(seed);
+    void initialize(const std::vector<double>& values) {
         require(values.size()==live.size,"initializer size mismatch");
         std::vector<float> p(values.begin(),values.end());
         live.put(p.data());

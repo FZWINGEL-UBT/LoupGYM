@@ -73,7 +73,7 @@ struct Error {
     double rmse() const { return count ? 1000*std::sqrt(sum2/count) : NAN; }
     double mae() const { return count ? 1000*absolute/count : NAN; }
 };
-struct Metrics { Error e,f,s,pressure,shear; };
+struct Metrics { Error e,f,s,pressure,shear,response; };
 
 __global__ void error_sums(f3r::Graph g, const Label* labels, const double* ref,
                            f3r::Output pred, Metrics* heads) {
@@ -94,7 +94,14 @@ __global__ void error_sums(f3r::Graph g, const Label* labels, const double* ref,
         }
     }
     int b=g.frame[i];
-    if (labels[b].has_force) for (int k=3*i;k<3*i+3;++k)
-        heads[g.heads[b]].f.record(pred.force[k]-ref[k]);
+    if (labels[b].has_force) for (int k=3*i;k<3*i+3;++k) {
+        auto& m=heads[g.heads[b]];
+        double error=pred.force[k]-ref[k];
+        m.f.record(error);
+        if (labels[b].partner>0) {
+            int j=k+3*labels[b].partner;
+            m.response.record((error-(pred.force[j]-ref[j]))/labels[b].separation);
+        }
+    }
 }
 } // namespace gym

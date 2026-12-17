@@ -91,10 +91,11 @@ struct Batches {
         f3r::Output pred,seed;
     };
     Batch upload(const Frame* data, const int* ids, int available, const double* pair) {
-        auto at=[&](int i)->const Frame& { return data[ids?ids[i]:i]; };
+        auto index=[&](int i) { return ids ? ids[i] : i; };
+        auto at=[&](int i)->const Frame& { return data[index(i)]; };
         Capacity c;
         while (c.frames<available) {
-            int i=c.frames, unit=pair && pair[ids[i]] ? 2 : 1;
+            int i=c.frames, unit=pair && pair[index(i)] ? 2 : 1;
             if (i+unit>limit.frames || i+unit>available) break;
             int n=c.n, edges=c.edges;
             for (int j=i;j<i+unit;++j) { n+=at(j).n; edges+=int(at(j).csr1.col.size()); }
@@ -115,7 +116,7 @@ struct Batches {
             for (int k=0;k<6;++k) target.stress[k]=f.S[voigt[k]];
             target.weight=f.weight; target.n=f.n;
             target.has_energy=f.has_E; target.has_force=f.has_F; target.has_stress=f.has_S;
-            target.separation=pair ? pair[ids[b]] : 0;
+            target.separation=pair ? pair[index(b)] : 0;
             target.partner=target.separation ? f.n : 0;
             if (b && h.labels[b-1].partner>0) {
                 target.partner=-f.n; target.separation=h.labels[b-1].separation;

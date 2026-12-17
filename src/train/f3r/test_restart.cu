@@ -26,7 +26,7 @@ int main() {
     Optimizer direct(layout,o),continued(layout,o);
     Sampler original(data,s,42),restored(data,s,42);
     Progress a,b;
-    direct.initialize(layout,o.seed);
+    direct.initialize(layout.initialize(o.seed));
     original.draw();
     auto update=[&](Optimizer& opt, Sampler& draw, Progress& p) {
         if (p.step==3) draw.draw();

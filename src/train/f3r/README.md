@@ -66,12 +66,45 @@ batch and microbatch, full epochs and no quota sampling. The force residual is
 `(error_plus - error_minus) / separation` (eV/Å²), allowing different scales
 per doublet. `--pair-weight` multiplies its squared loss; `--pair-center-weight`
 adds squared mean error. Use `--pair-mode absolute` for identical grouping with
-ordinary force supervision. Validation always uses absolute errors.
+ordinary force supervision. `--valid-head` reports absolute errors. To also
+measure differential error on held-out doublets, use `--valid-paired-head`
+with the same method as `--paired-head`. `[Response]` reports unweighted RMSE
+and MAE in meV/Å², counting each pair's 3N Cartesian components once. The
+absolute force metrics still count both frames.
 
 `[CSR]` reports resident host neighbor storage for both splits. A 32-bit
 entry encodes the local neighbor and three integer image shifts wherever it
 reconstructs the exact original displacement. Large indices, extreme images
 and non-exact reconstructions keep the uncompressed coordinates for that frame.
+
+## Transferring an inference model
+
+`--init-from SOURCE.f3r` starts **a new fit**. Do not combine with `--resume`
+or `--draw-only`. Target TRAIN data alone defines the vocabulary, method
+names and refitted E0, including zero references on force-only heads. The
+optimizer, sampling sequence and schedule start from scratch. Live and EMA
+start equal. To resume this new fit later, use its own `--save-state` file
+and omit all `--init-*` flags.
+
+The arm, irrep widths, projection rank, chemical width and cutoff must
+match. All blocks must be present. Shared element embeddings follow atomic
+number; method embeddings and every energy readout follow the exact
+case-sensitive method name. No method is implicitly cloned or renamed.
+Reordering is allowed; otherwise the default requires matching vocabularies.
+
+- For each new TRAIN method, pass `--init-new-head NAME`. For each new
+  TRAIN species, pass `--init-new-species Z` (atomic number). These options
+  are repeatable. Only absent source rows can be declared new; their initial
+  values match a scratch run on the **target** data with the same seed.
+- `--init-drop-unused` explicitly discards source-only species and heads.
+  It does not authorize any new rows. `[Init]` gives the counts.
+
+To check a trained checkpoint with at least two methods, build
+`make build/test_transfer` and run `build/test_transfer SOURCE.f3r
+METHOD1-TRAIN.xyz METHOD2-TRAIN.xyz ...` under a GPU guard, one file per
+method in checkpoint order. This reverses both dictionaries and checks
+physical E/F/strain outputs, exact parameter round trips, incompatible
+architecture rejection and fresh-row initialization.
 
 ## Restart and checks
 
@@ -290,6 +323,62 @@ Units as above. SHA-256 receipts (logs include GPU preflight):
 | `fit-R6.log` | `22f5afd8ddfd51db3d3a5056b95247fc27684cc2a6034fd452818a0be3b9d430` |
 | `fit-R1.f3r` | `991c53ab4905a497fe033cd27818f4c9b12b345dd172f45d398b37cb9d266a7c` |
 | `fit-R6.f3r` | `7444a9f5771f7a6d2a9af494194c97ad9b89d89033333eb9f6717c7992fb4b2f` |
+
+### TRAIN-only transfer diagnostic
+
+The source is the 32-update full R6 EMA on the `start32` 256 MatPES + 256
+OMat24 TRAIN split. Both target runs used the same six PhononDB PBEsol
+TRAIN pairs and a fixed three-pair **TRAIN** holdout, never the official
+validation/test or locked labels. Each pair displaced one site by 0.02 Å
+between frames. All nine parents and reduced formulas are distinct and
+absent from both source TRAIN files (MatPES `mp_id`, OMat `sid` parent
+prefix, and composition reduced by the atom-count GCD). Every held-out
+element was present in the six fit pairs.
+
+From the same PhononDB `cart/train.xyz` as above, inside the workstation
+guard, LoupMD `ce0b95054c`:
+
+```sh
+D="$HARMONIC/cart/train.xyz"
+sed -n '291063,291106p;387931,387990p;395767,395812p;524633,524684p;714665,714716p;1357689,1357732p;1357732q' "$D" > train.xyz
+sed -n '291591,291634p;387871,387930p;1489093,1489144p;1489144q' "$D" > hold.xyz
+paired_fit() {
+  build/f3r_train --arm R6 --paired-head PBEsol=train.xyz \
+    --valid-paired-head PBEsol=hold.xyz --wE 0 --wS 0 --wF 1 \
+    --pair-center-weight 1 --epochs 8 --batch 12 --microbatch 6 \
+    --seed 42 --draw-seed 42 --lr .001 --lr-final .0001 --ema .98 \
+    --eval-every 8 --train-metrics 12 --timing "$@"
+}
+paired_fit --save-ema scratch.f3r
+paired_fit --init-from "$START32/R6/final.f3r" --init-new-head PBEsol \
+  --init-drop-unused --save-ema transfer.f3r
+```
+
+Both exported only PBEsol with 12 species and zero E0. Warm start copied
+2,660,672 parameters and initialized 1,904 method-specific parameters
+afresh. Reversing all 83 species and both methods of the source gave a
+bit-exact parameter round trip; the largest absolute FP64 E/F/strain output
+difference was 7.0e-15. All eight draws matched (`fe8c618ecd8cadc1` first,
+`567fc4d6f48f067d` last), 96 frames, 2,192 atoms and 122,352 directed edges.
+
+| Initialization | Holdout F RMSE 0 → 8 (meV/Å) | Holdout response RMSE 0 → 8 (meV/Å²) | Training / wall (s) |
+|---|---:|---:|---:|
+| Scratch | 1144.05 → 649.10 | 2366.97 → 1715.85 | 3.350 / 4.599 |
+| Transfer | 370.16 → 427.42 | 1880.43 → 1661.00 | 3.352 / 4.435 |
+
+Fixed final EMA, no checkpoint selection. On these three materials (432
+force and 216 response components) the transferred model's absolute force
+error **increased** during fitting, even as its response error fell. One
+seed and a small TRAIN holdout do not establish generalization. Timings
+are single runs on guarded `leto`, scratch first, excluding source training.
+
+| Artifact | SHA-256 |
+|---|---|
+| `start32/R6/final.f3r` | `555cf1ba664d761b0d890d30c09936f160542a4143b392b5e10a376eec222a99` |
+| `train.xyz` | `4f83b4f134fcc8f486090746b9487aca12f8012f7a16ea5bac1210d70cb9262b` |
+| `hold.xyz` | `02a6f3fe5e2aa54e9da9e6acc26b509e88eaa428a39ea6c1022d140f49cd30c8` |
+| `scratch.f3r` | `4ba2cbe4e52dad2b8ab8d0c2e05ca7411e4756fb8217551745d99f16f736967a` |
+| `transfer.f3r` | `77cd18e7a3729f92cc30910a00c2b7c5b87664d5617570e0c4379ada34ba565a` |
 
 ### Sources
 

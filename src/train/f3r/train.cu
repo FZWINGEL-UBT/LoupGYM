@@ -1,5 +1,6 @@
 #include "batch.cuh"
 #include "restart.cuh"
+#include "transfer.hpp"
 #include <chrono>
 #include <cinttypes>
 
@@ -15,8 +16,8 @@ void evaluate(Engine& engine, Batches& batches, const Dataset& data, const float
     auto start=Clock::now();
     sums.clear();
     for (int i=0; i<count;) {
-        // Metrics are unweighted and always use absolute forces.
-        auto b=batches.upload(ids ? data.train.data() : data.valid.data()+i,ids ? ids+i : nullptr,count-i,nullptr);
+        const double* pairs=ids || data.valid_length.empty() ? nullptr : data.valid_length.data()+i;
+        auto b=batches.upload(ids ? data.train.data() : data.valid.data()+i,ids ? ids+i : nullptr,count-i,pairs);
         engine.evaluate(b.g,ema,b.pred);
         error_sums<<<(b.g.n+127)/128,128>>>(b.g,b.labels,b.ref,b.pred,sums.p);
         i+=b.g.frames;
@@ -26,12 +27,15 @@ void evaluate(Engine& engine, Batches& batches, const Dataset& data, const float
     for (size_t h=0;h<sums.size;++h) {
         auto& m=host[h];
         if (!m.e.count && !m.f.count && !m.s.count) continue;
-        for (auto v:{m.e,m.f,m.s,m.pressure,m.shear})
+        for (auto v:{m.e,m.f,m.s,m.pressure,m.shear,m.response})
             require(std::isfinite(v.sum2) && std::isfinite(v.absolute),"non-finite validation residuals");
         std::printf("[%s] epoch=%d head=%s E=%.9g F=%.9g S=%.9g E_mae=%.9g F_mae=%.9g S_mae=%.9g "
                     "pressure=%.9g shear=%.9g nE=%.0f nF=%.0f nS=%.0f\n",tag,epoch,data.vocab.head_names[h].c_str(),
                     m.e.rmse(),m.f.rmse(),m.s.rmse(),m.e.mae(),m.f.mae(),m.s.mae(),m.pressure.rmse(),m.shear.rmse(),
                     m.e.count,m.f.count,m.s.count);
+        if (m.response.count)
+            std::printf("[Response] epoch=%d head=%s rmse=%.9g mae=%.9g components=%.0f\n",
+                        epoch,data.vocab.head_names[h].c_str(),m.response.rmse(),m.response.mae(),m.response.count);
     }
     if (timing) std::printf("[ValidationTime] epoch=%d split=%s seconds=%.6f\n",epoch,tag,
                            std::chrono::duration<double>(Clock::now()-start).count());
@@ -97,7 +101,8 @@ void run(const Options& o) {
         require(p.step>0 && p.step<(o.stop ? o.stop : total),"resume has no remaining updates");
         std::printf("[Resume] updates=%d structures=%" PRIu64 "\n",p.step,p.structures);
     } else {
-        opt.initialize(layout,o.seed);
+        if (o.init.empty()) opt.initialize(layout.initialize(o.seed));
+        else opt.initialize(transfer(f3r::Weights::load(o.init),c,layout,o));
         evaluate(engine,batches,data,opt.ema.p,sums,0,o.timing);
     }
     auto start=Clock::now();
@@ -147,7 +152,8 @@ void run(const Options& o) {
                 snapshot=o.state;
                 const auto pos=snapshot.find("{step}");
                 if (pos!=std::string::npos) snapshot.replace(pos,6,std::to_string(p.step));
-                require(snapshot!=o.save,"restart path conflicts with inference model");
+                require(snapshot!=o.save && snapshot!=o.init && snapshot+".part"!=o.init,
+                        "restart path conflicts with inference model");
                 for (const auto* inputs:{&o.train,&o.valid}) for (const auto& input:*inputs)
                     require(snapshot!=input.path,"restart path conflicts with training or validation data");
                 Restart(snapshot,false,signature,p,draw,opt);
